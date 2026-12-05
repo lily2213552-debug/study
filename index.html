@@ -1384,6 +1384,125 @@
       }
     }
 
+
+    /* =========================================================
+       FIXES FOR MOBILE COMPLETE DISPLAY: VERB TABLE, PRACTICE, CHAT
+       ========================================================= */
+    /* 1. Verb Conjugation Table: Sticky Left Column + Smooth Touch Scroll + Mobile Scale */
+    .conj-table-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .conj-table th:first-child,
+    .conj-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #FFF0F6;
+      box-shadow: 2px 0 6px rgba(255, 122, 168, 0.12);
+    }
+    .conj-table tr.conj-row-masu td:first-child {
+      background: #FFD4E5 !important;
+    }
+
+    @media (max-width: 880px) {
+      /* Prevent any card/container child from blowing out screen width */
+      .container, main, section, .card {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      /* 1. Verb Table Mobile Fit */
+      .conj-table {
+        font-size: 12px;
+        min-width: 600px;
+      }
+      .conj-table th, .conj-table td {
+        padding: 6px 5px;
+      }
+      .conj-scroll-hint {
+        display: flex !important;
+      }
+
+      /* 2. Practice Quiz Mobile Fit: Wrap category chips cleanly + Constrain selects */
+      #tab-practice > .card > div:nth-child(3) {
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+        gap: 6px !important;
+      }
+      #tab-practice > .card > div:nth-child(3) > button {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+      }
+      #aiQuizDifficulty, #aiQuizFocus {
+        width: 100% !important;
+        max-width: 100% !important;
+        font-size: 14px !important;
+        padding: 8px 10px !important;
+      }
+      #quizMainBox {
+        padding: 12px 10px !important;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+      #quizMainBox > div:nth-child(2) {
+        font-size: 16.5px !important;
+      }
+      .quiz-option {
+        padding: 11px 12px !important;
+        font-size: 14px !important;
+        line-height: 1.45;
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      /* 3. WeChat AI Chat Full-Screen Fit (No Bottom Cut-off by Mobile Nav!) */
+      body.on-chat-tab {
+        padding-bottom: 0 !important;
+        overflow: hidden !important;
+        height: 100dvh;
+      }
+      body.on-chat-tab .mobile-speed-bar {
+        display: none !important;
+      }
+      body.on-chat-tab .container {
+        margin-top: 6px !important;
+        padding: 0 8px !important;
+      }
+      body.on-chat-tab #tab-ai {
+        height: calc(100dvh - 114px - var(--safe-bottom));
+        display: flex !important;
+        flex-direction: column;
+      }
+      body.on-chat-tab #aiPanel-chat.wx-shell {
+        flex: 1;
+        height: 100% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column;
+      }
+      body.on-chat-tab .wx-feed {
+        flex: 1 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        padding: 10px 9px !important;
+      }
+      body.on-chat-tab .wx-footer {
+        padding: 6px 8px 7px !important;
+      }
+      body.on-chat-tab #aiPanel-aivocab,
+      body.on-chat-tab #aiPanel-worldbook,
+      body.on-chat-tab #aiPanel-extract {
+        flex: 1;
+        overflow-y: auto;
+        margin-bottom: 0;
+      }
+    }
+
     @keyframes slideUpSheet {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
@@ -1650,7 +1769,10 @@
 
           <!-- GROUP 1 TABLE -->
           <div id="vt-g1-wrap">
-            <h3 style="color:var(--pink-deep);font-size:16px;margin:0 0 8px;">🌸 第Ⅰ类动词活用表（点击格子可听发音）</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 8px;">
+              <h3 style="color:var(--pink-deep);font-size:16px;margin:0;">🌸 第Ⅰ类动词活用表（点击格子可听发音）</h3>
+              <span class="conj-scroll-hint" style="display:none;font-size:11.5px;color:var(--pink-deep);font-weight:700;">👈 左右滑动查看完整变形列 👉</span>
+            </div>
             <div class="conj-table-wrap">
               <table class="conj-table">
                 <thead>
@@ -1757,7 +1879,10 @@
 
           <!-- GROUP 2 & 3 TABLE -->
           <div id="vt-g23-wrap" style="display:none;">
-            <h3 style="color:var(--pink-deep);font-size:16px;margin:0 0 8px;">🍓 第Ⅱ类动词 & 第Ⅲ类动词活用表（点击即可朗读）</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 8px;">
+              <h3 style="color:var(--pink-deep);font-size:16px;margin:0;">🍓 第Ⅱ类动词 & 第Ⅲ类动词活用表（点击即可朗读）</h3>
+              <span class="conj-scroll-hint" style="display:none;font-size:11.5px;color:var(--pink-deep);font-weight:700;">👈 左右滑动查看完整列 👉</span>
+            </div>
             <div class="conj-table-wrap">
               <table class="conj-table" style="min-width:560px;">
                 <thead>
@@ -3445,6 +3570,19 @@
       showToast('📥 所选模块已成功恢复！');
     }
 
+    function adjustMobileChatHeight() {
+      const aiSec = document.getElementById('tab-ai');
+      if (!aiSec || !document.body.classList.contains('on-chat-tab')) return;
+      if (window.innerWidth <= 880) {
+        const topbarH = document.querySelector('.topbar')?.offsetHeight || 48;
+        const navH = document.querySelector('.mobile-nav')?.offsetHeight || 58;
+        aiSec.style.height = (window.innerHeight - topbarH - navH - 12) + 'px';
+      } else {
+        aiSec.style.height = '';
+      }
+    }
+    window.addEventListener('resize', adjustMobileChatHeight);
+
     function switchTab(tab) {
       ['diary', 'vocab', 'grammar', 'verbtable', 'dictation', 'practice', 'ai'].forEach(id => {
         document.getElementById('tab-' + id).style.display = id === tab ? 'block' : 'none';
@@ -3452,9 +3590,13 @@
       document.querySelectorAll('.nav-btn, .m-nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
+      document.body.classList.toggle('on-chat-tab', tab === 'ai');
       const fab = document.querySelector('.mobile-fab');
       if (fab) fab.style.setProperty('display', tab === 'ai' ? 'none' : '', 'important');
-      if (tab === 'ai') toggleAiSubPanel('chat');
+      if (tab === 'ai') {
+        toggleAiSubPanel('chat');
+        setTimeout(adjustMobileChatHeight, 20);
+      }
       if (tab === 'vocab') { renderAnkiSrsBox(); renderVocab(); }
       if (tab === 'verbtable') renderVcQuestion();
       if (tab === 'dictation') { renderDictationCard(false); renderErrorArchives(); }
@@ -4244,11 +4386,19 @@
     function toggleAiSubPanel(panel) {
       ['chat', 'aivocab', 'worldbook', 'extract'].forEach(p => {
         const el = document.getElementById('aiPanel-' + p);
-        if (el) el.style.display = p === panel ? 'block' : 'none';
+        if (!el) return;
+        if (p === panel) {
+          el.style.display = (p === 'chat') ? 'flex' : 'block';
+        } else {
+          el.style.display = 'none';
+        }
       });
       if (panel === 'worldbook') renderWorldbook();
       if (panel === 'aivocab') renderAiVocabBook();
-      if (panel === 'chat') renderCoachChat();
+      if (panel === 'chat') {
+        renderCoachChat();
+        setTimeout(adjustMobileChatHeight, 20);
+      }
     }
 
     function toggleAutoCollectAiVocab() {
