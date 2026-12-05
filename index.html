@@ -2459,6 +2459,112 @@
       color: #1E293B !important;
     }
 
+
+    /* =========================================================
+       FULL-SCREEN ENLARGED CHAT MODE (HIDE BOTTOM DOCK IN CHAT)
+       ========================================================= */
+    body.on-chat-tab .phone-chassis .mobile-nav,
+    body.on-chat-tab .phone-chassis .mobile-nav.phone-app-dock {
+      display: none !important;
+    }
+    body.on-chat-tab .phone-chassis .container {
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.on-chat-tab .phone-chassis #tab-ai {
+      flex: 1 !important;
+      height: 100% !important;
+      width: 100% !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.on-chat-tab .phone-chassis #aiPanel-chat.wx-shell {
+      flex: 1 !important;
+      height: 100% !important;
+      width: 100% !important;
+      min-height: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    /* Enlarged WeChat Header & Easy-Tap Back Button */
+    body.on-chat-tab .phone-chassis .wx-header {
+      height: 56px !important;
+      padding: 0 14px !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-back-chevron {
+      font-size: 30px !important;
+      padding: 4px 10px 6px 0 !important;
+      line-height: 1 !important;
+      cursor: pointer;
+    }
+    body.on-chat-tab .phone-chassis .wx-title-name {
+      font-size: 17px !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-title-sub {
+      font-size: 11.5px !important;
+    }
+    /* Enlarged Chat Feed, Avatars & Bubbles */
+    body.on-chat-tab .phone-chassis .wx-feed {
+      flex: 1 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 16px 14px 18px !important;
+      gap: 16px !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-avatar {
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 10px !important;
+      font-size: 24px !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-bubble-col {
+      max-width: calc(100% - 70px) !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-bubble {
+      padding: 12px 15px !important;
+      font-size: 15.5px !important;
+      line-height: 1.65 !important;
+      border-radius: 16px !important;
+    }
+    /* Enlarged Bottom Input Bar (Anchored to Bottom Edge) */
+    body.on-chat-tab .phone-chassis .wx-footer {
+      padding: 9px 12px calc(12px + var(--safe-bottom)) !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-input-row input {
+      min-height: 44px !important;
+      font-size: 16px !important;
+      padding: 10px 14px !important;
+      border-radius: 12px !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-send-btn {
+      height: 44px !important;
+      padding: 0 18px !important;
+      font-size: 15px !important;
+      border-radius: 10px !important;
+    }
+    /* Sub-panels inside chat (AI词本 / 世界书 / 提取) keep nice inner padding */
+    body.on-chat-tab .phone-chassis #aiPanel-aivocab,
+    body.on-chat-tab .phone-chassis #aiPanel-worldbook,
+    body.on-chat-tab .phone-chassis #aiPanel-extract {
+      margin: 10px !important;
+      flex: 1;
+      overflow-y: auto;
+    }
+    /* On real mobile, hide the decorative home indicator spacer in chat so footer sits flush */
+    @media (max-width: 540px) {
+      body.on-chat-tab .phone-home-bar {
+        display: none !important;
+      }
+    }
+
     @keyframes slideUpSheet {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
