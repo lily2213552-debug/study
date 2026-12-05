@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="tenshi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="草莓日语手账" />
   <meta name="theme-color" content="#FFF5F8" />
-  <title>草莓奶油日语手账 🍓 | N5 专属学习笔记本</title>
+  <title>✚ 水色天堂日语小手机 | Tenshi N5</title>
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FFE4EE'/%3E%3Ctext x='90' y='118' font-size='96' text-anchor='middle'%3E%F0%9F%8D%93%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+SC:wght@400;500;700&family=Shippori+Mincho:wght@400;500;600;700&family=ZCOOL+KuaiLe&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-cream: #FFF7FA;
@@ -1503,6 +1503,962 @@
       }
     }
 
+
+    /* =========================================================
+       KAWAII STRAWBERRY MINI-PHONE OS REDESIGN (可爱小手机美化)
+       ========================================================= */
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 100dvh;
+      background-color: #FFEBF2;
+      background-image:
+        radial-gradient(#FFCADC 1.8px, transparent 1.8px),
+        radial-gradient(#FFF7FA 1.8px, #FFEBF2 1.8px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      overflow: hidden !important;
+    }
+
+    .phone-desk {
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    /* Kawaii Mini-Phone Chassis */
+    .phone-chassis {
+      width: 420px;
+      max-width: 100%;
+      height: min(860px, calc(100dvh - 32px));
+      background: linear-gradient(180deg, #FFF7FA 0%, #FFF1F6 100%);
+      border-radius: 46px;
+      border: 8px solid #FFFFFF;
+      box-shadow:
+        0 0 0 2.5px #FFB8D2,
+        0 24px 60px rgba(232, 85, 138, 0.24),
+        inset 0 0 0 1px rgba(255, 184, 210, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative Mini-Phone Hardware Side Buttons */
+    .phone-side-btn {
+      position: absolute;
+      background: linear-gradient(180deg, #FFD3E2, #FFA6C5);
+      border-radius: 4px;
+      z-index: 10;
+    }
+    .phone-vol-up { left: -12px; top: 120px; width: 4px; height: 34px; }
+    .phone-vol-down { left: -12px; top: 164px; width: 4px; height: 34px; }
+    .phone-power { right: -12px; top: 145px; width: 4px; height: 50px; }
+
+    /* iOS-Style Status Bar & Dynamic Island */
+    .phone-status-bar {
+      height: 34px;
+      padding: 6px 20px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cocoa);
+      background: rgba(255, 247, 250, 0.92);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+    .phone-island {
+      background: #4A353D;
+      color: #FFF5F8;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(74, 53, 61, 0.22);
+    }
+    .island-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FF8FB6;
+      box-shadow: 0 0 6px #FF8FB6;
+    }
+    .phone-sys-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+    }
+    .phone-battery {
+      background: #FFE0EC;
+      color: var(--pink-deep);
+      border: 1px solid #FFB8D2;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    /* Compact Cute Appbar inside Phone */
+    .phone-chassis .topbar {
+      position: relative !important;
+      top: 0 !important;
+      padding: 6px 12px 8px !important;
+      background: rgba(255, 247, 250, 0.92);
+      border-bottom: 1.5px dashed #FAD2E1;
+      flex-shrink: 0;
+    }
+    .phone-chassis .topbar-inner {
+      flex-wrap: nowrap !important;
+      gap: 6px !important;
+    }
+    .phone-chassis .brand-badge {
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 12px !important;
+      font-size: 17px !important;
+    }
+    .phone-chassis .brand-title {
+      font-size: 15.5px !important;
+      white-space: nowrap;
+    }
+    .phone-chassis .brand-sub {
+      display: none !important;
+    }
+    .phone-chassis .top-actions {
+      width: auto !important;
+      flex-wrap: nowrap !important;
+      gap: 4px !important;
+    }
+    .phone-chassis .sync-pill,
+    .phone-chassis .top-actions .btn-outline {
+      padding: 4px 8px !important;
+      font-size: 11px !important;
+      border-radius: 999px !important;
+      min-height: 28px !important;
+    }
+
+    /* Unified Single-Column Scrollable Mini-Phone Screen */
+    .phone-chassis .sidebar {
+      display: none !important;
+    }
+    .phone-chassis .container {
+      flex: 1;
+      min-height: 0;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 10px 11px 16px !important;
+      display: block !important;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .phone-chassis .container::-webkit-scrollbar {
+      width: 4px;
+    }
+    .phone-chassis .container::-webkit-scrollbar-thumb {
+      background: rgba(255, 158, 192, 0.45);
+      border-radius: 999px;
+    }
+    .phone-chassis .mobile-speed-bar {
+      display: flex !important;
+      padding: 6px 10px !important;
+      margin-bottom: 10px !important;
+      border-radius: 16px !important;
+      background: rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 4px 12px rgba(255, 122, 168, 0.08);
+    }
+
+    /* Kawaii Squishy Cards & Grids inside Mini-Phone */
+    .phone-chassis .card {
+      border-radius: 22px !important;
+      padding: 14px 12px !important;
+      margin-bottom: 12px !important;
+      border: 1.5px solid #FAD2E1 !important;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 20px rgba(255, 122, 168, 0.1) !important;
+    }
+    .phone-chassis .washi-tape {
+      width: 56px !important;
+      height: 13px !important;
+      top: -7px !important;
+      left: 18px !important;
+    }
+    .phone-chassis .section-title {
+      font-size: 16.5px !important;
+    }
+    .phone-chassis .grid-2 {
+      grid-template-columns: 1fr !important;
+      gap: 10px !important;
+    }
+    .phone-chassis .item-card {
+      border-radius: 18px !important;
+      padding: 12px !important;
+    }
+    .phone-chassis #aiQuizDifficulty,
+    .phone-chassis #aiQuizFocus {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .phone-chassis #tab-practice > .card > div:nth-child(3) {
+      flex-wrap: wrap !important;
+      gap: 5px !important;
+    }
+    .phone-chassis #tab-practice > .card > div:nth-child(3) > button {
+      padding: 6px 10px !important;
+      font-size: 11.5px !important;
+    }
+    .phone-chassis .conj-scroll-hint {
+      display: flex !important;
+    }
+
+    /* Floating Glassmorphic Mini-Phone Bottom Dock */
+    .phone-chassis .mobile-nav {
+      display: flex !important;
+      position: relative !important;
+      bottom: auto !important;
+      left: auto !important;
+      right: auto !important;
+      margin: 0 8px 4px;
+      padding: 5px 4px !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid #FAD2E1 !important;
+      border-radius: 22px !important;
+      box-shadow: 0 6px 18px rgba(255, 122, 168, 0.16) !important;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+    .phone-chassis .m-nav-btn {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 2px !important;
+      border-radius: 15px !important;
+      font-size: 9.5px !important;
+      min-height: 44px;
+      justify-content: center;
+    }
+    .phone-chassis .m-nav-btn.active {
+      background: linear-gradient(135deg, #FFE4EE, #FFD1E3) !important;
+      color: var(--pink-deep) !important;
+      box-shadow: 0 3px 8px rgba(255, 122, 168, 0.22);
+    }
+
+    /* iOS Home Indicator Bar */
+    .phone-home-bar {
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: transparent;
+    }
+    .phone-home-bar span {
+      width: 116px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(92, 67, 75, 0.22);
+    }
+
+    /* Floating Quick Add Button anchored inside the Mini-Phone */
+    .phone-chassis .mobile-fab {
+      display: flex !important;
+      position: absolute !important;
+      right: 16px !important;
+      bottom: 82px !important;
+      width: 44px !important;
+      height: 44px !important;
+      font-size: 22px !important;
+    }
+
+    /* WeChat Chat Tab inside Mini-Phone: 100% Full Height Fit! */
+    body.on-chat-tab .phone-chassis .mobile-speed-bar {
+      display: none !important;
+    }
+    body.on-chat-tab .phone-chassis .container {
+      padding: 6px 8px 6px !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.on-chat-tab .phone-chassis main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    body.on-chat-tab .phone-chassis #tab-ai {
+      flex: 1 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.on-chat-tab .phone-chassis #aiPanel-chat.wx-shell {
+      flex: 1 !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-feed {
+      flex: 1 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+    }
+    body.on-chat-tab .phone-chassis .wx-footer {
+      padding: 6px 8px 7px !important;
+    }
+    body.on-chat-tab .phone-chassis #aiPanel-aivocab,
+    body.on-chat-tab .phone-chassis #aiPanel-worldbook,
+    body.on-chat-tab .phone-chassis #aiPanel-extract {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 0 !important;
+    }
+
+    /* Real Mobile Screen: Edge-to-Edge Native Cute Phone (No Double Bezel) */
+    @media (max-width: 540px) {
+      .phone-desk {
+        padding: 0 !important;
+      }
+      .phone-chassis {
+        width: 100vw !important;
+        height: 100dvh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .phone-side-btn, .phone-status-bar {
+        display: none !important;
+      }
+      .phone-home-bar {
+        height: calc(4px + var(--safe-bottom));
+      }
+      .phone-home-bar span {
+        display: none;
+      }
+      .phone-chassis .mobile-fab {
+        bottom: calc(74px + var(--safe-bottom)) !important;
+      }
+    }
+
+
+    /* =========================================================
+       MINI-PHONE OS HOME SCREEN, APP ICONS, SETTINGS & APP DOCK
+       ========================================================= */
+    .home-widget {
+      background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(255,241,247,0.96));
+      border: 1.5px solid #FAD2E1;
+      border-radius: 26px;
+      padding: 15px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(255, 122, 168, 0.14);
+    }
+    .home-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .home-stat-pill {
+      background: #FFF7FA;
+      border: 1.5px solid #FAD2E1;
+      border-radius: 16px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.14s ease;
+    }
+    .home-stat-pill:active { transform: scale(0.95); }
+    .home-stat-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      line-height: 1.2;
+    }
+    .home-stat-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--cocoa-light);
+    }
+
+    /* 4-Column Real Phone App Icon Grid */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 10px;
+      padding: 6px 4px 12px;
+    }
+    .app-icon-tile {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+    }
+    .app-squircle {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 29px;
+      position: relative;
+      box-shadow:
+        0 8px 16px rgba(232, 85, 138, 0.16),
+        inset 0 2px 3px rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.15s ease;
+    }
+    .app-icon-tile:active .app-squircle {
+      transform: scale(0.9);
+    }
+    .app-icon-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cocoa);
+      letter-spacing: 0.2px;
+    }
+    .app-dot-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #FF4D79;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(255, 77, 121, 0.35);
+    }
+    .home-mini-tip {
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1.5px dashed #FAD2E1;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: var(--cocoa-light);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Slim Sub-App Header Bar (Back to Home) */
+    .app-sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 2px 2px 4px;
+    }
+    .app-back-btn {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #FAD2E1;
+      color: var(--pink-deep);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(255, 122, 168, 0.1);
+    }
+    .app-sub-title {
+      font-size: 16px;
+      color: var(--cocoa);
+      font-weight: 700;
+    }
+    .wx-back-chevron {
+      background: transparent;
+      color: #191919;
+      font-size: 26px;
+      line-height: 1;
+      padding: 0 6px 2px 0;
+      font-weight: 400;
+    }
+
+    /* iOS-Style Settings List Groups */
+    .settings-group {
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #FAD2E1;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(255, 122, 168, 0.08);
+    }
+    .settings-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--cocoa-light);
+      padding: 9px 14px 5px;
+      background: #FFF9FC;
+      border-bottom: 1px dashed #FAD2E1;
+    }
+    .settings-row {
+      width: 100%;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid #FCEAF1;
+      color: var(--cocoa);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .settings-row:last-child { border-bottom: none; }
+    .settings-row:active { background: #FFF5F9; }
+    .settings-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .set-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .settings-arrow {
+      font-size: 12px;
+      color: var(--cocoa-light);
+      font-weight: 600;
+    }
+
+    /* Authentic Phone App Dock (4 Large Squircle App Icons at Bottom) */
+    .phone-chassis .mobile-nav.phone-app-dock {
+      margin: 4px 12px 4px !important;
+      padding: 8px 10px !important;
+      border-radius: 26px !important;
+      background: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(20px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 8px 24px rgba(232, 85, 138, 0.16), inset 0 1px 0 rgba(255,255,255,0.8) !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .dock-app-btn {
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 2px 0;
+      border-radius: 16px;
+    }
+    .dock-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 10px rgba(232, 85, 138, 0.16);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dock-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--cocoa-light);
+    }
+    .dock-app-btn.active .dock-ico {
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 7px 14px rgba(232, 85, 138, 0.3);
+    }
+    .dock-app-btn.active .dock-lbl {
+      color: var(--pink-deep);
+    }
+    .dock-app-btn:active .dock-ico {
+      transform: scale(0.92);
+    }
+
+    /* Hide floating FAB on Home, Chat, Settings */
+    body.hide-fab .phone-chassis .mobile-fab {
+      display: none !important;
+    }
+
+
+    /* ==========================================
+       ✚ 水色天堂 / 天使界隈 (Tenshi Kaiwai)
+       Mizuiro · 药盒美学 · 全面适配小手机与全部学习页
+       ========================================== */
+    [data-theme="tenshi"] {
+      --t-white: #FFFFFF;
+      --t-ice: #F5FAFE;
+      --t-frost: #EDF7FE;
+      --t-blue-ghost: #E8F4FD;
+      --t-blue-pale: #E1F5FE;
+      --t-blue-light: #B3E5FC;
+      --t-blue: #81D4FA;
+      --t-blue-mid: #4FC3F7;
+      --t-text: #455A64;
+      --t-text-dark: #1E293B;
+      --t-text-light: #78909C;
+      --t-text-pale: #90A4AE;
+      --t-pink: #FCE4EC;
+      --t-pink-light: #FFF0F5;
+
+      --t-font-pixel: 'DotGothic16', 'Zen Maru Gothic', monospace;
+      --t-font-body: 'Shippori Mincho', 'Noto Sans SC', serif;
+
+      --t-glass: rgba(255, 255, 255, 0.62);
+      --t-glass-heavy: rgba(255, 255, 255, 0.78);
+      --t-shadow: 0 4px 22px rgba(129, 212, 250, 0.18);
+      --t-shadow-soft: 0 2px 12px rgba(129, 212, 250, 0.1);
+      --t-glow: 0 0 10px rgba(129, 212, 250, 0.35), 0 0 24px rgba(129, 212, 250, 0.14);
+      --t-glow-text: 0 0 6px rgba(129, 212, 250, 0.32), 0 0 14px rgba(129, 212, 250, 0.12);
+      --t-lace-inset:
+        inset 0 0 0 1.5px rgba(255,255,255,0.8),
+        inset 0 0 0 3px rgba(179,229,252,0.22),
+        inset 0 0 0 4.5px rgba(255,255,255,0.55);
+
+      /* Remap core palette variables to Mizuiro Tenshi Kaiwai */
+      --bg-cream: #F5FAFE;
+      --bg-card: #FFFFFF;
+      --pink-soft: #E8F4FD;
+      --pink-mid: #B3E5FC;
+      --pink-main: #81D4FA;
+      --pink-deep: #299FD9;
+      --cocoa: #263238;
+      --cocoa-light: #607D8B;
+      --mint-soft: #E1F5FE;
+      --mint-text: #0277BD;
+      --lemon-soft: #FFF0F5;
+      --lemon-text: #AD5D7E;
+      --lavender-soft: #EDF7FE;
+      --lavender-text: #4A7BB5;
+      --border-pink: #B3E5FC;
+      --shadow-soft: 0 4px 20px rgba(129, 212, 250, 0.16);
+    }
+
+    /* Hide floating decos in non-tenshi themes */
+    .tenshi-deco, .tenshi-corner-tr, .tenshi-corner-bl, .tenshi-cross-mark {
+      display: none;
+    }
+
+    [data-theme="tenshi"] body {
+      background-color: #E8F4FD !important;
+      background-image:
+        radial-gradient(ellipse at 25% 20%, rgba(255,255,255,0.85) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 75%, rgba(179,229,252,0.45) 0%, transparent 55%),
+        radial-gradient(#B3E5FC 1.4px, transparent 1.4px) !important;
+      background-size: 100% 100%, 100% 100%, 24px 24px !important;
+      font-family: var(--t-font-body) !important;
+      color: var(--t-text-dark);
+    }
+
+    [data-theme="tenshi"] .cute-font,
+    [data-theme="tenshi"] .tenshi-pixel,
+    [data-theme="tenshi"] .app-icon-label,
+    [data-theme="tenshi"] .dock-lbl,
+    [data-theme="tenshi"] .phone-clock,
+    [data-theme="tenshi"] .phone-island,
+    [data-theme="tenshi"] .app-sub-title,
+    [data-theme="tenshi"] .section-title {
+      font-family: var(--t-font-pixel) !important;
+      letter-spacing: 0.6px;
+    }
+
+    /* Mini-Phone Chassis in Tenshi Kaiwai */
+    [data-theme="tenshi"] .phone-chassis {
+      background: linear-gradient(180deg, #F5FAFE 0%, #EDF7FE 55%, #FFFFFF 100%) !important;
+      border: 8px solid #FFFFFF !important;
+      box-shadow:
+        0 0 0 2px #B3E5FC,
+        0 24px 60px rgba(79, 195, 247, 0.24),
+        inset 0 0 0 1px rgba(179, 229, 252, 0.5) !important;
+    }
+    [data-theme="tenshi"] .phone-side-btn {
+      background: linear-gradient(180deg, #E1F5FE, #81D4FA) !important;
+    }
+    [data-theme="tenshi"] .phone-status-bar {
+      background: rgba(245, 250, 254, 0.92) !important;
+      color: var(--t-text-light) !important;
+    }
+    [data-theme="tenshi"] .phone-island {
+      background: #FFFFFF !important;
+      color: #4A7BB5 !important;
+      border: 1px dotted var(--t-blue-light);
+      box-shadow: var(--t-glow) !important;
+    }
+    [data-theme="tenshi"] .island-dot {
+      background: var(--t-blue-mid) !important;
+      box-shadow: 0 0 8px var(--t-blue) !important;
+    }
+    [data-theme="tenshi"] .phone-battery {
+      background: rgba(255,255,255,0.8) !important;
+      border: 1px dotted var(--t-blue-light) !important;
+      color: var(--t-text-light) !important;
+    }
+
+    /* Tenshi Floating Decorations & L-Shaped Corner Brackets */
+    @keyframes tenshi-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    @keyframes tenshi-glow-pulse {
+      0%, 100% { opacity: 0.35; text-shadow: 0 0 6px rgba(129,212,250,0.25); }
+      50% { opacity: 0.72; text-shadow: 0 0 14px rgba(129,212,250,0.6); }
+    }
+    [data-theme="tenshi"] .tenshi-deco {
+      display: block;
+      position: absolute;
+      color: var(--t-blue);
+      pointer-events: none;
+      z-index: 1;
+      font-family: var(--t-font-pixel) !important;
+      text-shadow: 0 0 10px rgba(129, 212, 250, 0.45);
+    }
+    [data-theme="tenshi"] .td-1 { top: 54px; left: 14px; font-size: 13px; opacity: 0.45; animation: tenshi-float 5s ease-in-out infinite; }
+    [data-theme="tenshi"] .td-2 { top: 110px; right: 14px; font-size: 15px; opacity: 0.42; animation: tenshi-glow-pulse 4.5s ease-in-out infinite; }
+    [data-theme="tenshi"] .td-3 { bottom: 180px; left: 12px; font-size: 13px; opacity: 0.45; animation: tenshi-glow-pulse 4s ease-in-out infinite 0.6s; }
+    [data-theme="tenshi"] .td-4 { bottom: 130px; right: 18px; font-size: 15px; color: #F48FB1; opacity: 0.45; animation: tenshi-float 6s ease-in-out infinite 0.5s; }
+    [data-theme="tenshi"] .td-5 { top: 48%; left: 6px; font-size: 11px; opacity: 0.35; animation: tenshi-float 6.5s ease-in-out infinite 1s; }
+
+    [data-theme="tenshi"] .tenshi-corner { position: relative; }
+    [data-theme="tenshi"] .tenshi-corner::before {
+      content: ''; position: absolute; top: -1px; left: -1px; width: 14px; height: 14px;
+      border-top: 1.5px solid var(--t-blue); border-left: 1.5px solid var(--t-blue);
+      border-top-left-radius: 6px; pointer-events: none; z-index: 5; opacity: 0.8;
+    }
+    [data-theme="tenshi"] .tenshi-corner::after {
+      content: ''; position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px;
+      border-bottom: 1.5px solid var(--t-blue); border-right: 1.5px solid var(--t-blue);
+      border-bottom-right-radius: 6px; pointer-events: none; z-index: 5; opacity: 0.8;
+    }
+    [data-theme="tenshi"] .tenshi-corner-tr,
+    [data-theme="tenshi"] .tenshi-corner-bl {
+      display: block; position: absolute; width: 14px; height: 14px; pointer-events: none; z-index: 5; opacity: 0.8;
+    }
+    [data-theme="tenshi"] .tenshi-corner-tr {
+      top: -1px; right: -1px; border-top: 1.5px solid var(--t-blue); border-right: 1.5px solid var(--t-blue); border-top-right-radius: 6px;
+    }
+    [data-theme="tenshi"] .tenshi-corner-bl {
+      bottom: -1px; left: -1px; border-bottom: 1.5px solid var(--t-blue); border-left: 1.5px solid var(--t-blue); border-bottom-left-radius: 6px;
+    }
+    [data-theme="tenshi"] .tenshi-cross-mark {
+      display: block; position: absolute; font-size: 9px; color: var(--t-blue);
+      font-family: var(--t-font-pixel) !important; pointer-events: none; z-index: 6; opacity: 0.7;
+    }
+    [data-theme="tenshi"] .tenshi-cross-tl { top: -7px; left: 10px; }
+    [data-theme="tenshi"] .tenshi-cross-br { bottom: -7px; right: 10px; }
+
+    /* Home Widget, Cards, Pills & Buttons in Mizuiro Dotted Glass Style */
+    [data-theme="tenshi"] .home-widget {
+      background: var(--t-glass-heavy) !important;
+      backdrop-filter: blur(20px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+      border: 1px dotted var(--t-blue-light) !important;
+      box-shadow: var(--t-shadow), var(--t-lace-inset) !important;
+    }
+    [data-theme="tenshi"] .home-stat-pill {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border: 1px dotted var(--t-blue-light) !important;
+    }
+    [data-theme="tenshi"] .home-stat-num { color: #299FD9 !important; }
+    [data-theme="tenshi"] .day-dot {
+      background: rgba(245, 250, 254, 0.9) !important;
+      border: 1px dotted var(--t-blue-light) !important;
+      color: var(--t-text-light) !important;
+    }
+    [data-theme="tenshi"] .day-dot.done {
+      background: linear-gradient(135deg, #81D4FA, #4FC3F7) !important;
+      border-color: #4FC3F7 !important;
+      color: #fff !important;
+    }
+
+    /* Tenshi App Icons (Frosted Ice Squircle) */
+    [data-theme="tenshi"] .app-squircle,
+    [data-theme="tenshi"] .dock-ico {
+      border: 1px dotted var(--t-blue-light) !important;
+      box-shadow: var(--t-shadow-soft), inset 0 0 0 2px rgba(255,255,255,0.75) !important;
+    }
+    [data-theme="tenshi"] .app-dot-badge {
+      background: #4FC3F7 !important;
+      box-shadow: 0 2px 8px rgba(79, 195, 247, 0.45) !important;
+    }
+    [data-theme="tenshi"] .home-mini-tip {
+      background: rgba(255, 255, 255, 0.65) !important;
+      border: 1px dotted var(--t-blue-light) !important;
+      color: var(--t-text-light) !important;
+    }
+
+    /* Cards, Inputs, Buttons, Tables inside Sub-Apps */
+    [data-theme="tenshi"] .phone-chassis .card,
+    [data-theme="tenshi"] .settings-group,
+    [data-theme="tenshi"] .modal-box {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border: 1px dotted var(--t-blue-light) !important;
+      box-shadow: var(--t-shadow), var(--t-lace-inset) !important;
+    }
+    [data-theme="tenshi"] .washi-tape {
+      background: rgba(179, 229, 252, 0.55) !important;
+    }
+    [data-theme="tenshi"] .item-card,
+    [data-theme="tenshi"] .err-log-card,
+    [data-theme="tenshi"] .lore-card,
+    [data-theme="tenshi"] .dictation-box,
+    [data-theme="tenshi"] #quizMainBox {
+      background: #FAFDFF !important;
+      border: 1px dotted var(--t-blue-light) !important;
+    }
+    [data-theme="tenshi"] .item-card.mastered {
+      background: #F0F9FF !important;
+      border-color: #81D4FA !important;
+    }
+    [data-theme="tenshi"] .btn-pink {
+      background: linear-gradient(135deg, #81D4FA, #4FC3F7) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(79, 195, 247, 0.32) !important;
+    }
+    [data-theme="tenshi"] .btn-soft {
+      background: #E8F4FD !important;
+      color: #1E78B4 !important;
+      border: 1px dotted #B3E5FC;
+    }
+    [data-theme="tenshi"] .btn-outline,
+    [data-theme="tenshi"] .chip,
+    [data-theme="tenshi"] .app-back-btn {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border: 1px dotted var(--t-blue-light) !important;
+      color: #2C5E8A !important;
+    }
+    [data-theme="tenshi"] .chip.active {
+      background: #E1F5FE !important;
+      border-color: #4FC3F7 !important;
+      color: #0277BD !important;
+    }
+    [data-theme="tenshi"] input,
+    [data-theme="tenshi"] textarea,
+    [data-theme="tenshi"] select {
+      background: #FFFFFF !important;
+      border: 1px dotted var(--t-blue-light) !important;
+      color: #1E293B !important;
+    }
+    [data-theme="tenshi"] input:focus,
+    [data-theme="tenshi"] textarea:focus,
+    [data-theme="tenshi"] select:focus {
+      border-color: var(--t-blue-mid) !important;
+      box-shadow: 0 0 0 3px rgba(129, 212, 250, 0.22) !important;
+    }
+    [data-theme="tenshi"] .conj-table th {
+      background: #E1F5FE !important;
+      color: #0277BD !important;
+    }
+    [data-theme="tenshi"] .conj-table th,
+    [data-theme="tenshi"] .conj-table td {
+      border-color: #CFEBFD !important;
+    }
+    [data-theme="tenshi"] .conj-table th:first-child,
+    [data-theme="tenshi"] .conj-table td:first-child {
+      background: #EDF7FE !important;
+      box-shadow: 2px 0 6px rgba(129, 212, 250, 0.16) !important;
+    }
+    [data-theme="tenshi"] .conj-row-masu,
+    [data-theme="tenshi"] .conj-table tr.conj-row-masu td:first-child {
+      background: #D6F0FD !important;
+      color: #0277BD !important;
+    }
+    [data-theme="tenshi"] ruby rt {
+      color: #0288D1 !important;
+    }
+
+    /* Tenshi Dock Bar (Mizuiro Frosted Glass) */
+    [data-theme="tenshi"] .phone-chassis .mobile-nav.phone-app-dock {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(24px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+      border: 1px dotted rgba(179, 229, 252, 0.75) !important;
+      box-shadow: 0 6px 22px rgba(129, 212, 250, 0.18), inset 0 1px 0 rgba(255,255,255,0.85) !important;
+    }
+    [data-theme="tenshi"] .dock-app-btn.active .dock-lbl {
+      color: #0288D1 !important;
+    }
+    [data-theme="tenshi"] .dock-app-btn.active .dock-ico {
+      box-shadow: 0 6px 16px rgba(79, 195, 247, 0.35) !important;
+    }
+
+    /* Tenshi WeChat Chat High-Contrast & Mizuiro Glass Bubbles */
+    [data-theme="tenshi"] .wx-shell {
+      border: 1px dotted var(--t-blue-light) !important;
+      background: var(--t-ice) !important;
+    }
+    [data-theme="tenshi"] .wx-header,
+    [data-theme="tenshi"] .wx-footer {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: rgba(179, 229, 252, 0.55) !important;
+    }
+    [data-theme="tenshi"] .wx-feed {
+      background-color: #EFF8FE !important;
+    }
+    [data-theme="tenshi"] .wx-row.ai .wx-bubble {
+      background: rgba(255, 255, 255, var(--bubble-alpha, 0.76)) !important;
+      border: 1px dotted var(--t-blue-light) !important;
+      color: #1E293B !important;
+    }
+    [data-theme="tenshi"] .wx-row.user .wx-bubble {
+      background: rgba(179, 229, 252, var(--bubble-alpha, 0.8)) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      color: #0F2940 !important;
+    }
+    [data-theme="tenshi"] .wx-send-btn {
+      background: linear-gradient(135deg, #81D4FA, #4FC3F7) !important;
+      box-shadow: 0 2px 8px rgba(79, 195, 247, 0.32) !important;
+    }
+    [data-theme="tenshi"] .wx-input-row {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: 8px !important;
+      min-width: 0 !important;
+    }
+    [data-theme="tenshi"] .wx-input-row input {
+      flex: 1 1 auto !important;
+      width: 0 !important;
+      min-width: 0 !important;
+    }
+    [data-theme="tenshi"] .wx-send-btn {
+      flex-shrink: 0 !important;
+      white-space: nowrap !important;
+    }
+    [data-theme="tenshi"] .settings-group-title {
+      background: #F5FAFE !important;
+      border-bottom-color: #D6F0FD !important;
+    }
+    [data-theme="tenshi"] .settings-row {
+      border-bottom-color: #E8F4FD !important;
+      color: #1E293B !important;
+    }
+
     @keyframes slideUpSheet {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
@@ -1545,33 +2501,34 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">🍓</div>
-        <div>
-          <h1 class="brand-title cute-font">草莓奶油日语手账</h1>
-          <p class="brand-sub">JLPT N5 · 拼写听写 · 专项刷题 · 男生AI助教 & 世界书</p>
+  <div class="phone-desk">
+    <div class="phone-chassis" id="phoneChassis">
+      <!-- Cute Mini-Phone Side Buttons (Decorative on Desktop) -->
+      <div class="phone-side-btn phone-vol-up"></div>
+      <div class="phone-side-btn phone-vol-down"></div>
+      <div class="phone-side-btn phone-power"></div>
+
+      <!-- Tenshi Kaiwai Floating Ambient Decorations (only visible in tenshi theme) -->
+      <span class="tenshi-deco td-1">✚</span>
+      <span class="tenshi-deco td-2">✧</span>
+      <span class="tenshi-deco td-3">⋆</span>
+      <span class="tenshi-deco td-4">♡</span>
+      <span class="tenshi-deco td-5">✚</span>
+
+      <!-- Mini-Phone OS Status Bar + Dynamic Island -->
+      <div class="phone-status-bar">
+        <span class="phone-clock" id="phoneClock">09:41</span>
+        <div class="phone-island">
+          <span class="island-dot"></span>
+          <span id="islandTitle">✚ mizuiro OS</span>
+        </div>
+        <div class="phone-sys-icons">
+          <span>5G</span>
+          <span class="phone-battery">100%</span>
         </div>
       </div>
 
-      <div class="top-actions">
-        <button class="sync-pill" onclick="doDailyCheckin()" title="点击今日学习打卡">
-          <span>🔥 打卡 <strong id="streakDays" style="color:var(--pink-deep);">1</strong> 天</span>
-        </button>
-        <button class="sync-pill" onclick="openModal('syncModal')" title="保存状态">
-          <span class="dot" id="syncDot"></span>
-          <span id="syncLabel">已自动保存</span>
-        </button>
-        <button class="btn-outline" onclick="openModal('apiModal')">🔌 API</button>
-        <button class="btn-outline hide-mobile" onclick="toggleGlobalFurigana()" id="dFuriBtn">あ 振假名:开</button>
-        <button class="btn-outline hide-mobile" onclick="openBackupModal('export')">📦 选择性导入/导出</button>
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImportFileSelected(event)" />
-        <button class="btn-outline" onclick="openModal('installModal')">📱 App</button>
-      </div>
-    </div>
-  </header>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImportFileSelected(event)" />
 
   <!-- Main Workspace -->
   <div class="container">
@@ -1631,26 +2588,152 @@
 
     <!-- Main Panels -->
     <main>
-      <div class="mobile-speed-bar show-mobile-flex">
-        <span>🔊 语速：
-          <button class="chip active" id="mRate075" style="padding:3px 8px;font-size:11px;" onclick="setSpeechRate(0.75)">0.75x</button>
-          <button class="chip" id="mRate10" style="padding:3px 8px;font-size:11px;" onclick="setSpeechRate(1.0)">1.0x</button>
-          <button class="chip active" id="mFuriBtn" style="padding:3px 8px;font-size:11px;" onclick="toggleGlobalFurigana()">あ振假名</button>
-        </span>
-        <span style="display:flex;gap:5px;">
-          <button class="chip" style="padding:3px 9px;font-size:11px;" onclick="openBackupModal('export')">📦导入/导出</button>
-        </span>
-      </div>
+      <!-- TAB 0: MINI-PHONE HOME SCREEN (NO DUPLICATE APPS WITH BOTTOM DOCK!) -->
+      <section id="tab-home">
+        <!-- Tenshi Kaiwai / Kawaii Hero Widget -->
+        <div class="home-widget tenshi-corner">
+          <span class="tenshi-corner-tr"></span>
+          <span class="tenshi-corner-bl"></span>
+          <span class="tenshi-cross-mark tenshi-cross-tl">✚</span>
+          <span class="tenshi-cross-mark tenshi-cross-br">✚</span>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <div class="cute-font tenshi-pixel" id="homeWidgetTitle" style="font-size:18px;color:var(--pink-deep);line-height:1.25;">✚ 水色天堂 · 日语手账</div>
+              <div style="font-size:11.5px;color:var(--cocoa-light);margin-top:3px;">第 20 课进阶冲刺 · mizuiro study os ✧</div>
+            </div>
+            <button class="btn-pink" style="padding:6px 13px;font-size:12px;flex-shrink:0;" onclick="doDailyCheckin()">
+              ✚ 打卡 <strong id="streakDays">1</strong>天
+            </button>
+          </div>
+
+          <!-- Read-only status summary (not duplicate nav buttons) -->
+          <div class="home-stat-row">
+            <div class="home-stat-pill">
+              <span class="home-stat-num" id="homeDueVocabNum">0</span>
+              <span class="home-stat-lbl">今日待复习</span>
+            </div>
+            <div class="home-stat-pill">
+              <span class="home-stat-num" id="homeUnpracQuizNum">0</span>
+              <span class="home-stat-lbl">待刷进阶题</span>
+            </div>
+            <div class="home-stat-pill">
+              <span class="home-stat-num" id="homeAiVocabNum">0</span>
+              <span class="home-stat-lbl">AI聊天词本</span>
+            </div>
+          </div>
+
+          <!-- 7-Day Check-in Dots inside Widget -->
+          <div class="checkin-strip" id="homeCheckinStrip" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- Clean App Icon Grid: ONLY apps NOT in the bottom Dock (zero duplication!) -->
+        <div class="app-grid">
+          <button class="app-icon-tile" onclick="switchTab('diary')">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#E8F4FD,#B3E5FC);">
+              <span>📔</span>
+            </div>
+            <span class="app-icon-label">手账本</span>
+          </button>
+
+          <button class="app-icon-tile" onclick="switchTab('grammar')">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#F3ECFF,#D7C4FF);">
+              <span>🌸</span>
+            </div>
+            <span class="app-icon-label">语法本</span>
+          </button>
+
+          <button class="app-icon-tile" onclick="switchTab('verbtable')">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#E1F5FE,#81D4FA);">
+              <span>📊</span>
+            </div>
+            <span class="app-icon-label">动词变形</span>
+          </button>
+
+          <button class="app-icon-tile" onclick="switchTab('dictation')">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#FFF0F5,#FCE4EC);">
+              <span>✍️</span>
+            </div>
+            <span class="app-icon-label">听写特训</span>
+          </button>
+
+          <button class="app-icon-tile" onclick="switchTab('settings')">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#EDF7FE,#CFD8DC);">
+              <span>⚙️</span>
+            </div>
+            <span class="app-icon-label">系统设置</span>
+          </button>
+        </div>
+
+        <div class="home-mini-tip">
+          <span>✚ 词库、刷题、聊天已固定在底部 Dock，桌面只放独立工具 App，干净不重复 ✧</span>
+        </div>
+      </section>
+
+      <!-- TAB 7: SYSTEM SETTINGS APP (HOUSES ALL UTILITY BUTTONS FROM OLD TOPBAR) -->
+      <section id="tab-settings" style="display:none;">
+        <div class="app-sub-bar">
+          <button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button>
+          <span class="app-sub-title cute-font">⚙️ 系统设置与工具</span>
+          <span style="width:46px;"></span>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">✧ 主题外观与接口</div>
+          <button class="settings-row" onclick="toggleAppTheme()">
+            <div class="settings-row-left"><span class="set-ico" style="background:#E1F5FE;">✚</span><span>小手机主题风格</span></div>
+            <span class="switch-pill switch-on" id="themeTogglePill">✚ 水色天堂</span>
+          </button>
+          <button class="settings-row" onclick="openModal('apiModal')">
+            <div class="settings-row-left"><span class="set-ico" style="background:#EDF7FE;">🔌</span><span>自定义 AI API 设置</span></div>
+            <span class="settings-arrow">配置 ›</span>
+          </button>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">🎧 朗读与注音偏好</div>
+          <div class="settings-row" style="cursor:default;">
+            <div class="settings-row-left"><span class="set-ico" style="background:#E8F8F2;">🔊</span><span>日语朗读语速</span></div>
+            <div style="display:flex;gap:5px;">
+              <button class="chip active" id="mRate075" style="padding:4px 10px;font-size:11.5px;" onclick="setSpeechRate(0.75)">0.75x 慢</button>
+              <button class="chip" id="mRate10" style="padding:4px 10px;font-size:11.5px;" onclick="setSpeechRate(1.0)">1.0x 原</button>
+            </div>
+          </div>
+          <button class="settings-row" onclick="toggleGlobalFurigana()">
+            <div class="settings-row-left"><span class="set-ico" style="background:#FFF7E0;">あ</span><span>全站汉字振假名注音</span></div>
+            <span class="switch-pill switch-on" id="mFuriBtn">已开启</span>
+          </button>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title">📦 数据备份与桌面安装</div>
+          <button class="settings-row" onclick="openBackupModal('export')">
+            <div class="settings-row-left"><span class="set-ico" style="background:#E6F4FF;">📦</span><span>选择性导入 / 导出备份</span></div>
+            <span class="settings-arrow">打开 ›</span>
+          </button>
+          <button class="settings-row" onclick="openModal('syncModal')">
+            <div class="settings-row-left"><span class="set-ico" style="background:#E8F8F2;">☁️</span><span>本地自动保存状态</span></div>
+            <span style="font-size:11.5px;color:var(--mint-text);font-weight:700;" id="syncLabel">已自动保存</span>
+          </button>
+          <button class="settings-row" onclick="openModal('installModal')">
+            <div class="settings-row-left"><span class="set-ico" style="background:#FFE6F0;">📱</span><span>添加到手机主屏幕指南</span></div>
+            <span class="settings-arrow">查看 ›</span>
+          </button>
+        </div>
+      </section>
+
       <!-- TAB 1: DIARY -->
-      <section id="tab-diary">
+      <section id="tab-diary" style="display:none;">
+        <div class="app-sub-bar">
+          <button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button>
+          <span class="app-sub-title cute-font">📔 每日学习手账</span>
+          <span style="width:46px;"></span>
+        </div>
         <div class="card">
           <div class="washi-tape"></div>
           <div class="section-head">
-            <h2 class="section-title cute-font">📔 每日日语学习手账</h2>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-soft" onclick="doDailyCheckin()">☀️ 今日白天打卡</button>
-              <button class="btn-pink" onclick="openNewDiaryModal()">＋ 写今日手账</button>
-            </div>
+            <h2 class="section-title cute-font">学习记录</h2>
+            <button class="btn-pink" onclick="openNewDiaryModal()">＋ 写新笔记</button>
           </div>
           <div id="diaryList"></div>
         </div>
@@ -1658,6 +2741,7 @@
 
       <!-- TAB 2: VOCAB + ANKI SRS SPACED REPETITION + RUBY FURIGANA -->
       <section id="tab-vocab" style="display:none;">
+        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">🎧 生词与 Anki 词库</span><span style="width:46px;"></span></div>
         <!-- Anki Spaced Repetition Review Card Box -->
         <div class="card" style="background:linear-gradient(145deg,#FFFFFF,#FFF5F9);">
           <div class="washi-tape"></div>
@@ -1665,7 +2749,7 @@
             <h2 class="section-title cute-font">🧠 Anki 间隔重复记忆复习队列</h2>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <span class="sync-pill" id="srsSummaryPill">今日到期 0 词 · 已进入长期记忆 0 词</span>
-              <button class="btn-soft" onclick="toggleGlobalFurigana()">あ 切换振假名</button>
+
             </div>
           </div>
           <p style="font-size:12.5px;color:var(--cocoa-light);margin-top:0;">
@@ -1674,20 +2758,28 @@
           <div id="ankiSrsBox" class="dictation-box"></div>
         </div>
 
-        <!-- Full Vocabulary List with Ruby Furigana -->
+        <!-- Full Vocabulary List with Ruby Furigana & Learned (已背) Tabs -->
         <div class="card">
           <div class="section-head">
-            <h2 class="section-title cute-font">🎧 生词听读本（自动振假名注音）</h2>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn-soft" onclick="toggleMask('blind')" id="btnBlind">🙈 盲听</button>
-              <button class="btn-soft" onclick="toggleMask('kanji')" id="btnKanji">遮日文</button>
-              <button class="btn-soft" onclick="toggleMask('meaning')" id="btnMeaning">遮中文</button>
-              <button class="btn-pink" onclick="openModal('vocabModal')">＋ 加单词</button>
+            <h2 class="section-title cute-font">🎧 生词听读本</h2>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="btn-soft" style="padding:5px 10px;font-size:12px;" onclick="toggleMask('blind')" id="btnBlind">🙈 盲听</button>
+              <button class="btn-soft" style="padding:5px 10px;font-size:12px;" onclick="toggleMask('kanji')" id="btnKanji">遮日文</button>
+              <button class="btn-soft" style="padding:5px 10px;font-size:12px;" onclick="toggleMask('meaning')" id="btnMeaning">遮中文</button>
+              <button class="btn-pink" style="padding:5px 12px;font-size:12px;" onclick="openModal('vocabModal')">＋ 加词</button>
             </div>
           </div>
+
+          <!-- Learned / Unlearned Cute Pill Tabs -->
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <button class="btn-pink" id="vTabUnlearned" style="padding:6px 12px;font-size:12.5px;" onclick="setVocabStatusTab('UNLEARNED')">🌱 待背 (<span id="countUnlearnedVocab">0</span>)</button>
+            <button class="btn-soft" id="vTabLearned" style="padding:6px 12px;font-size:12.5px;" onclick="setVocabStatusTab('LEARNED')">✅ 已背 (<span id="countLearnedVocab">0</span>)</button>
+            <button class="btn-soft" id="vTabAll" style="padding:6px 12px;font-size:12.5px;" onclick="setVocabStatusTab('ALL')">📚 全部 (<span id="countVocabTabAll">0</span>)</button>
+          </div>
+
           <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-            <input type="text" id="vocabSearch" style="flex:1;min-width:180px;" placeholder="🔍 搜索日语单词、假名或中文释义..." oninput="renderVocab()" />
-            <select id="vocabLessonFilter" style="width:auto;" onchange="renderVocab()">
+            <input type="text" id="vocabSearch" style="flex:1;min-width:140px;" placeholder="🔍 搜索日语、假名或中文..." oninput="renderVocab()" />
+            <select id="vocabLessonFilter" style="width:100%;" onchange="renderVocab()">
               <option value="ALL">📚 大家的日语上册（全部25课）</option>
               <option value="第1课">📘 第1课</option>
               <option value="第2课">📘 第2课</option>
@@ -1716,12 +2808,7 @@
               <option value="第25课">📘 第25课</option>
               <option value="CUSTOM">✨ 自定义/AI添加</option>
             </select>
-            <select id="vocabMasterFilter" style="width:auto;" onchange="renderVocab()">
-              <option value="ALL">全部状态（<span id="countVocab">0</span>）</option>
-              <option value="DUE">⏰ 今日到期需复习</option>
-              <option value="LEARNING">🌱 学习中（间隔&lt;7天）</option>
-              <option value="MASTERED">⭐ 已进入长期记忆（≥7天）</option>
-            </select>
+            <span id="countVocab" style="display:none;">0</span>
           </div>
           <div class="grid-2" id="vocabList"></div>
         </div>
@@ -1729,6 +2816,7 @@
 
       <!-- TAB 3: GRAMMAR -->
       <section id="tab-grammar" style="display:none;">
+        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">🌸 语法与助词本</span><span style="width:46px;"></span></div>
         <div class="card">
           <div class="washi-tape"></div>
           <div class="section-head">
@@ -1751,6 +2839,7 @@
 
       <!-- TAB: VERB CONJUGATION TABLE (FROM IMAGE, MASU-FORM HIGHLIGHTED) -->
       <section id="tab-verbtable" style="display:none;">
+        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">📊 动词变形活用总表</span><span style="width:46px;"></span></div>
         <div class="card">
           <div class="washi-tape"></div>
           <div class="section-head">
@@ -2017,6 +3106,7 @@
 
       <!-- TAB 4: SPELLING & DICTATION (NEW!) -->
       <section id="tab-dictation" style="display:none;">
+        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">✍️ 拼写与听写特训</span><span style="width:46px;"></span></div>
         <div class="card">
           <div class="washi-tape"></div>
           <div class="section-head">
@@ -2057,6 +3147,7 @@
 
       <!-- TAB 5: PRACTICE QUIZ BANK (UPGRADED WITH TODAY STATS, PRACTICED HISTORY & AI GENERATOR) -->
       <section id="tab-practice" style="display:none;">
+        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">📝 20课进阶题库</span><span style="width:46px;"></span></div>
         <div class="card">
           <div class="washi-tape"></div>
           <div class="section-head">
@@ -2073,13 +3164,13 @@
 
           <!-- Category & History Tabs -->
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-            <button class="btn-pink" id="qTabAll" onclick="setQuizCategory('ALL')">全部题库</button>
-            <button class="btn-soft" id="qTabUnpracticed" onclick="setQuizCategory('UNPRACTICED')">🆕 未练习新题 (<span id="unpracticedCount">0</span>)</button>
-            <button class="btn-soft" id="qTabPracticed" onclick="setQuizCategory('PRACTICED')">📜 已练习过的题目 (<span id="practicedCount">0</span>)</button>
-            <button class="btn-soft" id="qTabParticle" onclick="setQuizCategory('助词专项')">🎯 助词填空</button>
-            <button class="btn-soft" id="qTabMasu" onclick="setQuizCategory('动词ます形')">🔄 ます形变形</button>
+            <button class="btn-pink" id="qTabUnpracticed" onclick="setQuizCategory('UNPRACTICED')">🆕 待刷题库 (<span id="unpracticedCount">0</span>)</button>
+            <button class="btn-soft" id="qTabPracticed" onclick="setQuizCategory('PRACTICED')">📜 已出题库 (<span id="practicedCount">0</span>)</button>
+            <button class="btn-soft" id="qTabParticle" onclick="setQuizCategory('助词专项')">🎯 助词新题</button>
+            <button class="btn-soft" id="qTabMasu" onclick="setQuizCategory('动词变形与句型')">🔄 动词句型新题</button>
+            <button class="btn-soft" id="qTabPlain" onclick="setQuizCategory('普通形与简体')">💬 普通形新题</button>
             <button class="btn-soft" id="qTabWrong" onclick="setQuizCategory('WRONG')">📕 错题本 (<span id="wrongCount">0</span>)</button>
-            <button class="btn-outline" onclick="switchTab('verbtable'); setTimeout(()=>document.getElementById('vcTrainerBox').scrollIntoView({behavior:'smooth'}),100)">📊 去练动词变形</button>
+
           </div>
 
           <!-- AI Adaptive Difficulty Quiz Generator Box -->
@@ -2139,6 +3230,7 @@
         <div id="aiPanel-chat" class="wx-shell">
           <!-- WeChat Top Bar -->
           <div class="wx-header">
+            <button class="wx-back-chevron" onclick="switchTab('home')" title="返回桌面">‹</button>
             <div class="wx-title-group" onclick="openPersonaModal()">
               <div class="wx-avatar" id="coachAvatarView" style="width:34px;height:34px;border-radius:7px;font-size:18px;">🐶</div>
               <div style="min-width:0;flex:1;">
@@ -2249,33 +3341,34 @@
     </main>
   </div>
 
-  <!-- Mobile Floating Quick-Add Button -->
-  <button class="mobile-fab" onclick="openNewEntryModal()" title="记一笔新笔记">＋</button>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-nav">
-    <button class="m-nav-btn active" data-tab="diary" onclick="switchTab('diary')">
-      <span style="font-size:16px;">📔</span><span>手账</span>
+
+  <!-- Authentic Phone App Bottom Dock (4 Cute App Icons, Zero Overlap with Home Grid) -->
+  <nav class="mobile-nav phone-app-dock">
+    <button class="dock-app-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="dock-ico" style="background:linear-gradient(145deg,#E1F5FE,#B3E5FC);">🏠</span>
+      <span class="dock-lbl">桌面</span>
     </button>
-    <button class="m-nav-btn" data-tab="vocab" onclick="switchTab('vocab')">
-      <span style="font-size:16px;">🎧</span><span>生词</span>
+    <button class="dock-app-btn" data-tab="vocab" onclick="switchTab('vocab')">
+      <span class="dock-ico" style="background:linear-gradient(145deg,#EDF7FE,#81D4FA);position:relative;">
+        🎧<span class="app-dot-badge" id="appBadgeVocab" style="display:none;">0</span>
+      </span>
+      <span class="dock-lbl">词库</span>
     </button>
-    <button class="m-nav-btn" data-tab="grammar" onclick="switchTab('grammar')">
-      <span style="font-size:16px;">🌸</span><span>语法</span>
+    <button class="dock-app-btn" data-tab="practice" onclick="switchTab('practice')">
+      <span class="dock-ico" style="background:linear-gradient(145deg,#FFF0F5,#FCE4EC);position:relative;">
+        📝<span class="app-dot-badge" id="appBadgeQuiz" style="display:none;">0</span>
+      </span>
+      <span class="dock-lbl">刷题</span>
     </button>
-    <button class="m-nav-btn" data-tab="verbtable" onclick="switchTab('verbtable')">
-      <span style="font-size:16px;">📊</span><span>变形表</span>
-    </button>
-    <button class="m-nav-btn" data-tab="dictation" onclick="switchTab('dictation')">
-      <span style="font-size:16px;">✍️</span><span>听写</span>
-    </button>
-    <button class="m-nav-btn" data-tab="practice" onclick="switchTab('practice')">
-      <span style="font-size:16px;">📝</span><span>练习</span>
-    </button>
-    <button class="m-nav-btn" data-tab="ai" onclick="switchTab('ai')">
-      <span style="font-size:16px;">💬</span><span>聊天</span>
+    <button class="dock-app-btn" data-tab="ai" onclick="switchTab('ai')">
+      <span class="dock-ico" style="background:linear-gradient(145deg,#E8F4FD,#B3E5FC);">💬</span>
+      <span class="dock-lbl">聊天</span>
     </button>
   </nav>
+  <div class="phone-home-bar"><span></span></div>
+    </div> <!-- /.phone-chassis -->
+  </div> <!-- /.phone-desk -->
 
   <!-- MODAL: Add / Edit Diary -->
   <div class="modal-backdrop" id="diaryModal">
@@ -2826,7 +3919,8 @@
     let dictCorrectCount = 0;
 
     // Quiz State
-    let quizCategory = 'ALL';
+    let quizCategory = 'UNPRACTICED';
+    let quizJustAnsweredId = null;
     let quizIndex = 0;
     let quizStreak = 0;
 
@@ -3117,6 +4211,18 @@
       ['連れて行って', 'つれていって'], ['連れて来ます', 'つれてきます'], ['送ります', 'おくります'],
       ['紹介', 'しょうかい'], ['案内', 'あんない'], ['説明', 'せつめい'], ['考えます', 'かんがえます'],
       ['着きます', 'つきます'], ['取ったら', 'とったら'], ['頑張りましょう', 'がんばりましょう'],
+      ['渋谷駅', 'しぶやえき'], ['東京駅', 'とうきょうえき'], ['普通形', 'ふつうけい'], ['辞書形', 'じしょけい'],
+      ['自動詞', 'じどうし'], ['他動詞', 'たどうし'], ['形容詞', 'けいようし'], ['動詞', 'どうし'], ['名詞', 'めいし'],
+      ['忙しくありませんでした', 'いそがしくありませんでした'], ['忙しくなかった', 'いそがしくなかった'],
+      ['忙しくない', 'いそがしくない'], ['忙しかった', 'いそがしかった'], ['忙しく', 'いそがしく'],
+      ['借りる', 'かりる'], ['借り', 'かり'], ['降りて', 'おりて'], ['降り', 'おり'],
+      ['取ら', 'とら'], ['取り', 'とり'], ['取る', 'とる'], ['取って', 'とって'],
+      ['登った', 'のぼった'], ['登る', 'のぼる'], ['登って', 'のぼって'], ['登り', 'のぼり'],
+      ['忘れ', 'わすれ'], ['忘ら', 'わすら'], ['忘れて', 'わすれて'], ['忘れる', 'わすれる'],
+      ['描いたり', 'かいたり'], ['描いて', 'かいて'], ['描きたり', 'かきたり'], ['描くたり', 'かくたり'],
+      ['聞いたり', 'きいたり'], ['聞いて', 'きいて'], ['聞きたり', 'ききたり'], ['聞くたり', 'きくたり'],
+      ['行く', 'いく'], ['行った', 'いった'], ['行き', 'いき'], ['日本', 'にほん'],
+      ['休み', 'やすみ'], ['前に', 'まえに'], ['前', 'まえ'], ['時', 'とき'], ['絵', 'え'], ['日', 'ひ'],
       ['私', 'わたし'], ['父', 'ちち'], ['母', 'はは'], ['猫', 'ねこ'], ['花', 'はな'], ['本', 'ほん'],
       ['紙', 'かみ'], ['山', 'やま'], ['町', 'まち'], ['歌', 'うた'], ['店', 'みせ'], ['朝', 'あさ'],
       ['雨', 'あめ'], ['右', 'みぎ'], ['左', 'ひだり'], ['上', 'うえ'], ['下', 'した'], ['中', 'なか']
@@ -3145,40 +4251,60 @@
     function renderSentenceRuby(sentence) {
       let text = String(sentence || '');
       if (!text) return '';
-      // Tokenize using longest-match against SENTENCE_FURIGANA_MAP + user vocab dictionary
       const dynamicPairs = (state.vocabs || [])
         .filter(v => v.word && v.kana && v.word !== v.kana && /[一-龯]/.test(v.word))
         .map(v => [v.word, v.kana]);
       const dict = [...dynamicPairs, ...SENTENCE_FURIGANA_MAP].sort((a, b) => b[0].length - a[0].length);
 
-      let out = '';
-      let pos = 0;
-      while (pos < text.length) {
-        let matched = null;
-        for (const [w, k] of dict) {
-          if (text.startsWith(w, pos)) {
-            matched = [w, k];
-            break;
+      // Helper to annotate a plain segment without inline 漢字(かな)
+      const annotatePlain = (seg) => {
+        let out = '';
+        let pos = 0;
+        while (pos < seg.length) {
+          let matched = null;
+          for (const [w, k] of dict) {
+            if (seg.startsWith(w, pos)) {
+              matched = [w, k];
+              break;
+            }
+          }
+          if (matched) {
+            out += renderWordRuby(matched[0], matched[1]);
+            pos += matched[0].length;
+          } else {
+            out += esc(seg[pos]);
+            pos++;
           }
         }
-        if (matched) {
-          out += renderWordRuby(matched[0], matched[1]);
-          pos += matched[0].length;
-        } else {
-          out += esc(text[pos]);
-          pos++;
+        return out;
+      };
+
+      // Support explicit inline furigana like 漢字(かんじ) or 漢字（かんじ） from AI or user edits
+      const inlineRe = /([一-龯々ヶ]+)[（(]([ぁ-んァ-ンー]+)[）)]/g;
+      let result = '';
+      let lastIdx = 0;
+      let m;
+      while ((m = inlineRe.exec(text)) !== null) {
+        if (m.index > lastIdx) {
+          result += annotatePlain(text.slice(lastIdx, m.index));
         }
+        result += `<ruby>${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>`;
+        lastIdx = inlineRe.lastIndex;
       }
-      return out;
+      if (lastIdx < text.length) {
+        result += annotatePlain(text.slice(lastIdx));
+      }
+      return result;
     }
 
     function toggleGlobalFurigana() {
       state.showFurigana = (state.showFurigana === false) ? true : false;
       document.body.classList.toggle('hide-furigana', !state.showFurigana);
-      const dBtn = document.getElementById('dFuriBtn');
       const mBtn = document.getElementById('mFuriBtn');
-      if (dBtn) dBtn.textContent = state.showFurigana ? 'あ 振假名:开' : 'あ 振假名:关';
-      if (mBtn) mBtn.classList.toggle('active', !!state.showFurigana);
+      if (mBtn) {
+        mBtn.className = 'switch-pill ' + (state.showFurigana ? 'switch-on' : 'switch-off');
+        mBtn.textContent = state.showFurigana ? '已开启' : '已关闭';
+      }
       persistState();
       showToast(state.showFurigana ? '✨ 已开启全站汉字振假名注音' : '🙈 已隐藏振假名（纯汉字阅读测试）');
     }
@@ -3401,12 +4527,12 @@
               <span class="tag tag-lavender">${esc(e.time)} · ${esc(e.category)}</span>
               ${e.audio ? `<button class="chip" style="padding:2px 8px;font-size:11px;" onclick="speakJp('${escAttr(e.audio)}')">🔊 朗读</button>` : ''}
             </div>
-            <div style="font-weight:700;margin:6px 0 4px;">${esc(e.question)}</div>
-            <div style="font-size:12.5px;">
-              <span style="color:#D9385A;">❌ 你的误选：<strong>${esc(e.chosen)}</strong></span> ｜ 
-              <span style="color:var(--mint-text);">✅ 正确答案：<strong>${esc(e.answer)}</strong></span>
+            <div style="font-weight:700;margin:6px 0 4px;line-height:1.9;">${renderSentenceRuby(e.question)}</div>
+            <div style="font-size:12.5px;line-height:1.8;">
+              <span style="color:#D9385A;">❌ 你的误选：<strong>${renderSentenceRuby(e.chosen)}</strong></span> ｜ 
+              <span style="color:var(--mint-text);">✅ 正确答案：<strong>${renderSentenceRuby(e.answer)}</strong></span>
             </div>
-            <div style="color:var(--cocoa-light);font-size:12px;margin-top:4px;">📌 解析：${esc(e.explain)}</div>
+            <div style="color:var(--cocoa-light);font-size:12px;margin-top:4px;line-height:1.7;">📌 解析：${renderSentenceRuby(e.explain)}</div>
           </div>
         `).join('') : '<p style="font-size:12.5px;color:var(--cocoa-light);margin:0;">暂无做题错题记录，继续保持！</p>';
       }
@@ -3570,33 +4696,38 @@
       showToast('📥 所选模块已成功恢复！');
     }
 
+    function updatePhoneClock() {
+      const el = document.getElementById('phoneClock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    }
+    updatePhoneClock();
+    setInterval(updatePhoneClock, 15000);
+
     function adjustMobileChatHeight() {
-      const aiSec = document.getElementById('tab-ai');
-      if (!aiSec || !document.body.classList.contains('on-chat-tab')) return;
-      if (window.innerWidth <= 880) {
-        const topbarH = document.querySelector('.topbar')?.offsetHeight || 48;
-        const navH = document.querySelector('.mobile-nav')?.offsetHeight || 58;
-        aiSec.style.height = (window.innerHeight - topbarH - navH - 12) + 'px';
-      } else {
-        aiSec.style.height = '';
-      }
+      // Flexbox inside .phone-chassis automatically fits chat 100% cleanly on both desktop mini-phone & real mobile!
     }
     window.addEventListener('resize', adjustMobileChatHeight);
 
     function switchTab(tab) {
-      ['diary', 'vocab', 'grammar', 'verbtable', 'dictation', 'practice', 'ai'].forEach(id => {
-        document.getElementById('tab-' + id).style.display = id === tab ? 'block' : 'none';
+      ['home', 'diary', 'vocab', 'grammar', 'verbtable', 'dictation', 'practice', 'ai', 'settings'].forEach(id => {
+        const el = document.getElementById('tab-' + id);
+        if (el) el.style.display = id === tab ? 'block' : 'none';
       });
-      document.querySelectorAll('.nav-btn, .m-nav-btn').forEach(btn => {
+      document.querySelectorAll('.nav-btn, .dock-app-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       document.body.classList.toggle('on-chat-tab', tab === 'ai');
-      const fab = document.querySelector('.mobile-fab');
-      if (fab) fab.style.setProperty('display', tab === 'ai' ? 'none' : '', 'important');
+      document.body.classList.toggle('hide-fab', ['home', 'ai', 'settings', 'verbtable', 'dictation', 'practice'].includes(tab));
+      const containerEl = document.querySelector('.phone-chassis .container');
+      if (containerEl) containerEl.scrollTop = 0;
+
       if (tab === 'ai') {
         toggleAiSubPanel('chat');
         setTimeout(adjustMobileChatHeight, 20);
       }
+      if (tab === 'home') { updateCounts(); renderCheckins(); }
       if (tab === 'vocab') { renderAnkiSrsBox(); renderVocab(); }
       if (tab === 'verbtable') renderVcQuestion();
       if (tab === 'dictation') { renderDictationCard(false); renderErrorArchives(); }
@@ -3604,19 +4735,32 @@
     }
 
     function updateCounts() {
-      document.getElementById('countDiary').textContent = state.diaries.length;
-      const cVoc = document.getElementById('countVocab');
-      if (cVoc) cVoc.textContent = state.vocabs.length;
-      const dueBadge = document.getElementById('countDueSrs');
-      if (dueBadge) dueBadge.textContent = '待复习 ' + getDueVocabs().length;
-      document.getElementById('countGrammar').textContent = state.grammars.length;
-      document.getElementById('countQuiz').textContent = getActiveQuizList().length + '题';
+      const dueNum = getDueVocabs().length;
+      const practicedMap = state.practicedHistory || {};
+      const unpracQuiz = (state.quizBank || BUILTIN_QUIZ_BANK).filter(q => !practicedMap[q.id]).length;
+      const aiVocabNum = (state.aiVocabs || []).length;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('countDiary', state.diaries.length);
+      setTxt('countVocab', state.vocabs.length);
+      setTxt('countDueSrs', '待复习 ' + dueNum);
+      setTxt('countGrammar', state.grammars.length);
+      setTxt('countQuiz', unpracQuiz + '题');
       const enabledLore = (state.worldbook || []).filter(w => w.enabled).length;
-      document.getElementById('countLore').textContent = enabledLore + '条';
-      document.getElementById('activeLoreSummary').textContent = '📖 已挂载 ' + enabledLore + ' 条世界书';
-      document.getElementById('wrongCount').textContent = (state.wrongQuizIds || []).length;
-      const aiVocabBadge = document.getElementById('aiVocabCountBadge');
-      if (aiVocabBadge) aiVocabBadge.textContent = (state.aiVocabs || []).length;
+      setTxt('countLore', enabledLore + '条');
+      setTxt('activeLoreSummary', '📖 已挂载 ' + enabledLore + ' 条世界书');
+      setTxt('wrongCount', (state.wrongQuizIds || []).length);
+      setTxt('aiVocabCountBadge', aiVocabNum);
+
+      // Home screen widget & app icon badges
+      setTxt('homeDueVocabNum', dueNum);
+      setTxt('homeUnpracQuizNum', unpracQuiz);
+      setTxt('homeAiVocabNum', aiVocabNum);
+
+      const bVocab = document.getElementById('appBadgeVocab');
+      if (bVocab) { bVocab.textContent = dueNum > 99 ? '99+' : dueNum; bVocab.style.display = dueNum > 0 ? 'flex' : 'none'; }
+      const bQuiz = document.getElementById('appBadgeQuiz');
+      if (bQuiz) { bQuiz.textContent = unpracQuiz; bQuiz.style.display = unpracQuiz > 0 ? 'flex' : 'none'; }
     }
 
     // Check-in System
@@ -3647,7 +4791,9 @@
         const done = list.includes(iso);
         html += `<div class="day-dot ${done ? 'done' : ''}">${labels[d.getDay()]}<br/>${done ? '🍓' : '·'}</div>`;
       }
-      strip.innerHTML = html;
+      if (strip) strip.innerHTML = html;
+      const homeStrip = document.getElementById('homeCheckinStrip');
+      if (homeStrip) homeStrip.innerHTML = html;
     }
 
     // Speech Synthesis
@@ -3696,52 +4842,77 @@
       `).join('');
     }
 
-    // Render Vocab
+    let vocabStatusTab = 'UNLEARNED'; // 'UNLEARNED' | 'LEARNED' | 'ALL'
+
+    function setVocabStatusTab(tab) {
+      vocabStatusTab = tab;
+      ['vTabUnlearned', 'vTabLearned', 'vTabAll'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = 'btn-soft';
+      });
+      const map = { 'UNLEARNED': 'vTabUnlearned', 'LEARNED': 'vTabLearned', 'ALL': 'vTabAll' };
+      if (map[tab] && document.getElementById(map[tab])) {
+        document.getElementById(map[tab]).className = 'btn-pink';
+      }
+      renderVocab();
+    }
+
+    // Render Vocab with 待背 / 已背 support
     function renderVocab() {
       const kw = (document.getElementById('vocabSearch')?.value || '').trim().toLowerCase();
       const lf = document.getElementById('vocabLessonFilter')?.value || 'ALL';
-      const mf = document.getElementById('vocabMasterFilter')?.value || 'ALL';
       const today = getTodayIso();
-      const list = state.vocabs.filter(v => {
-        const srs = ensureSrsFields(v);
+
+      const allVocabs = state.vocabs || [];
+      const learnedCnt = allVocabs.filter(v => !!v.mastered).length;
+      const unlearnedCnt = allVocabs.length - learnedCnt;
+      const elU = document.getElementById('countUnlearnedVocab');
+      const elL = document.getElementById('countLearnedVocab');
+      const elA = document.getElementById('countVocabTabAll');
+      if (elU) elU.textContent = unlearnedCnt;
+      if (elL) elL.textContent = learnedCnt;
+      if (elA) elA.textContent = allVocabs.length;
+
+      const list = allVocabs.filter(v => {
+        ensureSrsFields(v);
         const matchKw = !kw || v.word.toLowerCase().includes(kw) || v.kana.toLowerCase().includes(kw) || v.meaning.toLowerCase().includes(kw);
         const lessonTag = v.lesson || (v.pos && v.pos.match(/第\d+课/)?.[0]) || 'CUSTOM';
         const matchLf = lf === 'ALL' || lessonTag === lf;
-        let matchMf = true;
-        if (mf === 'DUE') matchMf = srs.dueDate <= today;
-        else if (mf === 'MASTERED') matchMf = srs.interval >= 7;
-        else if (mf === 'LEARNING') matchMf = srs.interval < 7;
-        return matchKw && matchLf && matchMf;
+        let matchStatus = true;
+        if (vocabStatusTab === 'UNLEARNED') matchStatus = !v.mastered;
+        else if (vocabStatusTab === 'LEARNED') matchStatus = !!v.mastered;
+        return matchKw && matchLf && matchStatus;
       });
       const wrap = document.getElementById('vocabList');
       if (!list.length) {
-        wrap.innerHTML = '<p style="color:var(--cocoa-light);">暂无匹配的生词卡片～</p>';
+        wrap.innerHTML = vocabStatusTab === 'LEARNED'
+          ? '<p style="color:var(--cocoa-light);text-align:center;padding:16px;">「已背词库」还是空的哦，在待背词库点「✅ 已背」就会收进这里啦 🍓</p>'
+          : '<p style="color:var(--cocoa-light);text-align:center;padding:16px;">这一页的生词都已经背完啦，太厉害啦 ✨</p>';
         return;
       }
       wrap.innerHTML = list.map(v => {
         const srs = ensureSrsFields(v);
-        const isDue = srs.dueDate <= today;
-        const isLongTerm = srs.interval >= 7;
+        const isLearned = !!v.mastered;
         return `
-        <div class="item-card ${isLongTerm ? 'mastered' : ''}">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+        <div class="item-card ${isLearned ? 'mastered' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:5px;flex-wrap:wrap;">
             <span class="tag">${esc(v.pos || '生词')}</span>
-            <div style="display:flex;gap:5px;align-items:center;">
-              <span class="tag ${isDue ? '' : 'tag-mint'}" style="font-size:11px;">
-                ${isDue ? '⏰ 今日到期' : '📅 ' + srs.dueDate + ' 复习'}
-              </span>
-              <button class="btn-soft" style="padding:4px 10px;font-size:12px;" onclick="speakJp('${escAttr(v.kana || v.word)}')">🔊</button>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <button class="${isLearned ? 'btn-mint' : 'btn-soft'}" style="padding:4px 9px;font-size:11.5px;" onclick="toggleMastered('${v.id}')">
+                ${isLearned ? '🌟 已背' : '✅ 标已背'}
+              </button>
+              <button class="btn-soft" style="padding:4px 9px;font-size:12px;" onclick="speakJp('${escAttr(v.kana || v.word)}')">🔊</button>
               <button class="chip" style="padding:4px 8px;" onclick="deleteItem('vocabs','${v.id}')">×</button>
             </div>
           </div>
-          <div style="font-size:22px;font-weight:700;margin:4px 0 6px;">
+          <div style="font-size:21px;font-weight:700;margin:4px 0 5px;">
             <span class="${maskState.kanji ? 'masked' : ''}" onclick="this.classList.toggle('revealed')">${renderWordRuby(v.word, v.kana)}</span>
           </div>
           <div style="font-size:14px;font-weight:700;margin-bottom:8px;">
             <span class="${maskState.meaning ? 'masked' : ''}" onclick="this.classList.toggle('revealed')">${esc(v.meaning)}</span>
           </div>
           ${v.example ? `
-            <div style="background:#FFF5F9;border-radius:12px;padding:8px 10px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <div style="background:#FFF5F9;border-radius:12px;padding:7px 10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <span>${renderSentenceRuby(v.example)}</span>
               <button class="chip" style="flex-shrink:0;" onclick="speakJp('${escAttr(v.example)}')">🔊</button>
             </div>
@@ -3754,9 +4925,20 @@
       const item = state.vocabs.find(v => v.id === id);
       if (item) {
         item.mastered = !item.mastered;
+        const srs = ensureSrsFields(item);
+        if (item.mastered) {
+          srs.interval = Math.max(7, srs.interval || 7);
+          srs.reps = Math.max(2, srs.reps || 2);
+          srs.dueDate = addDaysIso(srs.interval);
+        } else {
+          srs.interval = 0;
+          srs.reps = 0;
+          srs.dueDate = getTodayIso();
+        }
         persistState();
+        renderAnkiSrsBox();
         renderVocab();
-        showToast(item.mastered ? '⭐ 太棒啦！标记为已掌握' : '🌱 已移回背诵中');
+        showToast(item.mastered ? '🌟 已移入「已背词库」啦！' : '🌱 已移回「待背词库」');
       }
     }
 
@@ -4018,19 +5200,23 @@
       if (praEl) praEl.textContent = totalPracticed;
     }
 
+    let singleReviewQuizId = null;
+
     function setQuizCategory(cat) {
       quizCategory = cat;
       quizIndex = 0;
-      ['qTabAll', 'qTabUnpracticed', 'qTabPracticed', 'qTabParticle', 'qTabMasu', 'qTabWrong'].forEach(id => {
+      quizJustAnsweredId = null;
+      singleReviewQuizId = null;
+      ['qTabUnpracticed', 'qTabPracticed', 'qTabParticle', 'qTabMasu', 'qTabPlain', 'qTabWrong'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.className = 'btn-soft';
       });
       const map = {
-        'ALL': 'qTabAll',
         'UNPRACTICED': 'qTabUnpracticed',
         'PRACTICED': 'qTabPracticed',
         '助词专项': 'qTabParticle',
-        '动词ます形': 'qTabMasu',
+        '动词变形与句型': 'qTabMasu',
+        '普通形与简体': 'qTabPlain',
         'WRONG': 'qTabWrong'
       };
       if (map[cat] && document.getElementById(map[cat])) {
@@ -4039,27 +5225,13 @@
       renderQuizQuestion();
     }
 
-    function buildListeningQuestionsFromVocab() {
-      if (state.vocabs.length < 3) return [];
-      return state.vocabs.slice(0, 30).map(v => {
-        const others = state.vocabs.filter(x => x.id !== v.id).slice(0, 15).sort(() => 0.5 - Math.random()).slice(0, 3);
-        const options = [v.meaning, ...others.map(o => o.meaning)];
-        return {
-          id: 'lq_' + v.id,
-          category: '听音辨词',
-          question: '🔊 请点击播放发音，选出你听到的日语单词中文意思：',
-          cn: `提示词性：${v.pos || 'N5生词'}`,
-          audio: v.kana || v.word,
-          answer: v.meaning,
-          options,
-          explain: `发音对应的是「${v.word}（${v.kana}）」，意思是「${v.meaning}」。`
-        };
-      });
-    }
-
     function getActiveQuizList() {
       const all = [...(state.quizBank || BUILTIN_QUIZ_BANK)];
       const practicedMap = state.practicedHistory || {};
+      if (singleReviewQuizId) {
+        const one = all.find(q => q.id === singleReviewQuizId);
+        return one ? [one] : [];
+      }
       if (quizCategory === 'WRONG') {
         const wrongSet = new Set((state.wrongQuizIds || []).filter(id => !String(id).startsWith('lq_')));
         return all.filter(q => wrongSet.has(q.id));
@@ -4070,8 +5242,54 @@
       if (quizCategory === 'PRACTICED') {
         return all.filter(q => !!practicedMap[q.id]);
       }
-      if (quizCategory === 'ALL') return all;
-      return all.filter(q => q.category === quizCategory);
+      if (quizCategory === '动词变形与句型') {
+        return all.filter(q => !practicedMap[q.id] && (q.category === '动词变形与句型' || q.category === '动词ます形'));
+      }
+      // Other category filters only show unpracticed questions so brushing never repeats!
+      return all.filter(q => !practicedMap[q.id] && q.category === quizCategory);
+    }
+
+    function deleteQuizById(qId) {
+      if (!qId) return;
+      state.quizBank = (state.quizBank || []).filter(item => item.id !== qId);
+      state.wrongQuizIds = (state.wrongQuizIds || []).filter(id => id !== qId);
+      if (state.practicedHistory && state.practicedHistory[qId]) {
+        delete state.practicedHistory[qId];
+      }
+      if (singleReviewQuizId === qId) singleReviewQuizId = null;
+      quizJustAnsweredId = null;
+      persistState();
+      renderQuizQuestion();
+      showToast('🗑️ 已删除该道题目');
+    }
+
+    function toggleSelectAllPracticed(checkAll) {
+      document.querySelectorAll('.prac-del-chk').forEach(cb => { cb.checked = checkAll; });
+    }
+
+    function deleteSelectedPracticedQuizzes() {
+      const ids = Array.from(document.querySelectorAll('.prac-del-chk:checked')).map(cb => cb.value);
+      if (!ids.length) return showToast('请先勾选要删除的题目哦～');
+      const idSet = new Set(ids);
+      state.quizBank = (state.quizBank || []).filter(q => !idSet.has(q.id));
+      state.wrongQuizIds = (state.wrongQuizIds || []).filter(id => !idSet.has(id));
+      if (state.practicedHistory) {
+        ids.forEach(id => delete state.practicedHistory[id]);
+      }
+      persistState();
+      renderQuizQuestion();
+      showToast(`🗑️ 已批量删除 ${ids.length} 道题目`);
+    }
+
+    function resetSelectedToUnpracticed() {
+      const ids = Array.from(document.querySelectorAll('.prac-del-chk:checked')).map(cb => cb.value);
+      if (!ids.length) return showToast('请先勾选要重新放回待刷题库的题目～');
+      if (state.practicedHistory) {
+        ids.forEach(id => delete state.practicedHistory[id]);
+      }
+      persistState();
+      renderQuizQuestion();
+      showToast(`🔄 已将 ${ids.length} 道题放回「🆕 待刷题库」`);
     }
 
     function renderQuizQuestion() {
@@ -4081,101 +5299,128 @@
       const box = document.getElementById('quizMainBox');
       const navBar = document.getElementById('quizNavBar');
 
-      // Special rich list view when viewing "📜 已练习过的题目"
-      if (quizCategory === 'PRACTICED') {
+      // Rich archive view for "📜 已出题库" (supports search, batch delete, single delete, edit, re-do)
+      if (quizCategory === 'PRACTICED' && !singleReviewQuizId) {
         navBar.style.display = 'none';
         const practicedMap = state.practicedHistory || {};
         if (!list.length) {
-          box.innerHTML = '<p style="text-align:center;color:var(--cocoa-light);">还没有练习记录哦，快去刷几道题吧 🍓</p>';
+          box.innerHTML = '<p style="text-align:center;color:var(--cocoa-light);">「已出题库」还是空的哦，去「🆕 待刷题库」做完的题会自动归档到这里 🍓</p>';
+          document.getElementById('quizProgressLabel').textContent = '已出题库（0 题）';
+          document.getElementById('quizItemStatusTag').textContent = '';
           return;
         }
-        document.getElementById('quizProgressLabel').textContent = `共已练习过 ${list.length} 道题目（支持随时点击重做）`;
+        const kw = (document.getElementById('pracSearchInput')?.value || '').trim().toLowerCase();
+        const filtered = list.filter(q => !kw || (q.question || '').toLowerCase().includes(kw) || (q.cn || '').toLowerCase().includes(kw) || (q.explain || '').toLowerCase().includes(kw));
+
+        document.getElementById('quizProgressLabel').textContent = `📜 已出题库共 ${list.length} 题（不会在刷题中重复出现，可随时查阅或勾选删除）`;
         document.getElementById('quizItemStatusTag').textContent = '';
-        box.innerHTML = list.map((q, idx) => {
-          const rec = practicedMap[q.id] || {};
-          return `
-            <div class="item-card" style="margin-bottom:10px;background:#fff;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                <div>
-                  <span class="tag tag-lavender">${esc(q.category)}</span>
-                  <span class="tag ${rec.lastCorrect ? 'tag-mint' : ''}">
-                    ${rec.lastCorrect ? '✅ 上次答对' : '❌ 上次答错'} · 已练 ${rec.count || 1} 次
-                  </span>
+        box.innerHTML = `
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+            <input type="text" id="pracSearchInput" value="${escAttr(kw)}" placeholder="🔍 搜索已出过的题目或考点..." style="flex:1;min-width:150px;padding:7px 12px;font-size:14px !important;" oninput="renderQuizQuestion()" />
+            <button class="chip" onclick="toggleSelectAllPracticed(true)">☑️ 全选</button>
+            <button class="chip" onclick="toggleSelectAllPracticed(false)">取消</button>
+            <button class="btn-soft" style="padding:6px 11px;font-size:12px;" onclick="resetSelectedToUnpracticed()">🔄 放回待刷</button>
+            <button class="btn-outline" style="padding:6px 11px;font-size:12px;color:#D9385A;" onclick="deleteSelectedPracticedQuizzes()">🗑️ 删除选中</button>
+          </div>
+          ${filtered.length ? filtered.map((q, idx) => {
+            const rec = practicedMap[q.id] || {};
+            return `
+              <div class="item-card" style="margin-bottom:10px;background:#fff;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                    <input type="checkbox" class="prac-del-chk" value="${q.id}" style="width:18px !important;height:18px !important;accent-color:var(--pink-main);" />
+                    <span class="tag tag-lavender">${esc(q.category)}</span>
+                    <span class="tag ${rec.lastCorrect ? 'tag-mint' : ''}">
+                      ${rec.lastCorrect ? '✅ 答对' : '❌ 答错'} · ${rec.count || 1}次
+                    </span>
+                  </label>
+                  <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    ${q.audio ? `<button class="chip" style="padding:3px 9px;" onclick="speakJp('${escAttr(q.audio)}')">🔊</button>` : ''}
+                    <button class="btn-outline" style="padding:4px 9px;font-size:12px;" onclick="openEditQuizModal('${q.id}')">✏️ 修改</button>
+                    <button class="btn-soft" style="padding:4px 9px;font-size:12px;" onclick="practiceSpecificQuestion('${q.id}')">🔄 重练</button>
+                    <button class="chip" style="padding:4px 9px;color:#D9385A;" onclick="deleteQuizById('${q.id}')">🗑️ 删除</button>
+                  </div>
                 </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  ${q.audio ? `<button class="chip" style="padding:3px 9px;" onclick="speakJp('${escAttr(q.audio)}')">🔊</button>` : ''}
-                  <button class="btn-outline" style="padding:4px 9px;font-size:12px;" onclick="openEditQuizModal('${q.id}')">✏️ 修改</button>
-                  <button class="btn-soft" style="padding:4px 10px;font-size:12px;" onclick="practiceSpecificQuestion('${q.id}')">🔄 重练</button>
-                </div>
+                <div style="font-weight:700;font-size:16px;margin:6px 0;line-height:1.9;">${idx + 1}. ${renderSentenceRuby(q.question)}</div>
+                <div style="font-size:12.5px;color:var(--cocoa-light);margin-bottom:4px;">${esc(q.cn || '')}</div>
+                <div style="font-size:13px;color:var(--mint-text);line-height:1.8;"><strong>正确答案：</strong>${renderSentenceRuby(q.answer)} <span style="color:var(--cocoa-light);">（${renderSentenceRuby(q.explain)}）</span></div>
               </div>
-              <div style="font-weight:700;font-size:15px;margin:4px 0;">${idx + 1}. ${esc(q.question)}</div>
-              <div style="font-size:13px;color:var(--mint-text);"><strong>正确答案：</strong>${esc(q.answer)} <span style="color:var(--cocoa-light);">（${esc(q.explain)}）</span></div>
+            `;
+          }).join('') : '<p style="text-align:center;color:var(--cocoa-light);">没有找到匹配的已出题目～</p>'}
+        `;
+        return;
+      }
+
+      if (!list.length) {
+        navBar.style.display = 'none';
+        document.getElementById('quizProgressLabel').textContent = '🎉 当前分类已全部刷完！';
+        document.getElementById('quizItemStatusTag').textContent = '';
+        box.innerHTML = quizCategory === 'WRONG'
+          ? '<p style="text-align:center;color:var(--mint-text);font-weight:700;">🎉 错题本目前是空的！继续保持全对战绩吧～</p>'
+          : `
+            <div style="text-align:center;padding:12px 4px;">
+              <div style="font-size:28px;margin-bottom:6px;">🎉</div>
+              <strong style="color:var(--pink-deep);font-size:15.5px;">待刷题目已全部刷完！</strong>
+              <p style="font-size:13px;color:var(--cocoa-light);margin:6px 0 14px;">
+                所有已做过的题目都已自动归入「📜 已出题库」，不会再重复出现。你可以让 AI 生成一批全新进阶题，或去已出题库回顾～
+              </p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn-pink" onclick="aiGeneratePracticeSet()">🪄 让 AI 生成 5 道新题</button>
+                <button class="btn-soft" onclick="setQuizCategory('PRACTICED')">📜 查看已出题库</button>
+              </div>
             </div>
           `;
-        }).join('');
         return;
       }
 
       navBar.style.display = 'flex';
-      if (!list.length) {
-        box.innerHTML = quizCategory === 'WRONG'
-          ? '<p style="text-align:center;color:var(--mint-text);font-weight:700;">🎉 错题本目前是空的！继续保持全对战绩吧～</p>'
-          : '<p style="text-align:center;">该分类下暂无未练习新题啦！点击上方「🪄 AI 生成 5 道新题」让助教出新题吧～</p>';
-        return;
-      }
       if (quizIndex >= list.length) quizIndex = 0;
       if (quizIndex < 0) quizIndex = list.length - 1;
       const q = list[quizIndex];
       const practicedRec = (state.practicedHistory || {})[q.id];
 
-      document.getElementById('quizProgressLabel').textContent = `第 ${quizIndex + 1} / ${list.length} 题 · 连对 ${quizStreak} 题 🔥`;
+      document.getElementById('quizProgressLabel').textContent = singleReviewQuizId
+        ? `🔄 单题重练模式（来自已出题库）`
+        : `待刷剩余 ${list.length} 题（第 ${quizIndex + 1} 题） · 连对 ${quizStreak} 题 🔥`;
       document.getElementById('quizItemStatusTag').textContent = practicedRec
-        ? `📜 此题已练过 ${practicedRec.count} 次（上次${practicedRec.lastCorrect ? '答对' : '答错'}）`
-        : '🆕 未练习新题';
+        ? `📜 已练 ${practicedRec.count} 次`
+        : '🆕 全新未刷题（做完自动进已出题库）';
 
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            ${singleReviewQuizId ? `<button class="btn-outline" style="padding:4px 10px;font-size:12px;" onclick="singleReviewQuizId=null;setQuizCategory('PRACTICED')">⬅️ 回已出题库</button>` : ''}
             <span class="tag tag-lavender">${esc(q.category)}</span>
             ${q.level ? `<span class="tag tag-lemon">${esc(q.level)}</span>` : ''}
           </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            ${!String(q.id).startsWith('lq_') ? `<button class="btn-outline" style="padding:5px 11px;font-size:12px;" onclick="openEditQuizModal('${q.id}')">✏️ 修改题目</button>` : ''}
-            ${q.audio ? `<button class="btn-soft" style="padding:5px 12px;font-size:12px;" onclick="speakJp('${escAttr(q.audio)}')">🔊 朗读</button>` : ''}
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <button class="btn-outline" style="padding:4px 10px;font-size:12px;" onclick="openEditQuizModal('${q.id}')">✏️ 修改</button>
+            <button class="btn-outline" style="padding:4px 10px;font-size:12px;color:#D9385A;" onclick="deleteQuizById('${q.id}')">🗑️ 删除</button>
+            ${q.audio ? `<button class="btn-soft" style="padding:4px 11px;font-size:12px;" onclick="speakJp('${escAttr(q.audio)}')">🔊 朗读</button>` : ''}
           </div>
         </div>
-        <div style="font-size:19px;font-weight:700;margin:10px 0 6px;color:var(--cocoa);line-height:1.5;">${esc(q.question)}</div>
+        <div style="font-size:20px;font-weight:700;margin:10px 0 8px;color:var(--cocoa);line-height:2.05;">${renderSentenceRuby(q.question)}</div>
         <div style="font-size:13px;color:var(--cocoa-light);margin-bottom:14px;">${esc(q.cn || '')}</div>
         <div id="quizOptionsWrap">
           ${q.options.map(opt => `
-            <button class="quiz-option" onclick="submitQuizAnswer(this, '${escAttr(opt)}', '${q.id}')">
-              <span>${esc(opt)}</span>
+            <button class="quiz-option" data-opt="${escAttr(opt)}" onclick="submitQuizAnswer(this, '${escAttr(opt)}', '${q.id}')">
+              <span style="line-height:1.9;">${renderSentenceRuby(opt)}</span>
             </button>
           `).join('')}
         </div>
-        <div id="quizExplainBox" style="display:none;margin-top:12px;background:#fff;padding:12px 14px;border-radius:14px;font-size:13.5px;border:1.5px solid var(--border-pink);line-height:1.6;"></div>
+        <div id="quizExplainBox" style="display:none;margin-top:12px;background:#fff;padding:12px 14px;border-radius:14px;font-size:13.5px;border:1.5px solid var(--border-pink);line-height:1.85;"></div>
       `;
-
-      if (q.category === '听音辨词' && q.audio) {
-        setTimeout(() => speakJp(q.audio), 250);
-      }
     }
 
     function practiceSpecificQuestion(qId) {
-      quizCategory = 'ALL';
-      ['qTabAll', 'qTabUnpracticed', 'qTabPracticed', 'qTabParticle', 'qTabMasu', 'qTabWrong'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.className = id === 'qTabAll' ? 'btn-pink' : 'btn-soft';
-      });
-      const list = getActiveQuizList();
-      const idx = list.findIndex(q => q.id === qId);
-      quizIndex = idx >= 0 ? idx : 0;
+      singleReviewQuizId = qId;
+      quizIndex = 0;
       renderQuizQuestion();
     }
 
     function submitQuizAnswer(btn, chosen, qId) {
-      const list = getActiveQuizList();
-      const q = list.find(item => item.id === qId) || list[quizIndex];
+      const q = (state.quizBank || BUILTIN_QUIZ_BANK).find(item => item.id === qId);
+      if (!q) return;
       const allBtns = document.querySelectorAll('#quizOptionsWrap .quiz-option');
       allBtns.forEach(b => b.disabled = true);
 
@@ -4189,6 +5434,7 @@
         lastCorrect: isRight,
         lastDate: new Date().toISOString().slice(0, 10)
       };
+      quizJustAnsweredId = q.id;
 
       if (isRight) {
         btn.classList.add('correct');
@@ -4199,9 +5445,6 @@
         btn.classList.add('wrong');
         quizStreak = 0;
         if (!state.wrongQuizIds.includes(q.id)) state.wrongQuizIds.push(q.id);
-        if (String(q.id).startsWith('lq_')) {
-          scheduleVocabForgotten(String(q.id).replace(/^lq_/, ''));
-        }
         logDetailedError('quiz', {
           category: q.category,
           question: q.question,
@@ -4212,22 +5455,38 @@
         });
         renderErrorArchives();
         allBtns.forEach(b => {
-          if (b.textContent.trim() === q.answer) b.classList.add('correct');
+          if (b.dataset.opt === q.answer) b.classList.add('correct');
         });
       }
       recordTodayPractice(1);
-      document.getElementById('quizProgressLabel').textContent = `第 ${quizIndex + 1} / ${list.length} 题 · 连对 ${quizStreak} 题 🔥`;
 
       const exp = document.getElementById('quizExplainBox');
       exp.style.display = 'block';
       exp.innerHTML = `
-        <strong>${isRight ? '🎉 回答正确！已计入今日练习统计！' : '📕 已自动收录进错题本 · 正确答案是「' + esc(q.answer) + '」'}</strong><br/>
-        ${esc(q.explain)}
+        <strong>${isRight ? '🎉 回答正确！此题已自动归入「📜 已出题库」（不会重复）' : '📕 已记入错题本 & 「📜 已出题库」 · 正确答案：' + renderSentenceRuby(q.answer)}</strong><br/>
+        ${renderSentenceRuby(q.explain)}
       `;
     }
 
-    function nextQuizQuestion() { quizIndex++; renderQuizQuestion(); }
-    function prevQuizQuestion() { quizIndex--; renderQuizQuestion(); }
+    function nextQuizQuestion() {
+      if (singleReviewQuizId) {
+        singleReviewQuizId = null;
+        setQuizCategory('PRACTICED');
+        return;
+      }
+      // If user just answered in an unpracticed queue, the answered question was removed from the queue, so keep quizIndex at same slot to avoid skipping!
+      if (quizJustAnsweredId && quizCategory !== 'WRONG' && quizCategory !== 'PRACTICED') {
+        quizJustAnsweredId = null;
+      } else {
+        quizIndex++;
+      }
+      renderQuizQuestion();
+    }
+    function prevQuizQuestion() {
+      quizJustAnsweredId = null;
+      quizIndex--;
+      renderQuizQuestion();
+    }
 
     function computeAdaptiveQuizProfile() {
       const hist = Object.values(state.practicedHistory || {});
@@ -4264,13 +5523,16 @@
       btn.textContent = '⏳ 进阶出题中...';
       showToast('🐶 正在根据你的第20课水平生成 5 道高阶练习题...');
       try {
-        const errHint = profile.recentErrors ? `\n她最近做错过的题目参考（可针对性出变式巩固）：${profile.recentErrors}` : '';
+        const existingStems = (state.quizBank || []).slice(0, 25).map(q => q.question).join(' | ');
+        const errHint = profile.recentErrors ? `\n她最近做错过的题目参考（可出全新变式巩固）：${profile.recentErrors}` : '';
         const raw = await callChatApi([
           { role: 'system', content: buildFullSystemPrompt('出进阶练习题 ' + topicDesc) },
-          { role: 'user', content: `请围绕「${topicDesc}」为我生成5道有挑战性的日语选择题。
+          { role: 'user', content: `请围绕「${topicDesc}」为我生成5道全新的、有挑战性的日语选择题。
 【难度要求】：${profile.diffInstruction}${errHint}
+【严禁重复】：绝对不要与以下已出过的题目重复或雷同：${existingStems}
+【假名注音要求】：为了方便阅读，题干(question)和选项(options)中出现的所有日语汉字，请尽量用 漢字(ひらがな) 格式紧跟标注平假名读音（例如：図書館(としょかん)で 本(ほん)を 借(か)りる 時(とき)），空位用（　）表示。
 严格返回合法JSON，不要 markdown 代码块：
-{"questions":[{"category":"助词专项 或 动词变形与句型 或 普通形与简体","level":"20课进阶","question":"有语境的挖空题干，空位用（　）表示","cn":"中文翻译与考点提示","audio":"填入正确答案后的完整日语原句","answer":"正确选项（必须与options中某一项完全一致）","options":["选项A","选项B","选项C","选项D"],"explain":"精准点破易错陷阱的解析"}]}` }
+{"questions":[{"category":"助词专项 或 动词变形与句型 或 普通形与简体","level":"20课进阶","question":"带汉字假名注音的挖空题干","cn":"中文翻译与考点提示","audio":"填入正确答案后的纯日语完整原句（不含括号注音，供朗读）","answer":"正确选项（必须与options中某一项完全一致）","options":["选项A","选项B","选项C","选项D"],"explain":"精准点破易错陷阱的解析"}]}` }
         ], true);
         const data = JSON.parse(raw.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim());
         if (data.questions?.length) {
@@ -4752,8 +6014,11 @@
             </div>
             <div style="display:flex;gap:5px;">
               <button class="btn-soft" style="padding:4px 9px;font-size:12px;" onclick="speakJp('${escAttr(v.kana || v.word)}')">🔊</button>
-              <button class="btn-mint" style="padding:4px 9px;font-size:11px;" onclick="syncOneAiVocabToMain('${v.id}')">
-                ${v.syncedToMain ? '✅ 已同步' : '＋ 进Anki'}
+              <button class="${v.mastered ? 'btn-mint' : 'btn-soft'}" style="padding:4px 8px;font-size:11px;" onclick="toggleAiVocabMastered('${v.id}')">
+                ${v.mastered ? '🌟 已背' : '✅ 已背'}
+              </button>
+              <button class="btn-outline" style="padding:4px 8px;font-size:11px;" onclick="syncOneAiVocabToMain('${v.id}')">
+                ${v.syncedToMain ? '已同步' : '＋Anki'}
               </button>
               <button class="chip" style="padding:4px 8px;" onclick="deleteAiVocab('${v.id}')">×</button>
             </div>
@@ -4801,6 +6066,16 @@
       renderAiVocabBook();
       closeModal('aiVocabModal');
       showToast('📒 已存入「AI聊天专属词本」！');
+    }
+
+    function toggleAiVocabMastered(id) {
+      const item = (state.aiVocabs || []).find(v => v.id === id);
+      if (item) {
+        item.mastered = !item.mastered;
+        persistState();
+        renderAiVocabBook();
+        showToast(item.mastered ? '🌟 已标记该聊天生词为已背！' : '🌱 已取消已背标记');
+      }
     }
 
     function deleteAiVocab(id) {
@@ -5497,7 +6772,38 @@
       return String(str || '').replace(/['"\\]/g, ' ');
     }
 
+
+    function applyAppTheme(themeName) {
+      const t = themeName === 'strawberry' ? 'strawberry' : 'tenshi';
+      state.theme = t;
+      if (t === 'tenshi') {
+        document.documentElement.setAttribute('data-theme', 'tenshi');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const pill = document.getElementById('themeTogglePill');
+      if (pill) {
+        pill.textContent = t === 'tenshi' ? '✚ 水色天堂' : '🍓 草莓奶油';
+      }
+      const titleEl = document.getElementById('homeWidgetTitle');
+      if (titleEl) {
+        titleEl.textContent = t === 'tenshi' ? '✚ 水色天堂 · 日语手账' : '🍓 草莓奶油 · 日语手账';
+      }
+      const islandEl = document.getElementById('islandTitle');
+      if (islandEl) {
+        islandEl.textContent = t === 'tenshi' ? '✚ mizuiro OS' : '🍓 草莓小手机 OS';
+      }
+    }
+
+    function toggleAppTheme() {
+      const next = (state.theme === 'strawberry') ? 'tenshi' : 'strawberry';
+      applyAppTheme(next);
+      persistState();
+      showToast(next === 'tenshi' ? '✚ 已切换为水色天堂 / 天使界隈主题' : '🍓 已切换为草莓奶油主题');
+    }
+
     function initRender() {
+      applyAppTheme(state.theme || 'tenshi');
       updateCounts();
       updatePracticeStatsUI();
       computeAdaptiveQuizProfile();
@@ -5511,6 +6817,13 @@
       renderWorldbook();
       ['rate075', 'mRate075'].forEach(id => document.getElementById(id)?.classList.toggle('active', state.speechRate === 0.75));
       ['rate10', 'mRate10'].forEach(id => document.getElementById(id)?.classList.toggle('active', state.speechRate === 1.0));
+      const mBtn = document.getElementById('mFuriBtn');
+      if (mBtn) {
+        const on = state.showFurigana !== false;
+        mBtn.className = 'switch-pill ' + (on ? 'switch-on' : 'switch-off');
+        mBtn.textContent = on ? '已开启' : '已关闭';
+      }
+      document.body.classList.add('hide-fab');
     }
 
     initRender();
@@ -5688,10 +7001,7 @@
           <div style="font-size:15px;margin-bottom:3px;">📖 世界书设定</div>
           <div style="font-size:11px;color:var(--lavender-text);font-weight:400;">管理常驻/触发记忆</div>
         </button>
-        <button class="btn-mint" style="padding:13px 10px;border-radius:16px;text-align:left;" onclick="closeModal('aiToolsSheet'); toggleAiSubPanel('aivocab');">
-          <div style="font-size:15px;margin-bottom:3px;">📒 AI聊天词本</div>
-          <div style="font-size:11px;color:var(--mint-text);font-weight:400;">查看/听写/同步生词</div>
-        </button>
+
         <button class="btn-outline" style="padding:12px 10px;border-radius:16px;text-align:left;grid-column:span 2;" onclick="closeModal('aiToolsSheet'); toggleAiSubPanel('extract');">
           <div style="font-size:14px;">🪄 粘贴文本智能拆解提取单词与语法</div>
         </button>
