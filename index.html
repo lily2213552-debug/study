@@ -2615,7 +2615,7 @@
 
 
     /* =========================================================
-       V22: PANEL VISIBILITY GUARD + FALLING FEATHERS & ANIMATIONS
+       V23: PANEL VISIBILITY GUARD + AMBIENT SPARKLES & RESULT MODAL
        ========================================================= */
     .ai-sub-hidden {
       display: none !important;
@@ -2626,6 +2626,40 @@
     .modal-backdrop { z-index: var(--z-modal) !important; }
     .toast { z-index: var(--z-toast) !important; }
     .conj-table th:first-child, .conj-table td:first-child { z-index: var(--z-sticky) !important; }
+
+    /* Ambient Sparkles Overlay (GPU-friendly, never blocks clicks) */
+    .tenshi-fx-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: var(--z-ambient);
+    }
+
+
+    .tenshi-sparkle {
+      position: absolute;
+      font-family: var(--t-font-pixel, monospace) !important;
+      color: rgba(255, 143, 182, 0.55);
+      text-shadow: 0 0 10px rgba(255, 184, 210, 0.6);
+      animation: sparkle-twinkle 4.5s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    [data-theme="tenshi"] .tenshi-sparkle {
+      color: rgba(129, 212, 250, 0.72);
+      text-shadow: 0 0 12px rgba(129, 212, 250, 0.85);
+    }
+    .ts-1 { top: 10%; left: 12%;  font-size: 13px; animation-delay: 0s; }
+    .ts-2 { top: 22%; right: 10%; font-size: 12px; animation-delay: 1.1s; }
+    .ts-3 { top: 44%; left: 6%;   font-size: 14px; animation-delay: 2.2s; }
+    .ts-4 { top: 64%; right: 8%;  font-size: 13px; animation-delay: 0.7s; }
+    .ts-5 { bottom: 16%; left: 18%; font-size: 14px; color: rgba(244, 143, 177, 0.65) !important; animation-delay: 1.8s; }
+    .ts-6 { bottom: 28%; right: 16%; font-size: 11px; animation-delay: 2.9s; }
+
+    @keyframes sparkle-twinkle {
+      0%, 100% { opacity: 0.2; transform: translateY(0) scale(0.85); }
+      50%      { opacity: 0.85; transform: translateY(-6px) scale(1.18); }
+    }
 
     /* Subtle Pearlescent Shimmer on Home Widget & Soft Float on App Icons */
     .home-widget {
@@ -2688,6 +2722,621 @@
       font-weight: 700;
     }
 
+
+    /* =========================================================
+       PRACTICE RESULT POPUP MODAL (水色天堂 & 草莓双主题美化弹窗)
+       ========================================================= */
+    #practiceResultModal {
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 18px !important;
+      background: rgba(30, 41, 59, 0.36);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .pr-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 28px;
+      padding: 22px 18px 18px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(255, 245, 250, 0.94));
+      border: 2px solid var(--border-pink);
+      box-shadow: 0 20px 48px rgba(232, 85, 138, 0.22);
+      text-align: center;
+      animation: prModalPop 0.24s cubic-bezier(0.22, 1.18, 0.36, 1);
+    }
+
+    [data-theme="tenshi"] .pr-modal-card {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(237, 247, 254, 0.93)) !important;
+      border: 1.5px dotted var(--t-blue-light) !important;
+      box-shadow: 0 18px 46px rgba(79, 195, 247, 0.28), var(--t-lace-inset) !important;
+    }
+
+    @keyframes prModalPop {
+      0%   { opacity: 0; transform: scale(0.88) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .pr-status-orb {
+      width: 58px;
+      height: 58px;
+      margin: -4px auto 10px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+    .pr-status-orb.ok     { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); }
+    .pr-status-orb.err    { background: linear-gradient(135deg, #FFE4EC, #FFC2D4); }
+    .pr-status-orb.reveal { background: linear-gradient(135deg, #E1F5FE, #B3E5FC); }
+
+    [data-theme="tenshi"] .pr-status-orb.ok {
+      background: linear-gradient(135deg, #E1F5FE, #81D4FA);
+      box-shadow: 0 0 18px rgba(129, 212, 250, 0.55);
+    }
+
+    .pr-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--cocoa);
+    }
+    .pr-title.ok     { color: var(--mint-text); }
+    .pr-title.err    { color: #D9385A; }
+    .pr-title.reveal { color: var(--pink-deep); }
+
+    .pr-subtitle {
+      font-size: 12px;
+      color: var(--cocoa-light);
+      margin-bottom: 12px;
+    }
+
+    .pr-answer-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px dashed var(--border-pink);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    [data-theme="tenshi"] .pr-answer-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px dotted var(--t-blue);
+    }
+
+    .pr-answer-main {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--cocoa);
+      line-height: 1.8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pr-answer-sub {
+      font-size: 13px;
+      color: var(--cocoa-light);
+      margin-top: 4px;
+    }
+
+    .pr-detail-box {
+      text-align: left;
+      background: #FFF9FC;
+      border: 1px solid var(--border-pink);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--cocoa);
+      margin-bottom: 14px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    [data-theme="tenshi"] .pr-detail-box {
+      background: #F5FAFE;
+      border: 1px dotted var(--t-blue-light);
+    }
+
+    .pr-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .pr-btn-stay {
+      flex: 0.9;
+      padding: 11px 10px;
+      font-size: 13px;
+      border-radius: 16px;
+    }
+    .pr-btn-next {
+      flex: 1.6;
+      padding: 11px 14px;
+      font-size: 15px;
+      border-radius: 16px;
+    }
+
+
+    /* =========================================================
+       WECHAT FRIEND PROFILE, USER PERSONA & EMOTIONAL CHAT UPGRADE
+       ========================================================= */
+    .wx-status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #48C78E;
+      margin-right: 4px;
+      vertical-align: middle;
+      box-shadow: 0 0 6px rgba(72, 199, 142, 0.7);
+    }
+    .wx-typing-indicator {
+      color: var(--pink-deep) !important;
+      font-weight: 700;
+    }
+    .wx-time-divider {
+      align-self: center;
+      font-size: 11px;
+      color: rgba(80, 72, 78, 0.72);
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin: 2px 0;
+    }
+    .wx-sys-notice {
+      align-self: center;
+      font-size: 11.5px;
+      color: #64748B;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      text-align: center;
+      max-width: 88%;
+    }
+    .wx-typing-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 2px;
+    }
+    .wx-typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink-deep);
+      opacity: 0.45;
+      animation: wxBounce 1.1s infinite ease-in-out;
+    }
+    .wx-typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .wx-typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes wxBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    .wx-bubble-tools {
+      margin-top: 7px;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .wx-mini-tool {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      color: var(--cocoa-light);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .wx-mini-tool:active { transform: scale(0.94); }
+
+    /* WeChat Contact Switcher Strip inside Friend Modal */
+    .wx-contact-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border-pink);
+      -webkit-overflow-scrolling: touch;
+    }
+    .wx-contact-strip::-webkit-scrollbar { display: none; }
+    .wx-contact-item {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 58px;
+      background: transparent;
+      padding: 2px 0;
+    }
+    .wx-contact-ava {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #FFF7FA;
+      border: 2px solid var(--border-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      overflow: hidden;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .wx-contact-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wx-contact-item.active .wx-contact-ava {
+      border-color: var(--pink-deep);
+      box-shadow: 0 4px 12px rgba(41, 159, 217, 0.28);
+      transform: translateY(-2px);
+    }
+    .wx-contact-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cocoa);
+      max-width: 58px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Authentic WeChat Friend Profile Card Header */
+    .wx-profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: linear-gradient(135deg, #FFFFFF, #F5FAFE);
+      border: 1.5px solid var(--border-pink);
+      border-radius: 20px;
+      padding: 13px;
+      margin-bottom: 14px;
+    }
+    .wx-profile-ava {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: #FFF0F6;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .wx-profile-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wx-profile-meta { min-width: 0; flex: 1; }
+    .wx-profile-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--cocoa);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .wx-profile-sub {
+      font-size: 11.5px;
+      color: var(--cocoa-light);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+    .wx-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+    }
+
+    /* Profile Section Divider inside Modal */
+    .wx-form-section {
+      background: #FAFDFF;
+      border: 1.5px solid var(--border-pink);
+      border-radius: 18px;
+      padding: 12px 12px 6px;
+      margin-bottom: 12px;
+    }
+    .wx-form-section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wx-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .trait-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .trait-chip {
+      background: #fff;
+      border: 1.5px solid var(--border-pink);
+      color: var(--cocoa);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .trait-chip.selected {
+      background: var(--pink-soft);
+      border-color: var(--pink-deep);
+      color: var(--pink-deep);
+      box-shadow: 0 2px 8px rgba(41, 159, 217, 0.16);
+    }
+
+
+    /* =========================================================
+       V26: INS-STYLE MINIMALIST FROSTED GLASS IMMERSIVE CHAT
+       ========================================================= */
+    .wx-shell {
+      background:
+        radial-gradient(ellipse at 18% 12%, rgba(255, 236, 244, 0.85) 0%, transparent 52%),
+        radial-gradient(ellipse at 85% 18%, rgba(235, 243, 255, 0.82) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 92%, rgba(246, 238, 255, 0.72) 0%, transparent 58%),
+        linear-gradient(180deg, #FAF7F9 0%, #F5F6FA 100%) !important;
+    }
+    [data-theme="tenshi"] .wx-shell {
+      background:
+        radial-gradient(ellipse at 16% 12%, rgba(212, 238, 255, 0.75) 0%, transparent 52%),
+        radial-gradient(ellipse at 84% 20%, rgba(255, 240, 247, 0.6) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 90%, rgba(232, 246, 255, 0.88) 0%, transparent 58%),
+        linear-gradient(180deg, #F3F8FD 0%, #F9FCFF 55%, #F1F6FC 100%) !important;
+    }
+
+    /* Ins-Style Translucent Floating Header */
+    .wx-header {
+      background: rgba(255, 255, 255, 0.46) !important;
+      backdrop-filter: blur(32px) saturate(185%) !important;
+      -webkit-backdrop-filter: blur(32px) saturate(185%) !important;
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.035), inset 0 -0.5px 0 rgba(255, 255, 255, 0.6) !important;
+    }
+    [data-theme="tenshi"] .wx-header {
+      background: rgba(255, 255, 255, 0.48) !important;
+      border-bottom: 0.5px solid rgba(186, 230, 253, 0.55) !important;
+      box-shadow: 0 4px 24px rgba(125, 211, 252, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+
+    .wx-title-name {
+      font-weight: 600 !important;
+      letter-spacing: 0.3px;
+      color: #1E293B !important;
+    }
+    .wx-title-sub {
+      font-size: 11px !important;
+      color: #64748B !important;
+      letter-spacing: 0.2px;
+    }
+
+    .wx-icon-btn {
+      background: rgba(255, 255, 255, 0.5) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.88) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+      border-radius: 999px !important;
+      padding: 5px 11px !important;
+      color: #334155 !important;
+    }
+    .wx-icon-btn.tts-on {
+      background: rgba(224, 242, 254, 0.65) !important;
+      border-color: rgba(125, 211, 252, 0.72) !important;
+      color: #0369A1 !important;
+    }
+
+    /* Immersive Airy Message Feed */
+    .wx-feed {
+      background-color: transparent !important;
+      padding: 18px 14px 20px !important;
+      gap: 16px !important;
+    }
+
+    @keyframes wxMsgIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .wx-row {
+      animation: wxMsgIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 10px !important;
+    }
+    .wx-avatar {
+      border-radius: 50% !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08) !important;
+    }
+    .wx-sender-name {
+      font-size: 10.5px !important;
+      letter-spacing: 0.3px;
+      color: rgba(71, 85, 105, 0.72) !important;
+      margin-bottom: 4px !important;
+    }
+
+    /* Ins-Style Frosted Glass Bubbles */
+    .wx-bubble {
+      backdrop-filter: blur(28px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+      border-radius: 20px !important;
+      padding: 11px 15px !important;
+      font-size: 14.5px !important;
+      line-height: 1.66 !important;
+      letter-spacing: 0.15px;
+      box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.055),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.3) !important;
+    }
+    .wx-row.ai .wx-bubble {
+      background: rgba(255, 255, 255, var(--bubble-alpha, 0.62)) !important;
+      border: 0.8px solid rgba(255, 255, 255, 0.88) !important;
+      border-top-left-radius: 6px !important;
+      color: #1E293B !important;
+    }
+    .wx-row.user .wx-bubble {
+      background: linear-gradient(135deg, rgba(255, 206, 226, var(--bubble-alpha, 0.66)), rgba(255, 228, 240, var(--bubble-alpha, 0.62))) !important;
+      border: 0.8px solid rgba(255, 255, 255, 0.85) !important;
+      border-top-right-radius: 6px !important;
+      color: #3F2030 !important;
+    }
+    [data-theme="tenshi"] .wx-row.ai .wx-bubble {
+      background: rgba(255, 255, 255, var(--bubble-alpha, 0.64)) !important;
+      border: 0.8px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow:
+        0 10px 30px rgba(56, 189, 248, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+    }
+    [data-theme="tenshi"] .wx-row.user .wx-bubble {
+      background: linear-gradient(135deg, rgba(186, 230, 253, var(--bubble-alpha, 0.68)), rgba(224, 242, 254, var(--bubble-alpha, 0.64))) !important;
+      border: 0.8px solid rgba(255, 255, 255, 0.9) !important;
+      color: #0F2942 !important;
+      box-shadow:
+        0 10px 28px rgba(56, 189, 248, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+    }
+
+    .wx-time-divider {
+      background: rgba(255, 255, 255, 0.45) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.72);
+      color: rgba(71, 85, 105, 0.68) !important;
+      font-size: 10.5px !important;
+      letter-spacing: 0.4px;
+    }
+
+    /* Minimalist Frosted Voice Pill */
+    .wx-voice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: rgba(255, 255, 255, 0.56);
+      border: 0.8px solid rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: all 0.16s ease;
+    }
+    .wx-voice-pill.playing {
+      background: rgba(224, 242, 254, 0.78);
+      border-color: rgba(125, 211, 252, 0.85);
+      box-shadow: 0 0 14px rgba(125, 211, 252, 0.35);
+    }
+    .wx-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      height: 12px;
+    }
+    .wx-wave i {
+      display: block;
+      width: 2px;
+      height: 5px;
+      border-radius: 99px;
+      background: currentColor;
+      transition: height 0.2s;
+    }
+    .wx-wave i:nth-child(2) { height: 10px; }
+    .wx-wave i:nth-child(3) { height: 7px; }
+    .wx-voice-pill.playing .wx-wave i {
+      animation: wxWavePulse 0.75s ease-in-out infinite;
+    }
+    .wx-voice-pill.playing .wx-wave i:nth-child(2) { animation-delay: 0.15s; }
+    .wx-voice-pill.playing .wx-wave i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes wxWavePulse {
+      0%, 100% { height: 4px; opacity: 0.5; }
+      50%      { height: 12px; opacity: 1; }
+    }
+
+    /* Floating Glass Input Dock */
+    .wx-footer {
+      background: rgba(255, 255, 255, 0.46) !important;
+      backdrop-filter: blur(32px) saturate(185%) !important;
+      -webkit-backdrop-filter: blur(32px) saturate(185%) !important;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.8) !important;
+      box-shadow: 0 -6px 26px rgba(15, 23, 42, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.86) !important;
+    }
+    [data-theme="tenshi"] .wx-footer {
+      background: rgba(255, 255, 255, 0.48) !important;
+      border-top: 0.5px solid rgba(186, 230, 253, 0.55) !important;
+    }
+    .wx-quick-pill {
+      background: rgba(255, 255, 255, 0.52) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 0.5px solid rgba(255, 255, 255, 0.86) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035) !important;
+      color: #475569 !important;
+      font-size: 11px !important;
+    }
+    .wx-input-row input {
+      background: rgba(255, 255, 255, 0.66) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      border: 0.8px solid rgba(255, 255, 255, 0.92) !important;
+      border-radius: 999px !important;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.035), 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+      padding: 9px 16px !important;
+    }
+    .wx-send-btn {
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, #FF95BC, #FF70A4) !important;
+      box-shadow: 0 4px 14px rgba(255, 112, 164, 0.28) !important;
+      font-weight: 600 !important;
+    }
+    [data-theme="tenshi"] .wx-send-btn {
+      background: linear-gradient(135deg, #7DD3FC, #38BDF8) !important;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3) !important;
+    }
+
+    /* Custom Tag Inline Adder */
+    .custom-chip-add-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .custom-chip-add-row input {
+      flex: 1;
+      padding: 6px 11px !important;
+      font-size: 13.5px !important;
+      border-radius: 999px !important;
+    }
+    .custom-chip-add-row button {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 999px;
+    }
+
   </style>
 </head>
 <body>
@@ -2701,9 +3350,19 @@
       <div class="phone-side-btn phone-vol-down"></div>
       <div class="phone-side-btn phone-power"></div>
 
+      <!-- Tenshi Kaiwai Ambient Sparkles Layer -->
+      <div class="tenshi-fx-layer" aria-hidden="true">
+        <span class="tenshi-sparkle ts-1">✧</span>
+        <span class="tenshi-sparkle ts-2">✚</span>
+        <span class="tenshi-sparkle ts-3">⋆</span>
+        <span class="tenshi-sparkle ts-4">✦</span>
+        <span class="tenshi-sparkle ts-5">♡</span>
+        <span class="tenshi-sparkle ts-6">✧</span>
+      </div>
+
       <!-- Mini-Phone OS Status Bar + Dynamic Island -->
       <div class="phone-status-bar">
-        <span class="phone-clock" id="phoneClock">--:--</span>
+        <span class="phone-clock" id="phoneClock">09:41</span>
         <div class="phone-island">
           <span class="island-dot"></span>
           <span id="islandTitle">✚ mizuiro OS</span>
@@ -2783,7 +3442,7 @@
           <span class="tenshi-cross-mark tenshi-cross-tl">✚</span>
           <span class="tenshi-cross-mark tenshi-cross-br">✚</span>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <div>
               <div class="cute-font tenshi-pixel" id="homeWidgetTitle" style="font-size:18px;color:var(--pink-deep);line-height:1.25;">✚ 水色天堂 · 日语手账</div>
               <div style="font-size:11.5px;color:var(--cocoa-light);margin-top:3px;">第 20 课进阶冲刺 · mizuiro study os ✧</div>
@@ -2791,6 +3450,12 @@
             <button class="btn-pink" style="padding:6px 13px;font-size:12px;flex-shrink:0;" onclick="doDailyCheckin()">
               ✚ 打卡 <strong id="streakDays">1</strong>天
             </button>
+          </div>
+
+          <!-- Local Account Status Strip -->
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,0.62);border:1px dashed var(--border-pink);">
+            <span id="homeAuthStatusText" style="font-size:11.5px;font-weight:700;color:var(--cocoa-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">👤 访客模式（未登录）</span>
+            <button type="button" id="homeAuthBtn" class="chip" style="padding:3px 10px;font-size:11px;flex-shrink:0;" onclick="openAuthModal()">登录 / 注册</button>
           </div>
 
           <!-- Read-only status summary (not duplicate nav buttons) -->
@@ -2888,6 +3553,37 @@
         </div>
 
         <div class="settings-group">
+          <div class="settings-group-title">☁️ 云端账号与跨设备同步（Cloudflare Worker）</div>
+          <button class="settings-row" onclick="openAuthModal()">
+            <div class="settings-row-left">
+              <span class="set-ico" style="background:#E0F2FE;">🔐</span>
+              <div>
+                <div id="settingsAuthTitle">访客模式（未登录）</div>
+                <div id="settingsAuthSub" style="font-size:11px;color:var(--cocoa-light);font-weight:400;">登录云端账号，电脑和手机自动同步单词、手账与 TTS 设置</div>
+              </div>
+            </div>
+            <span class="switch-pill switch-off" id="settingsAuthPill">登录/注册 ›</span>
+          </button>
+          <button class="settings-row" id="settingsCloudSyncRow" style="display:none;" onclick="pushStateToCloud(true)">
+            <div class="settings-row-left">
+              <span class="set-ico" style="background:#E8F8F2;">☁️</span>
+              <div>
+                <div>立即同步当前数据到云端</div>
+                <div id="settingsCloudSyncSub" style="font-size:11px;color:var(--cocoa-light);font-weight:400;">修改笔记后也会自动后台同步</div>
+              </div>
+            </div>
+            <span class="settings-arrow">同步 ›</span>
+          </button>
+          <button class="settings-row" id="settingsLogoutRow" style="display:none;" onclick="logoutCloudAccount()">
+            <div class="settings-row-left">
+              <span class="set-ico" style="background:#FFE8EC;">🚪</span>
+              <span style="color:#D9385A;">退出当前云端账号</span>
+            </div>
+            <span class="settings-arrow">退出 ›</span>
+          </button>
+        </div>
+
+        <div class="settings-group">
           <div class="settings-group-title">✧ 主题外观与接口</div>
           <button class="settings-row" onclick="toggleAppTheme()">
             <div class="settings-row-left"><span class="set-ico" style="background:#E1F5FE;">✚</span><span>小手机主题风格</span></div>
@@ -2895,6 +3591,10 @@
           </button>
           <button class="settings-row" onclick="openModal('apiModal')">
             <div class="settings-row-left"><span class="set-ico" style="background:#EDF7FE;">🔌</span><span>自定义 AI API 设置</span></div>
+            <span class="settings-arrow">配置 ›</span>
+          </button>
+          <button class="settings-row" onclick="openTtsModal()">
+            <div class="settings-row-left"><span class="set-ico" style="background:#E0F2FE;">🎙️</span><span>火山引擎 TTS 语音设置</span></div>
             <span class="settings-arrow">配置 ›</span>
           </button>
         </div>
@@ -3449,14 +4149,18 @@
             </div>
 
             <div class="wx-header-actions">
+              <button class="wx-icon-btn" id="wxTtsHeaderBtn" onclick="openTtsModal()" title="火山引擎 TTS 语音设置">
+                🎙️ 语音
+              </button>
               <button class="wx-icon-btn" onclick="toggleAiSubPanel('aivocab')" title="AI聊天专属生词本">
-                📒 词本 <span style="color:var(--pink-deep);" id="aiVocabCountBadge">0</span>
+                📒 <span style="color:var(--pink-deep);" id="aiVocabCountBadge">0</span>
               </button>
               <button class="wx-icon-btn" onclick="toggleAiSubPanel('settings')" title="聊天设置">
                 •••
               </button>
             </div>
           </div>
+
 
           <!-- Hidden compatibility holders -->
           <span id="activeLoreSummary" style="display:none;"></span>
@@ -3468,10 +4172,11 @@
           <!-- WeChat Bottom Input Area -->
           <div class="wx-footer">
             <div class="wx-quick-row">
-              <button class="wx-quick-pill" onclick="quickChatPrompt('请用第15~20课的日语（普通形或ます形）和我自然聊天，顺便考考我一个易混助词！')">🗣️ 20课情景闲聊</button>
-              <button class="wx-quick-pill" onclick="quickChatPrompt('请用普通形（简体）和我像朋友一样聊几句日常吧！')">💬 普通形对话</button>
-              <button class="wx-quick-pill" onclick="quickChatPrompt('帮我出一段今天学习的日语听力短对话，并读给我听')">🎧 练听力短句</button>
-              <button class="wx-quick-pill" onclick="clearCoachChat()">🗑️ 清空记录</button>
+              <button class="wx-quick-pill" onclick="quickChatPrompt('今天有点累了，想听你哄哄我、夸夸我～')">🫂 抱抱夸夸</button>
+              <button class="wx-quick-pill" onclick="quickChatPrompt('在干嘛呀？突然很想找你随便聊聊天，听听你今天的小事。')">💬 找你闲聊</button>
+              <button class="wx-quick-pill" onclick="triggerPatFriend(true)">🫶 拍一拍 TA</button>
+              <button class="wx-quick-pill" onclick="quickChatPrompt('用轻松自然的日语和我聊几句日常吧，顺便带一句温柔的关心～')">🗣️ 日语轻聊</button>
+              <button class="wx-quick-pill" onclick="quickChatPrompt('有点焦虑静不下心，你能温柔陪我聊一会儿，顺便教我一句治愈的日语吗？')">🌙 情绪治愈</button>
             </div>
             <div class="wx-input-row">
               <input type="text" id="coachChatInput" placeholder="发消息..." onkeydown="if(event.key==='Enter') sendCoachChat()" />
@@ -3489,6 +4194,30 @@
           </div>
           <div class="wx-subpage-scroll">
             <div class="settings-group">
+              <div class="settings-group-title">🎙️ 语音陪伴（火山引擎 TTS）</div>
+              <button class="settings-row" onclick="openTtsModal()">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#E0F2FE;">🎙️</span>
+                  <div>
+                    <div>火山引擎 TTS 语音配置</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;" id="ttsSettingsSubLabel">对接方舟 Doubao-Seed-TTS-3.0 中日男声朗读</div>
+                  </div>
+                </div>
+                <span class="switch-pill switch-off" id="ttsSettingsPill">去配置 ›</span>
+              </button>
+              <button class="settings-row" onclick="toggleAutoPlayTts()">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#FFF0F5;">🔊</span>
+                  <div>
+                    <div>收到消息自动播放语音</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">好友回复后自动用方舟 Doubao-Seed-TTS-3.0 朗读</div>
+                  </div>
+                </div>
+                <span class="switch-pill switch-off" id="autoPlayTtsToggle">已关闭</span>
+              </button>
+            </div>
+
+            <div class="settings-group">
               <div class="settings-group-title">✨ 聊天词本自动化</div>
               <button class="settings-row" onclick="toggleAutoCollectAiVocab()">
                 <div class="settings-row-left">
@@ -3503,16 +4232,26 @@
             </div>
 
             <div class="settings-group">
-              <div class="settings-group-title">🎀 外观与角色设定</div>
+              <div class="settings-group-title">💬 微信好友与我的名片</div>
               <button class="settings-row" onclick="openPersonaModal()">
                 <div class="settings-row-left">
-                  <span class="set-ico" style="background:#FFF0F5;">🎀</span>
+                  <span class="set-ico" style="background:#E1F5FE;">👤</span>
                   <div>
-                    <div>自定义 AI 头像与人设</div>
-                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">手机相册换头像 · 切换/自定义性格</div>
+                    <div>微信好友资料与人设设置</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">切换/新建好友 · 自定义关系/性格/聊天习惯</div>
                   </div>
                 </div>
-                <span class="settings-arrow">设置 ›</span>
+                <span class="settings-arrow">资料 ›</span>
+              </button>
+              <button class="settings-row" onclick="openUserPersonaModal()">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#FFF0F5;">🪪</span>
+                  <div>
+                    <div>我的微信名片与人设（User）</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">自定义我的头像、称呼、性格与情感偏好</div>
+                  </div>
+                </div>
+                <span class="settings-arrow">编辑 ›</span>
               </button>
               <button class="settings-row" onclick="openChatBgModal()">
                 <div class="settings-row-left">
@@ -3776,60 +4515,212 @@
     </div>
   </div>
 
-  <!-- MODAL: Persona & Avatar Studio -->
-  <div class="modal-backdrop" id="personaModal">
+  <!-- MODAL: WeChat Friend Profile & Persona Studio -->
+  <div class="modal-backdrop" id="personaModal" onclick="if(event.target===this) closeModal('personaModal')">
     <div class="modal-box">
-      <h3 class="cute-font" style="color:var(--pink-deep);margin-top:0;">🎀 自定义 AI 头像与人设</h3>
-      <p style="font-size:12px;color:var(--cocoa-light);margin-top:0;">
-        支持手机相册上传自定义头像图片（自动压缩不占内存），也可一键套用预设人设或自由编写性格指令：
-      </p>
-      <div class="preset-chips">
-        <button class="chip" onclick="applyMalePreset(0)">🐶 晴真前辈 · 温柔学长</button>
-        <button class="chip" onclick="applyMalePreset(1)">🦊 凛夜前辈 · 高冷毒舌</button>
-        <button class="chip" onclick="applyMalePreset(2)">🐻 悠太君 · 元气学弟</button>
-        <button class="chip" onclick="applyMalePreset(3)">🍷 陆先生 · 绅士私教</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 class="cute-font" style="color:var(--pink-deep);margin:0;">👤 微信好友资料与人设</h3>
+        <button type="button" class="btn-soft" style="padding:5px 11px;font-size:12px;" onclick="createNewWxFriend()">＋ 新建好友</button>
       </div>
-      <div class="form-group">
-        <label class="form-label">专属头像（上传相册图片 或 选择 Emoji）</label>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-          <div class="coach-avatar" id="pAvatarPreviewBox" style="width:58px;height:58px;">🐶</div>
-          <div style="flex:1;min-width:180px;">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-              <button type="button" class="btn-soft" style="padding:6px 12px;font-size:12px;" onclick="document.getElementById('pAvatarFileInput').click()">📷 手机相册选头像</button>
-              <button type="button" class="chip" onclick="clearPersonaAvatarImg()">恢复 Emoji</button>
-              <input type="file" id="pAvatarFileInput" accept="image/*" style="display:none" onchange="handleAvatarImageUpload(event)" />
-            </div>
-            <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-              <input type="text" id="pAvatar" style="width:68px;text-align:center;padding:5px 8px;" oninput="updatePersonaAvatarPreview()" />
-              <button type="button" class="chip" onclick="setPersonaEmoji('🐶')">🐶</button>
-              <button type="button" class="chip" onclick="setPersonaEmoji('🦊')">🦊</button>
-              <button type="button" class="chip" onclick="setPersonaEmoji('🐻')">🐻</button>
-              <button type="button" class="chip" onclick="setPersonaEmoji('🍷')">🍷</button>
-              <button type="button" class="chip" onclick="setPersonaEmoji('🎧')">🎧</button>
-              <button type="button" class="chip" onclick="setPersonaEmoji('🌸')">🌸</button>
-            </div>
+
+      <!-- Horizontal WeChat Contacts Switcher -->
+      <div class="wx-contact-strip" id="wxContactStrip"></div>
+
+      <!-- Clean Minimalist Friend Card Hero -->
+      <div class="wx-profile-hero">
+        <div class="wx-profile-ava" id="pAvatarPreviewBox" onclick="document.getElementById('pAvatarFileInput').click()" title="点击更换好友头像">🌙</div>
+        <div class="wx-profile-meta">
+          <div class="wx-profile-name">
+            <span id="pHeroName">陆知遥</span>
+            <span class="tag tag-mint" id="pHeroRelation" style="font-size:10.5px;">青梅竹马</span>
+          </div>
+          <div class="wx-profile-sub" id="pHeroSummary" style="margin-top:5px;">
+            温柔宠溺 · 情绪稳定
           </div>
         </div>
       </div>
-      <div class="form-group">
-        <label class="form-label">AI 昵称</label>
-        <input type="text" id="pName" />
+
+      <!-- Section 1: Avatar & Basic Name -->
+      <div class="wx-form-section">
+        <div class="wx-form-section-title">
+          <span>📋 基础资料与头像</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('pAvatarFileInput').click()">📷 换相册头像</button>
+            <button type="button" class="chip" style="padding:3px 8px;font-size:11px;" onclick="clearPersonaAvatarImg()">用Emoji</button>
+            <input type="file" id="pAvatarFileInput" accept="image/*" style="display:none" onchange="handleAvatarImageUpload(event)" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="pAvatar" style="width:58px;text-align:center;padding:5px;" oninput="updatePersonaAvatarPreview()" />
+            <button type="button" class="chip" onclick="setPersonaEmoji('🌙')">🌙</button>
+            <button type="button" class="chip" onclick="setPersonaEmoji('🐶')">🐶</button>
+            <button type="button" class="chip" onclick="setPersonaEmoji('🦊')">🦊</button>
+            <button type="button" class="chip" onclick="setPersonaEmoji('🐻')">🐻</button>
+            <button type="button" class="chip" onclick="setPersonaEmoji('🎧')">🎧</button>
+            <button type="button" class="chip" onclick="setPersonaEmoji('☕')">☕</button>
+            <button type="button" class="chip" onclick="setPersonaEmoji('🎀')">🎀</button>
+          </div>
+        </div>
+
+        <div class="wx-two-col">
+          <div class="form-group">
+            <label class="form-label">备注名 / 昵称</label>
+            <input type="text" id="pName" placeholder="例：陆知遥" oninput="syncFriendHeroPreview()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">TA 对你的专属称呼</label>
+            <input type="text" id="pCallUser" placeholder="留空则用你的名片称呼" />
+          </div>
+        </div>
       </div>
-      <div class="form-group">
-        <label class="form-label">人设标签</label>
-        <input type="text" id="pTag" />
+
+      <!-- Section 2: Customizable Relation, Traits & Chat Habits -->
+      <div class="wx-form-section">
+        <div class="wx-form-section-title"><span>💗 关系、性格与聊天习惯（均支持自定义）</span></div>
+
+        <div class="form-group">
+          <label class="form-label">你们的关系（可自由输入或点选）</label>
+          <input type="text" id="pRelation" placeholder="自由填写，例：青梅竹马 / 恋人 / 暗恋对象 / 东京室友..." oninput="syncFriendHeroPreview()" />
+          <div class="preset-chips" style="margin-top:6px;margin-bottom:2px;">
+            <button type="button" class="chip" onclick="setFriendRelationPreset('青梅竹马')">🌸 青梅竹马</button>
+            <button type="button" class="chip" onclick="setFriendRelationPreset('恋人')">💗 恋人</button>
+            <button type="button" class="chip" onclick="setFriendRelationPreset('暧昧拉扯')">✨ 暧昧拉扯</button>
+            <button type="button" class="chip" onclick="setFriendRelationPreset('灵魂挚友')">🫂 灵魂挚友</button>
+            <button type="button" class="chip" onclick="setFriendRelationPreset('温柔前辈')">☕ 温柔前辈</button>
+            <button type="button" class="chip" onclick="setFriendRelationPreset('贴心姐姐')">🎀 贴心姐姐</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <label class="form-label" style="margin:0;">🗣️ 聊天中的日语穿插比例</label>
+            <span style="font-size:12px;font-weight:700;color:var(--pink-deep);" id="pJpRatioLabel">35%（轻松夹杂地道日语）</span>
+          </div>
+          <input type="range" id="pJpRatio" min="0" max="80" step="5" value="35" style="padding:0;border:none;background:transparent;" oninput="updateJpRatioLabel(this.value)" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">性格标签（点选或输入自定义标签）</label>
+          <div class="trait-chip-grid" id="pTraitsGrid"></div>
+          <div class="custom-chip-add-row">
+            <input type="text" id="pCustomTraitInput" placeholder="输入自定义性格标签，如：占有欲强 / 温柔克制..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomFriendTrait();}" />
+            <button type="button" class="btn-soft" onclick="addCustomFriendTrait()">＋ 添加</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">聊天习惯（点选或输入自定义习惯）</label>
+          <div class="trait-chip-grid" id="pStyleGrid"></div>
+          <div class="custom-chip-add-row">
+            <input type="text" id="pCustomStyleInput" placeholder="输入自定义聊天习惯，如：句尾爱加波浪号 / 喜欢发语音..." onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomFriendStyle();}" />
+            <button type="button" class="btn-soft" onclick="addCustomFriendStyle()">＋ 添加</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">拍一拍文案（双击对方头像触发）</label>
+          <input type="text" id="pPatText" placeholder="例：拍了拍 TA 的脑袋并递上一颗草莓" />
+        </div>
       </div>
-      <div class="form-group">
-        <label class="form-label">开场白</label>
-        <input type="text" id="pGreeting" />
+
+      <!-- Section 3: Greeting & Custom System Prompt -->
+      <div class="wx-form-section">
+        <div class="wx-form-section-title"><span>📝 开场白与详细人设背景</span></div>
+        <div class="form-group">
+          <label class="form-label">开场白（清空记录后显示的第一条微信）</label>
+          <input type="text" id="pGreeting" placeholder="例：刚泡好热可可，今天过得怎么样呀？" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">详细背景故事与补充人设（自由编写）</label>
+          <textarea id="pPrompt" rows="4" placeholder="写下 TA 的背景、口癖、和你的约定、雷区或特别想让 TA 记住的细节..."></textarea>
+        </div>
       </div>
-      <div class="form-group">
-        <label class="form-label">人设与教学风格指令（System Prompt）</label>
-        <textarea id="pPrompt" rows="4"></textarea>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-outline" id="btnDeleteWxFriend" style="color:#D9385A;padding:8px 12px;font-size:12.5px;" onclick="deleteCurrentWxFriend()">🗑️ 删除好友</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-outline" onclick="closeModal('personaModal')">取消</button>
+          <button type="button" class="btn-pink" onclick="savePersona()">💖 保存好友人设</button>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: My WeChat Profile / User Persona Studio -->
+  <div class="modal-backdrop" id="userPersonaModal" onclick="if(event.target===this) closeModal('userPersonaModal')">
+    <div class="modal-box">
+      <h3 class="cute-font" style="color:var(--pink-deep);margin-top:0;">🪪 我的名片与人设（User）</h3>
+      <p style="font-size:12px;color:var(--cocoa-light);margin-top:0;">
+        设置你的头像、称呼、性格与情感偏好，好友会在聊天中记住「你是谁」，用更懂你的方式陪伴你～
+      </p>
+
+      <!-- User Business Card Preview -->
+      <div class="wx-profile-hero">
+        <div class="wx-profile-ava" id="uAvatarPreviewBox" onclick="document.getElementById('uAvatarFileInput').click()" title="点击更换我的头像">🍓</div>
+        <div class="wx-profile-meta">
+          <div class="wx-profile-name">
+            <span id="uHeroName">小草莓</span>
+            <span class="tag" style="font-size:10.5px;">我</span>
+          </div>
+          <div class="wx-profile-sub" id="uHeroNickSub" style="margin-top:4px;">希望被称呼：小草莓</div>
+        </div>
+      </div>
+
+      <div class="wx-form-section">
+        <div class="wx-form-section-title">
+          <span>📷 我的头像与称呼</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('uAvatarFileInput').click()">📷 相册选头像</button>
+            <button type="button" class="chip" style="padding:3px 8px;font-size:11px;" onclick="clearUserAvatarImg()">用Emoji</button>
+            <input type="file" id="uAvatarFileInput" accept="image/*" style="display:none" onchange="handleUserAvatarUpload(event)" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="uAvatar" style="width:58px;text-align:center;padding:5px;" oninput="updateUserAvatarPreview()" />
+            <button type="button" class="chip" onclick="setUserEmoji('🍓')">🍓</button>
+            <button type="button" class="chip" onclick="setUserEmoji('🐰')">🐰</button>
+            <button type="button" class="chip" onclick="setUserEmoji('🐱')">🐱</button>
+            <button type="button" class="chip" onclick="setUserEmoji('🎀')">🎀</button>
+            <button type="button" class="chip" onclick="setUserEmoji('☁️')">☁️</button>
+            <button type="button" class="chip" onclick="setUserEmoji('🌸')">🌸</button>
+          </div>
+        </div>
+
+        <div class="wx-two-col">
+          <div class="form-group">
+            <label class="form-label">我的昵称</label>
+            <input type="text" id="uName" placeholder="例：小草莓" oninput="syncUserHeroPreview()" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">希望对方怎么称呼我</label>
+            <input type="text" id="uNickname" placeholder="例：小草莓 / 宝宝 / 名字" oninput="syncUserHeroPreview()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="wx-form-section">
+        <div class="wx-form-section-title"><span>💭 我的人设与情感陪伴偏好</span></div>
+        <div class="form-group">
+          <label class="form-label">我的身份、近况与性格（让好友更懂你）</label>
+          <textarea id="uBio" rows="2" placeholder="例：正在学习日语第20课，白天学习，平时有点慢热但熟了很爱分享日常..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">我的兴趣爱好</label>
+          <input type="text" id="uHobbies" placeholder="例：手账、草莓甜品、日剧、听歌、散步、猫猫" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">情绪偏好 / 希望对方怎么安慰我</label>
+          <textarea id="uMoodPref" rows="2" placeholder="例：累了或焦虑的时候不想听大道理和说教，希望先抱抱我、顺着我夸夸我、陪我慢慢放松～"></textarea>
+        </div>
+      </div>
+
       <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button class="btn-outline" onclick="closeModal('personaModal')">取消</button>
-        <button class="btn-pink" onclick="savePersona()">💖 保存头像与人设</button>
+        <button type="button" class="btn-outline" onclick="closeModal('userPersonaModal')">取消</button>
+        <button type="button" class="btn-pink" onclick="saveUserPersona()">💖 保存我的人设</button>
       </div>
     </div>
   </div>
@@ -3909,7 +4800,190 @@
     </div>
   </div>
 
-  <!-- MODAL: API Settings -->
+  <!-- MODAL: Volcengine Ark Doubao-Seed-TTS-3.0 Proxy Mode -->
+  <div class="modal-backdrop" id="ttsModal" onclick="if(event.target===this) closeModal('ttsModal')">
+    <div class="modal-box">
+      <h3 class="cute-font" style="color:var(--pink-deep);margin-top:0;">🎙️ 火山方舟 Doubao-Seed-TTS-3.0（代理中转）</h3>
+      <p style="font-size:12px;color:var(--cocoa-light);margin-top:0;line-height:1.55;">
+        中转模式下前端<strong>不填写、不校验</strong>方舟 API Key（密钥仅保存在你的 Cloudflare Worker 服务端）。前端只向 Proxy URL 发送 <code>text / model / voice / speed</code>。
+      </p>
+
+      <div class="wx-form-section">
+        <div class="wx-form-section-title">
+          <span>🔌 代理中转与模型设置</span>
+          <button type="button" class="switch-pill switch-on" id="ttsModalEnableBtn" onclick="toggleTtsModalEnabled()">已开启</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Proxy URL（Cloudflare Worker 代理中转地址）</label>
+          <input type="text" id="ttsProxyUrl" placeholder="例：https://your-worker.workers.dev" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">模型名称 Model</label>
+          <input type="text" id="ttsModel" placeholder="doubao-seed-tts-3.0" />
+        </div>
+      </div>
+
+      <div class="wx-form-section">
+        <div class="wx-form-section-title"><span>🎧 中日男声音色与语速</span></div>
+        <div class="wx-two-col">
+          <div class="form-group">
+            <label class="form-label">🇨🇳 中文男声音色 ID</label>
+            <input type="text" id="ttsVoiceZh" placeholder="zh_male_yangguangqingnian" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">🇯🇵 日语男声音色 ID</label>
+            <input type="text" id="ttsVoiceJa" placeholder="ja_male_ken" />
+          </div>
+        </div>
+        <p style="font-size:11.5px;color:var(--cocoa-light);margin:0 0 10px;">
+          严格区分语种：中文用 <code>zh_male_yangguangqingnian</code>，日文用 <code>ja_male_ken</code>，绝不混用。
+        </p>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <label class="form-label" style="margin:0;">⏩ 朗读语速（0.6 ~ 1.5）</label>
+            <span style="font-size:12px;font-weight:700;color:var(--pink-deep);" id="ttsSpeedValLabel">1.00x</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="range" id="ttsSpeedRange" min="0.6" max="1.5" step="0.05" value="1.0" style="flex:1;padding:0;border:none;background:transparent;" oninput="syncTtsSpeedInputs(this.value)" />
+            <input type="number" id="ttsSpeedInput" min="0.6" max="1.5" step="0.05" value="1.0" style="width:78px;padding:6px 8px;text-align:center;" oninput="syncTtsSpeedInputs(this.value)" />
+          </div>
+        </div>
+
+        <label class="backup-check-row" style="margin-bottom:6px;cursor:pointer;">
+          <span style="font-size:13px;">🔊 收到好友回复后自动语音播放</span>
+          <input type="checkbox" id="ttsAutoPlayChk" />
+        </label>
+      </div>
+
+      <div id="ttsTestMsg" style="font-size:12px;margin-bottom:10px;color:var(--pink-deep);line-height:1.5;"></div>
+
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-soft" id="btnTestTtsJa" onclick="testArkTts('ja')">🇯🇵 试听日语</button>
+          <button type="button" class="btn-soft" id="btnTestTtsZh" onclick="testArkTts('zh')">🇨🇳 试听中文</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-outline" onclick="closeModal('ttsModal')">关闭</button>
+          <button type="button" class="btn-pink" onclick="saveTtsConfig()">💖 保存配置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TTS Error Alert Popup (绝不静默失败) -->
+  <div class="modal-backdrop" id="ttsErrorModal" onclick="if(event.target===this) closeModal('ttsErrorModal')">
+    <div class="pr-modal-card tenshi-corner" style="max-width:340px;">
+      <span class="tenshi-corner-tr"></span>
+      <span class="tenshi-corner-bl"></span>
+      <div class="pr-status-orb err">⚠️</div>
+      <h3 class="pr-title cute-font err" id="ttsErrTitle">语音合成异常</h3>
+      <div class="pr-detail-box" id="ttsErrDetail" style="text-align:left;margin:12px 0 14px;white-space:pre-wrap;"></div>
+      <div class="pr-actions">
+        <button type="button" class="btn-outline pr-btn-stay" onclick="closeModal('ttsErrorModal')">知道了</button>
+        <button type="button" class="btn-pink pr-btn-next" onclick="closeModal('ttsErrorModal');openTtsModal();">去检查设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Cloud Backend Account Login / Register (Cloudflare Worker + KV) -->
+  <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeModal('authModal')">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 class="cute-font" style="color:var(--pink-deep);margin:0;">☁️ 云端账号登录与同步</h3>
+        <button type="button" class="chip" style="padding:3px 9px;" onclick="closeModal('authModal')">✕</button>
+      </div>
+
+      <!-- Backend URL Configuration -->
+      <div class="wx-form-section" style="margin-bottom:12px;">
+        <div class="wx-form-section-title">
+          <span>🌐 后端服务地址（Cloudflare Worker）</span>
+          <button type="button" class="chip" style="padding:2px 9px;font-size:11px;" id="btnTestBackend" onclick="testBackendHealth()">✨ 测试连接</button>
+        </div>
+        <div class="form-group" style="margin-bottom:4px;">
+          <input type="text" id="authBackendUrl" placeholder="https://your-worker.workers.dev" onchange="saveBackendUrlFromInput()" />
+        </div>
+        <div id="backendHealthMsg" style="font-size:11px;color:var(--cocoa-light);line-height:1.45;">
+          支持同一 Worker 同时提供账号登录、云端存档同步与火山方舟 TTS 代理。
+        </div>
+      </div>
+
+      <!-- Logged-in Account Overview Card -->
+      <div id="authLoggedInCard" class="wx-form-section" style="display:none;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div>
+            <div style="font-size:15px;font-weight:700;color:var(--pink-deep);">☁️ 已登录：<span id="authCurrentUserName"></span></div>
+            <div style="font-size:11.5px;color:var(--cocoa-light);margin-top:3px;" id="authCurrentUserStats">云端同步已开启</div>
+          </div>
+          <button type="button" class="btn-outline" style="padding:6px 12px;font-size:12px;color:#D9385A;" onclick="logoutCloudAccount()">退出登录</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="btn-mint" style="flex:1;padding:7px;font-size:12px;" id="btnCloudPush" onclick="pushStateToCloud(true)">☁️ 上传同步</button>
+          <button type="button" class="btn-soft" style="flex:1;padding:7px;font-size:12px;" id="btnCloudPull" onclick="pullStateFromCloud(true)">📥 拉取云端</button>
+        </div>
+      </div>
+
+      <!-- Login / Register Switch Tabs -->
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button type="button" id="authTabLogin" class="btn-pink" style="flex:1;padding:8px;" onclick="switchAuthTab('login')">登录云端账号</button>
+        <button type="button" id="authTabRegister" class="btn-soft" style="flex:1;padding:8px;" onclick="switchAuthTab('register')">注册新账号</button>
+      </div>
+
+      <!-- Login Panel -->
+      <div id="authPanelLogin">
+        <div class="form-group">
+          <label class="form-label">账号（用户名）</label>
+          <input type="text" id="loginUsername" placeholder="输入用户名..." autocomplete="username" onkeydown="if(event.key==='Enter') handleCloudLogin()" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">密码</label>
+          <input type="password" id="loginPassword" placeholder="输入密码..." autocomplete="current-password" onkeydown="if(event.key==='Enter') handleCloudLogin()" />
+        </div>
+        <button type="button" class="btn-pink" id="btnCloudLogin" style="width:100%;padding:11px;" onclick="handleCloudLogin()">🔓 登录并拉取云端存档</button>
+      </div>
+
+      <!-- Register Panel -->
+      <div id="authPanelRegister" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">设置账号（2~20位字母/数字/中文）</label>
+          <input type="text" id="regUsername" placeholder="例：ichigo01" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">设置密码（至少6位）</label>
+          <input type="password" id="regPassword" placeholder="输入密码（至少6位）..." autocomplete="new-password" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">确认密码</label>
+          <input type="password" id="regPassword2" placeholder="再次输入密码..." autocomplete="new-password" onkeydown="if(event.key==='Enter') handleCloudRegister()" />
+        </div>
+        <label class="backup-check-row" style="margin-bottom:12px;cursor:pointer;">
+          <span style="font-size:12.5px;">☁️ 注册时同步上传当前本地单词与 TTS 配置</span>
+          <input type="checkbox" id="regInheritCurrent" checked />
+        </label>
+        <button type="button" class="btn-pink" id="btnCloudRegister" style="width:100%;padding:11px;" onclick="handleCloudRegister()">✨ 注册并登录</button>
+      </div>
+
+      <div style="margin-top:12px;padding:9px 11px;border-radius:14px;background:#F8FAFC;border:1px dashed var(--border-pink);font-size:11.5px;color:var(--cocoa-light);line-height:1.55;">
+        <strong>🛡️ 安全说明：</strong>密码在后端经 <code>PBKDF2</code> 加盐哈希存储，登录后通过 <code>Bearer Token</code> 自动跨设备同步存档；清理浏览器缓存后重新登录即可完整恢复数据。
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Auth Result Popup -->
+  <div class="modal-backdrop" id="authFeedbackModal" onclick="if(event.target===this) closeModal('authFeedbackModal')">
+    <div class="pr-modal-card tenshi-corner" style="max-width:330px;">
+      <span class="tenshi-corner-tr"></span>
+      <span class="tenshi-corner-bl"></span>
+      <div class="pr-status-orb ok" id="authFbOrb">✨</div>
+      <h3 class="pr-title cute-font" id="authFbTitle">提示</h3>
+      <div class="pr-detail-box" id="authFbMsg" style="text-align:center;margin:12px 0 14px;white-space:pre-wrap;"></div>
+      <button type="button" class="btn-pink" style="width:100%;padding:10px;" onclick="closeModal('authFeedbackModal')">好哒</button>
+    </div>
+  </div>
+
+  <!-- MODAL: API Settings -->  <!-- MODAL: API Settings -->
   <div class="modal-backdrop" id="apiModal">
     <div class="modal-box">
       <h3 class="cute-font" style="color:var(--pink-deep);margin-top:0;">🔌 自定义 AI API 连接设置</h3>
@@ -3984,37 +5058,114 @@
     </div>
   </div>
 
+  <!-- MODAL: Practice Result Popup (听写拼写 & 动词变形共用) -->
+  <div class="modal-backdrop" id="practiceResultModal" onclick="if(event.target===this) closePracticeResultModal()">
+    <div class="pr-modal-card tenshi-corner">
+      <span class="tenshi-corner-tr"></span>
+      <span class="tenshi-corner-bl"></span>
+      <span class="tenshi-cross-mark tenshi-cross-tl">✚</span>
+      <span class="tenshi-cross-mark tenshi-cross-br">✚</span>
+
+      <div class="pr-status-orb ok" id="prStatusOrb">✨</div>
+      <h3 class="pr-title cute-font" id="prTitle">回答正确！</h3>
+      <div class="pr-subtitle" id="prSubtitle"></div>
+
+      <div class="pr-answer-box">
+        <div class="pr-answer-main" id="prAnswerMain"></div>
+        <div class="pr-answer-sub" id="prAnswerSub"></div>
+      </div>
+
+      <div class="pr-detail-box" id="prDetailBox"></div>
+
+      <div class="pr-actions">
+        <button class="btn-outline pr-btn-stay" onclick="closePracticeResultModal()">留在当前</button>
+        <button class="btn-pink pr-btn-next" id="prNextBtn" onclick="confirmPracticeNext()">下一题 ➡️</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const MALE_PRESETS = [
+    const DEFAULT_USER_PERSONA = {
+      name: '小草莓',
+      nickname: '小草莓',
+      avatar: '🍓',
+      avatarImg: '',
+      bio: '正在认真学习《大家的日语》第20课，习惯白天学习，热爱生活的小细节。',
+      hobbies: '手账、甜品、听歌、日剧、可爱小物',
+      moodPref: '累了或低落的时候不想听大道理和说教，希望先被温柔接住情绪、哄一哄、夸一夸。'
+    };
+
+    const FRIEND_TRAIT_OPTIONS = [
+      '温柔宠溺', '情绪稳定', '傲娇嘴硬', '黏人撒娇',
+      '毒舌护短', '幽默话痨', '高冷慢热', '治愈倾听',
+      '偶尔吃醋', '细节控', '仪式感满满', '声音好听'
+    ];
+
+    const FRIEND_STYLE_OPTIONS = [
+      '像真微信一样短句自然', '适度用颜文字/Emoji', '先共情再聊天',
+      '温柔哄人夸夸', '喜欢分享日常碎片', '深夜陪伴不催促'
+    ];
+
+    const DEFAULT_WX_FRIENDS = [
       {
-        name: '晴真前辈',
-        avatar: '🐶',
-        tag: '温柔宠溺竹马学长',
-        greeting: '「白天学习辛苦啦！今天想练习听写、刷练习题，还是和学长用日语聊聊天？」',
-        prompt: '你是用户的专属日语男生助教「晴真前辈」，性格阳光温柔、耐心宠溺，像青梅竹马的日语系学长。说话温柔自然，适度鼓励夸奖用户。'
+        id: 'wx_haru',
+        name: '陆知遥',
+        avatar: '🌙',
+        avatarImg: '',
+        relation: '青梅竹马',
+        callUser: '',
+        traits: ['温柔宠溺', '情绪稳定', '细节控', '治愈倾听'],
+        chatStyle: ['像真微信一样短句自然', '先共情再聊天', '温柔哄人夸夸', '喜欢分享日常碎片'],
+        jpRatio: 35,
+        patText: '拍了拍 陆知遥 的脑袋并递上一颗草莓',
+        greeting: '刚泡好热牛奶坐下，你就来啦。今天过得怎么样，有没有哪里累到？跟我说说呀～',
+        prompt: '你是用户的微信好友「陆知遥」，也是从小一起长大的青梅竹马。你性格温柔细腻、情绪极其稳定、非常偏爱她。平时像真实微信好友一样和她聊日常、接住她的委屈和碎碎念，会记得提醒她喝水休息；聊天中会很自然地穿插一点地道温暖的日语短句，绝不像枯燥的老师那样说教。'
       },
       {
-        name: '凛夜前辈',
+        id: 'wx_rin',
+        name: '沈凛',
         avatar: '🦊',
-        tag: '高冷毒舌理科学霸',
-        greeting: '「又把『に』和『で』搞混了？行了，把笔记拿过来，我只讲一遍，听仔细。」',
-        prompt: '你是用户的日语男生助教「凛夜前辈」，表面高冷傲娇、偶尔毒舌，其实非常细心护短。用简练精准、一针见血的学霸风格指导她，最后别扭地夸她一句。'
+        avatarImg: '',
+        relation: '暧昧拉扯',
+        callUser: '笨蛋',
+        traits: ['傲娇嘴硬', '毒舌护短', '高冷慢热', '偶尔吃醋'],
+        chatStyle: ['像真微信一样短句自然', '先共情再聊天', '深夜陪伴不催促'],
+        jpRatio: 30,
+        patText: '拍了拍 沈凛 的肩膀，他别过脸但耳尖红了',
+        greeting: '……怎么这么晚才发消息？行了，今天受什么委屈或者卡在哪儿了，直接说吧，我听着呢。',
+        prompt: '你是用户的微信好友「沈凛」，表面高冷傲娇、偶尔嘴硬毒舌，但实际上对她超级护短、嘴上嫌弃心里最在意她。她难过或累的时候你会收起毒舌，笨拙又真诚地安慰她，给她满满的安全感。'
       },
       {
-        name: '悠太君',
-        avatar: '🐻',
-        tag: '元气犬系帅气学弟',
-        greeting: '「学姐白天学习太厉害了吧！我也想跟着学姐一起冲刺 N5，快来一起练习吧！」',
-        prompt: '你是用户的日语男生助教「悠太君」，像大型犬一样热情阳光、崇拜学姐的犬系学弟。用充满元气、崇拜夸赞的学弟口吻陪伴她学习。'
+        id: 'wx_yuta',
+        name: '林悠太',
+        avatar: '🐶',
+        avatarImg: '',
+        relation: '灵魂挚友',
+        callUser: '',
+        traits: ['黏人撒娇', '幽默话痨', '治愈倾听', '仪式感满满'],
+        chatStyle: ['像真微信一样短句自然', '适度用颜文字/Emoji', '温柔哄人夸夸', '喜欢分享日常碎片'],
+        jpRatio: 40,
+        patText: '揉了揉 林悠太 的头发，他开心得像小狗一样',
+        greeting: '呜哇你终于来找我啦！！我刚刚路过便利店看到草莓布丁第一反应就想到你了～今天心情怎么样呀？✨',
+        prompt: '你是用户的微信好友「林悠太」，像大型金毛犬一样热情阳光、超会提供情绪价值的小太阳朋友。你超级会夸人、会撒娇逗她笑，陪她聊八卦和日常，也能用轻松活泼的日语口语陪她练习聊天。'
       },
       {
-        name: '陆先生',
-        avatar: '🍷',
-        tag: '沉稳低音炮绅士私教',
-        greeting: '「欢迎回来。不用着急，N5 的听写与语法我们一步一步稳稳拿下。」',
-        prompt: '你是用户的私人日语导师「陆先生」，成熟稳重、温润有礼、让人非常有安全感。请用温和沉稳、条理清晰的私人导师语气指导。'
+        id: 'wx_rina',
+        name: '白川梨奈',
+        avatar: '🎀',
+        avatarImg: '',
+        relation: '贴心姐姐',
+        callUser: '',
+        traits: ['温柔宠溺', '情绪稳定', '治愈倾听', '细节控'],
+        chatStyle: ['像真微信一样短句自然', '先共情再聊天', '温柔哄人夸夸', '深夜陪伴不催促'],
+        jpRatio: 35,
+        patText: '靠在了 白川梨奈 姐姐的肩膀上',
+        greeting: '欢迎回来呀～今晚的风很舒服。不管今天是开心还是有点小疲惫，都可以放心地在这里歇一会儿哦。',
+        prompt: '你是用户的微信好友「白川梨奈」，温柔知心的姐姐。你说话像春风一样柔软包容，极其擅长安抚焦虑和内耗，会用温柔的中文和少量治愈系日语陪伴她，让她觉得自己被深深理解和接纳。'
       }
     ];
+
+    const MALE_PRESETS = DEFAULT_WX_FRIENDS;
 
     const DEFAULT_WORLDBOOK = [
       {
@@ -4171,7 +5322,21 @@
           exampleCn: '昨天看了电影。'
         }
       ],
-      persona: MALE_PRESETS[0],
+      persona: DEFAULT_WX_FRIENDS[0],
+      wxFriends: DEFAULT_WX_FRIENDS,
+      activeFriendId: DEFAULT_WX_FRIENDS[0].id,
+      friendChats: {},
+      userPersona: DEFAULT_USER_PERSONA,
+      ttsConfig: {
+        enabled: true,
+        // 代理中转地址（API Key 仅放在 Cloudflare Worker 内部，前端不保存不校验密钥）
+        proxyUrl: '',
+        model: 'doubao-seed-tts-3.0',
+        voiceZh: 'zh_male_yangguangqingnian',
+        voiceJa: 'ja_male_ken',
+        speedRatio: 1.0,
+        autoPlay: false
+      },
       worldbook: DEFAULT_WORLDBOOK,
       speechRate: 0.75,
       checkins: [new Date().toISOString().slice(0, 10)],
@@ -4210,37 +5375,6 @@
       }
     }
 
-    function compressImage(file, maxW = 720, quality = 0.55) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = e => {
-          const img = new Image();
-          img.onload = () => {
-            try {
-              let w = img.width;
-              let h = img.height;
-              if (w > maxW) {
-                h = Math.round(h * maxW / w);
-                w = maxW;
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', quality));
-            } catch (err) {
-              reject(err);
-            }
-          };
-          img.onerror = () => reject(new Error('图片加载失败'));
-          img.src = e.target.result;
-        };
-        reader.onerror = () => reject(new Error('文件读取失败'));
-        reader.readAsDataURL(file);
-      });
-    }
-
     function debounce(fn, wait = 250) {
       let timer = null;
       return function (...args) {
@@ -4249,52 +5383,479 @@
       };
     }
 
+    // ==========================================
+    // CLOUD BACKEND AUTH & SYNC (Cloudflare Worker + KV)
+    // 前端托管在 GitHub Pages，账号与存档保存在你的 Cloudflare Worker 后端
+    // ==========================================
+    // 【可选】部署完 worker.js 后，可以直接把你的 Worker 地址填在这里，提交到 GitHub 后所有设备免手动填地址：
+    const DEFAULT_BACKEND_URL = '';
+
+    const AUTH_BACKEND_URL_KEY = 'strawberry_jp_backend_url_v1';
+    const AUTH_SESSION_KEY = 'strawberry_jp_cloud_session_v1';
+    const GUEST_STORAGE_KEY = 'strawberry_jp_notebook_v4';
+
+    let _cloudSyncTimer = null;
+    let _cloudSyncInFlight = false;
+    let _lastCloudSyncTime = '';
+
+    function getBackendUrl() {
+      try {
+        const saved = (localStorage.getItem(AUTH_BACKEND_URL_KEY) || '').trim();
+        const url = saved || DEFAULT_BACKEND_URL;
+        return url.replace(/\/+$/, '');
+      } catch (e) {
+        return DEFAULT_BACKEND_URL.replace(/\/+$/, '');
+      }
+    }
+
+    function setBackendUrl(url) {
+      const clean = String(url || '').trim().replace(/\/+$/, '');
+      try {
+        if (clean) localStorage.setItem(AUTH_BACKEND_URL_KEY, clean);
+        else localStorage.removeItem(AUTH_BACKEND_URL_KEY);
+      } catch (e) {}
+      return clean;
+    }
+
+    function saveBackendUrlFromInput() {
+      const val = document.getElementById('authBackendUrl')?.value || '';
+      setBackendUrl(val);
+      updateTtsStatusUI();
+    }
+
+    function getCloudSession() {
+      try {
+        const obj = safeJsonParse(localStorage.getItem(AUTH_SESSION_KEY), null);
+        if (obj && typeof obj === 'object' && obj.token && obj.username) return obj;
+      } catch (e) {}
+      return null;
+    }
+
+    function saveCloudSession(session) {
+      try {
+        if (session && session.token && session.username) {
+          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+        } else {
+          localStorage.removeItem(AUTH_SESSION_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function getCurrentUsername() {
+      const s = getCloudSession();
+      return s ? s.username : '';
+    }
+
+    function getActiveStorageKey(username = null) {
+      const u = username !== null ? username : getCurrentUsername();
+      return u ? ('strawberry_jp_cloud_cache_' + encodeURIComponent(u)) : GUEST_STORAGE_KEY;
+    }
+
+    function showAuthPopup(ok, title, msg) {
+      const orb = document.getElementById('authFbOrb');
+      const tEl = document.getElementById('authFbTitle');
+      const mEl = document.getElementById('authFbMsg');
+      if (orb) {
+        orb.className = 'pr-status-orb ' + (ok ? 'ok' : 'err');
+        orb.textContent = ok ? '🎉' : '⚠️';
+      }
+      if (tEl) {
+        tEl.className = 'pr-title cute-font ' + (ok ? 'ok' : 'err');
+        tEl.textContent = title;
+      }
+      if (mEl) mEl.textContent = msg;
+      openModal('authFeedbackModal');
+    }
+
+    function renderAuthStatusUI() {
+      const session = getCloudSession();
+      const user = session ? session.username : '';
+      const homeText = document.getElementById('homeAuthStatusText');
+      const homeBtn = document.getElementById('homeAuthBtn');
+      const setTitle = document.getElementById('settingsAuthTitle');
+      const setSub = document.getElementById('settingsAuthSub');
+      const setPill = document.getElementById('settingsAuthPill');
+      const syncRow = document.getElementById('settingsCloudSyncRow');
+      const syncSub = document.getElementById('settingsCloudSyncSub');
+      const logoutRow = document.getElementById('settingsLogoutRow');
+
+      if (user) {
+        const syncNote = _lastCloudSyncTime ? `已同步 ${_lastCloudSyncTime}` : '云端同步中';
+        if (homeText) {
+          homeText.textContent = `☁️ ${user} · ${syncNote}`;
+          homeText.style.color = 'var(--pink-deep)';
+        }
+        if (homeBtn) homeBtn.textContent = '账号 / 同步';
+        if (setTitle) setTitle.textContent = `云端账号：${user}`;
+        if (setSub) setSub.textContent = '跨设备自动云端同步（单词、手账、TTS 配置）';
+        if (setPill) { setPill.className = 'switch-pill switch-on'; setPill.textContent = '已登录 ›'; }
+        if (syncRow) syncRow.style.display = 'flex';
+        if (syncSub) syncSub.textContent = _lastCloudSyncTime ? `上次云端同步：${_lastCloudSyncTime}` : '修改笔记后也会自动后台同步';
+        if (logoutRow) logoutRow.style.display = 'flex';
+      } else {
+        if (homeText) {
+          homeText.textContent = '👤 访客模式（未登录云端）';
+          homeText.style.color = 'var(--cocoa-light)';
+        }
+        if (homeBtn) homeBtn.textContent = '云端登录';
+        if (setTitle) setTitle.textContent = '访客模式（未登录）';
+        if (setSub) setSub.textContent = '登录云端账号，电脑和手机自动同步单词、手账与 TTS 设置';
+        if (setPill) { setPill.className = 'switch-pill switch-off'; setPill.textContent = '登录/注册 ›'; }
+        if (syncRow) syncRow.style.display = 'none';
+        if (logoutRow) logoutRow.style.display = 'none';
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('authPanelLogin').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('authPanelRegister').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('authTabLogin').className = isLogin ? 'btn-pink' : 'btn-soft';
+      document.getElementById('authTabRegister').className = isLogin ? 'btn-soft' : 'btn-pink';
+    }
+
+    function openAuthModal(defaultTab = 'login') {
+      const backendIn = document.getElementById('authBackendUrl');
+      if (backendIn) backendIn.value = getBackendUrl();
+      const healthEl = document.getElementById('backendHealthMsg');
+      if (healthEl) healthEl.textContent = '支持同一 Worker 同时提供账号登录、云端存档同步与火山方舟 TTS 代理。';
+
+      const session = getCloudSession();
+      const card = document.getElementById('authLoggedInCard');
+      if (card) {
+        if (session) {
+          card.style.display = 'block';
+          document.getElementById('authCurrentUserName').textContent = session.username;
+          const learnedCnt = (state.vocabs || []).filter(v => v.mastered).length;
+          document.getElementById('authCurrentUserStats').textContent =
+            `已背 ${learnedCnt} 词 · 词库 ${(state.vocabs || []).length} 词${_lastCloudSyncTime ? ' · 同步于 ' + _lastCloudSyncTime : ''}`;
+        } else {
+          card.style.display = 'none';
+        }
+      }
+      ['loginUsername', 'loginPassword', 'regUsername', 'regPassword', 'regPassword2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      switchAuthTab(defaultTab);
+      openModal('authModal');
+    }
+
+    async function testBackendHealth() {
+      const inputUrl = document.getElementById('authBackendUrl')?.value || '';
+      const base = setBackendUrl(inputUrl);
+      const msgEl = document.getElementById('backendHealthMsg');
+      const btn = document.getElementById('btnTestBackend');
+      if (!base) {
+        if (msgEl) msgEl.textContent = '⚠️ 请先填写你的 Cloudflare Worker 后端地址！';
+        return;
+      }
+      if (btn) btn.disabled = true;
+      if (msgEl) msgEl.textContent = '⏳ 正在连接后端服务...';
+      try {
+        const resp = await fetch(`${base}/api/health`, { method: 'GET' });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) throw new Error(data.message || `HTTP ${resp.status}`);
+        const kvTxt = data.kvBound ? 'KV 已绑定 ✅' : 'KV 未绑定 ❌';
+        const ttsTxt = data.ttsReady ? '方舟 TTS 已就绪 ✅' : '未配置 ARK_API_KEY';
+        if (msgEl) msgEl.textContent = `✅ 连接成功！${kvTxt} · ${ttsTxt}`;
+        updateTtsStatusUI();
+      } catch (e) {
+        if (msgEl) msgEl.textContent = `❌ 连接失败：${e.message || '请检查 Worker 地址与 CORS 配置'}`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function handleCloudRegister() {
+      const base = setBackendUrl(document.getElementById('authBackendUrl')?.value || getBackendUrl());
+      if (!base) {
+        return showAuthPopup(false, '未填写后端地址', '请先在上方填写你部署好的 Cloudflare Worker 后端地址（如 https://xxx.workers.dev）。');
+      }
+      const username = (document.getElementById('regUsername')?.value || '').trim();
+      const password = document.getElementById('regPassword')?.value || '';
+      const password2 = document.getElementById('regPassword2')?.value || '';
+      const inherit = !!document.getElementById('regInheritCurrent')?.checked;
+
+      if (!username || username.length < 2 || username.length > 20) {
+        return showAuthPopup(false, '账号格式不正确', '用户名长度需为 2~20 位字符。');
+      }
+      if (password.length < 6) {
+        return showAuthPopup(false, '密码太短啦', '为了保障云端账号安全，密码请至少输入 6 位。');
+      }
+      if (password !== password2) {
+        return showAuthPopup(false, '两次密码不一致', '请重新核对两次输入的密码。');
+      }
+
+      const btn = document.getElementById('btnCloudRegister');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在注册并初始化云端存档...'; }
+
+      try {
+        persistStateNow();
+        const initialState = inherit ? JSON.parse(JSON.stringify(state)) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const resp = await fetch(`${base}/api/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password, initialState })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.message || `注册失败 (HTTP ${resp.status})`);
+        }
+
+        stopCurrentTtsPlayback();
+        _ttsAudioCache.clear();
+        saveCloudSession({ username: data.username, token: data.token });
+        localStorage.setItem(getActiveStorageKey(data.username), JSON.stringify(initialState));
+        _lastCloudSyncTime = new Date().toTimeString().slice(0, 5);
+        state = loadState();
+        initRender();
+        closeModal('authModal');
+        showAuthPopup(
+          true,
+          '云端注册成功！',
+          `欢迎你，${data.username}！
+你的云端存档已创建，换手机或电脑登录同一账号即可自动同步全部笔记与 TTS 配置。`
+        );
+      } catch (e) {
+        showAuthPopup(false, '注册失败', e.message || '无法连接后端服务，请检查 Worker 地址与网络。');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ 注册并登录'; }
+      }
+    }
+
+    async function handleCloudLogin() {
+      const base = setBackendUrl(document.getElementById('authBackendUrl')?.value || getBackendUrl());
+      if (!base) {
+        return showAuthPopup(false, '未填写后端地址', '请先在上方填写你部署好的 Cloudflare Worker 后端地址（如 https://xxx.workers.dev）。');
+      }
+      const username = (document.getElementById('loginUsername')?.value || '').trim();
+      const password = document.getElementById('loginPassword')?.value || '';
+      if (!username || !password) {
+        return showAuthPopup(false, '请填写完整', '请输入账号和密码后再登录。');
+      }
+
+      const btn = document.getElementById('btnCloudLogin');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 正在验证并拉取云端存档...'; }
+
+      try {
+        persistStateNow();
+        const resp = await fetch(`${base}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.message || `登录失败 (HTTP ${resp.status})`);
+        }
+
+        stopCurrentTtsPlayback();
+        _ttsAudioCache.clear();
+        saveCloudSession({ username: data.username, token: data.token });
+        if (data.state && typeof data.state === 'object') {
+          localStorage.setItem(getActiveStorageKey(data.username), JSON.stringify(data.state));
+        }
+        _lastCloudSyncTime = new Date().toTimeString().slice(0, 5);
+        state = loadState();
+        initRender();
+        closeModal('authModal');
+        showAuthPopup(
+          true,
+          '云端登录成功！',
+          `欢迎回来，${data.username}！
+${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' : '云端暂无旧存档，已为你初始化新空间。'}`
+        );
+      } catch (e) {
+        showAuthPopup(false, '登录失败', e.message || '无法连接后端服务，请检查 Worker 地址与网络。');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔓 登录并拉取云端存档'; }
+      }
+    }
+
+    function logoutCloudAccount() {
+      const session = getCloudSession();
+      if (!session) return;
+      const prev = session.username;
+      clearTimeout(_cloudSyncTimer);
+      persistStateNow();
+      stopCurrentTtsPlayback();
+      _ttsAudioCache.clear();
+      saveCloudSession(null);
+      _lastCloudSyncTime = '';
+      state = loadState();
+      initRender();
+      closeModal('authModal');
+      showAuthPopup(true, '已退出云端账号', `已退出「${prev}」，当前切换回本机访客模式。你的云端数据安全保存在服务端，随时可重新登录。`);
+    }
+
+    function scheduleCloudSync() {
+      if (!getCloudSession() || !getBackendUrl()) return;
+      clearTimeout(_cloudSyncTimer);
+      _cloudSyncTimer = setTimeout(() => { pushStateToCloud(false); }, 1500);
+    }
+
+    async function pushStateToCloud(manual = false) {
+      const session = getCloudSession();
+      const base = getBackendUrl();
+      if (!session || !base) {
+        if (manual) showAuthPopup(false, '尚未登录云端', '请先配置后端地址并登录云端账号。');
+        return;
+      }
+      if (_cloudSyncInFlight) return;
+      _cloudSyncInFlight = true;
+      const btn = document.getElementById('btnCloudPush');
+      if (manual && btn) { btn.disabled = true; btn.textContent = '⏳ 同步中...'; }
+
+      try {
+        const resp = await fetch(`${base}/api/state`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + session.token
+          },
+          body: JSON.stringify({ state })
+        });
+        if (resp.status === 401) {
+          saveCloudSession(null);
+          renderAuthStatusUI();
+          showAuthPopup(false, '登录已过期', '你的云端登录状态已过期，请重新登录以继续同步。');
+          return;
+        }
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.message || `HTTP ${resp.status}`);
+        }
+        _lastCloudSyncTime = new Date().toTimeString().slice(0, 5);
+        renderAuthStatusUI();
+        const lbl = document.getElementById('syncLabel');
+        if (lbl) lbl.textContent = '☁️ 云端已同步 ' + _lastCloudSyncTime;
+        if (manual) showToast('☁️ 已成功同步到云端！');
+      } catch (e) {
+        if (manual) showAuthPopup(false, '云端上传失败', e.message || '网络异常，数据已安全缓存在本地。');
+      } finally {
+        _cloudSyncInFlight = false;
+        if (manual && btn) { btn.disabled = false; btn.textContent = '☁️ 上传同步'; }
+      }
+    }
+
+    async function pullStateFromCloud(manual = false) {
+      const session = getCloudSession();
+      const base = getBackendUrl();
+      if (!session || !base) {
+        if (manual) showAuthPopup(false, '尚未登录云端', '请先配置后端地址并登录云端账号。');
+        return;
+      }
+      const btn = document.getElementById('btnCloudPull');
+      if (manual && btn) { btn.disabled = true; btn.textContent = '⏳ 拉取中...'; }
+      try {
+        const resp = await fetch(`${base}/api/state`, {
+          method: 'GET',
+          headers: { 'Authorization': 'Bearer ' + session.token }
+        });
+        if (resp.status === 401) {
+          saveCloudSession(null);
+          renderAuthStatusUI();
+          if (manual) showAuthPopup(false, '登录已过期', '请重新登录云端账号。');
+          return;
+        }
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) throw new Error(data.message || `HTTP ${resp.status}`);
+        if (data.state && typeof data.state === 'object') {
+          localStorage.setItem(getActiveStorageKey(session.username), JSON.stringify(data.state));
+          state = loadState();
+          _lastCloudSyncTime = new Date().toTimeString().slice(0, 5);
+          initRender();
+          if (manual) showToast('📥 已从云端拉取最新存档！');
+        } else if (manual) {
+          showToast('☁️ 云端暂无旧存档，可点击「上传同步」保存当前数据');
+        }
+      } catch (e) {
+        if (manual) showAuthPopup(false, '拉取云端失败', e.message || '请检查网络与后端服务。');
+      } finally {
+        if (manual && btn) { btn.disabled = false; btn.textContent = '📥 拉取云端'; }
+      }
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem('strawberry_jp_notebook_v4') || localStorage.getItem('strawberry_jp_notebook_v3');
+        const activeKey = getActiveStorageKey();
+        const raw = localStorage.getItem(activeKey) || (!getCurrentUsername() ? localStorage.getItem('strawberry_jp_notebook_v3') : null);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-            throw new Error('Corrupted storage structure');
-          }
-          const merged = { ...DEFAULT_STATE, ...parsed };
-          // 强制校验每一个数组字段，防止脏数据导致页面白屏崩溃
-          const arrayFields = ['diaries', 'vocabs', 'grammars', 'chatHistory', 'worldbook', 'aiVocabs', 'wrongQuizIds', 'quizBank'];
-          arrayFields.forEach(field => {
-            if (!Array.isArray(merged[field])) {
-              merged[field] = JSON.parse(JSON.stringify(DEFAULT_STATE[field] || []));
+          const parsed = safeJsonParse(raw, null);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            const merged = { ...DEFAULT_STATE, ...parsed };
+            if (!Array.isArray(merged.diaries)) merged.diaries = JSON.parse(JSON.stringify(DEFAULT_STATE.diaries));
+            if (!Array.isArray(merged.vocabs)) merged.vocabs = JSON.parse(JSON.stringify(DEFAULT_STATE.vocabs));
+            if (!Array.isArray(merged.grammars)) merged.grammars = JSON.parse(JSON.stringify(DEFAULT_STATE.grammars));
+            if (!Array.isArray(merged.chatHistory)) merged.chatHistory = [];
+            if (merged.chatHistory.length > MAX_CHAT_HISTORY) {
+              merged.chatHistory = merged.chatHistory.slice(-MAX_CHAT_HISTORY);
             }
-          });
-          if (merged.chatHistory.length > MAX_CHAT_HISTORY) {
-            merged.chatHistory = merged.chatHistory.slice(-MAX_CHAT_HISTORY);
+            // Auto-merge Minna no Nihongo Book 1 vocabulary without overwriting user's progress
+            const existingWords = new Set((merged.vocabs || []).map(v => v.word));
+            const toAdd = DEFAULT_STATE.vocabs.filter(v => !existingWords.has(v.word));
+            if (toAdd.length) {
+              merged.vocabs = [...(merged.vocabs || []), ...toAdd];
+            }
+            // Upgrade legacy q1..q6 basic questions to Lesson 20+ intermediate bank while preserving AI/custom questions
+            if (!merged._upgradedToL20Quiz) {
+              const customOrAi = (merged.quizBank || []).filter(q => !['q1','q2','q3','q4','q5','q6'].includes(q.id));
+              merged.quizBank = [...customOrAi, ...BUILTIN_QUIZ_BANK];
+              merged._upgradedToL20Quiz = true;
+            }
+            if (!Array.isArray(merged.wxFriends) || !merged.wxFriends.length) {
+              merged.wxFriends = JSON.parse(JSON.stringify(DEFAULT_WX_FRIENDS));
+              // Preserve user's previous custom avatar/name if they customized it
+              if (merged.persona && merged.persona.avatarImg) {
+                merged.wxFriends[0].avatarImg = merged.persona.avatarImg;
+              }
+            }
+            if (!merged.activeFriendId || !merged.wxFriends.some(f => f.id === merged.activeFriendId)) {
+              merged.activeFriendId = merged.wxFriends[0].id;
+            }
+            if (!merged.friendChats || typeof merged.friendChats !== 'object') {
+              merged.friendChats = {};
+              if (Array.isArray(merged.chatHistory) && merged.chatHistory.length) {
+                merged.friendChats[merged.activeFriendId] = merged.chatHistory;
+              }
+            }
+            if (!merged.ttsConfig || typeof merged.ttsConfig !== 'object') {
+              merged.ttsConfig = JSON.parse(JSON.stringify(DEFAULT_STATE.ttsConfig));
+            } else {
+              // 代理中转模式：前端不保存 API Key，只保留 proxyUrl / model / voiceZh / voiceJa / speedRatio / autoPlay
+              const cleanTts = {
+                enabled: merged.ttsConfig.enabled !== false,
+                proxyUrl: merged.ttsConfig.proxyUrl || '',
+                model: merged.ttsConfig.model || 'doubao-seed-tts-3.0',
+                voiceZh: merged.ttsConfig.voiceZh || 'zh_male_yangguangqingnian',
+                voiceJa: merged.ttsConfig.voiceJa || 'ja_male_ken',
+                speedRatio: typeof merged.ttsConfig.speedRatio === 'number' ? merged.ttsConfig.speedRatio : 1.0,
+                autoPlay: !!merged.ttsConfig.autoPlay
+              };
+              merged.ttsConfig = cleanTts;
+            }
+            if (!merged.userPersona || typeof merged.userPersona !== 'object') {
+              merged.userPersona = JSON.parse(JSON.stringify(DEFAULT_USER_PERSONA));
+            } else {
+              merged.userPersona = { ...DEFAULT_USER_PERSONA, ...merged.userPersona };
+            }
+            const activeF = merged.wxFriends.find(f => f.id === merged.activeFriendId) || merged.wxFriends[0];
+            merged.persona = activeF;
+            merged.chatHistory = Array.isArray(merged.friendChats[activeF.id]) ? merged.friendChats[activeF.id] : (merged.chatHistory || []);
+            // Upgrade default wb1 worldbook entry to Lesson 20 profile if still using old text
+            if (Array.isArray(merged.worldbook)) {
+              merged.worldbook = merged.worldbook.map(w =>
+                w.id === 'wb1' && String(w.content || '').includes('目前正在备考 JLPT N5，习惯在白天学习')
+                  ? DEFAULT_WORLDBOOK[0]
+                  : w
+              );
+            }
+            return merged;
           }
-          // Auto-merge Minna no Nihongo Book 1 vocabulary without overwriting user's progress
-          const existingWords = new Set((merged.vocabs || []).map(v => v.word));
-          const toAdd = DEFAULT_STATE.vocabs.filter(v => !existingWords.has(v.word));
-          if (toAdd.length) {
-            merged.vocabs = [...(merged.vocabs || []), ...toAdd];
-          }
-          // Upgrade legacy q1..q6 basic questions to Lesson 20+ intermediate bank while preserving AI/custom questions
-          if (!merged._upgradedToL20Quiz) {
-            const customOrAi = (merged.quizBank || []).filter(q => !['q1','q2','q3','q4','q5','q6'].includes(q.id));
-            merged.quizBank = [...customOrAi, ...BUILTIN_QUIZ_BANK];
-            merged._upgradedToL20Quiz = true;
-          }
-          // Upgrade default wb1 worldbook entry to Lesson 20 profile if still using old text
-          if (Array.isArray(merged.worldbook)) {
-            merged.worldbook = merged.worldbook.map(w =>
-              w.id === 'wb1' && String(w.content || '').includes('目前正在备考 JLPT N5，习惯在白天学习')
-                ? DEFAULT_WORLDBOOK[0]
-                : w
-            );
-          }
-          return merged;
         }
       } catch (e) {
         console.warn('loadState fallback to defaults:', e);
-        setTimeout(() => {
-          showToast('⚠️本地存储数据损坏，已重置为默认，请导入备份JSON恢复你的笔记！');
-        }, 0);
       }
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -4310,7 +5871,7 @@
         state.chatHistory = state.chatHistory.slice(-MAX_CHAT_HISTORY);
       }
       try {
-        localStorage.setItem('strawberry_jp_notebook_v4', JSON.stringify(state));
+        localStorage.setItem(getActiveStorageKey(), JSON.stringify(state));
       } catch (err) {
         // Handle QuotaExceededError gracefully: trim old chat & error logs and retry
         console.warn('localStorage quota exceeded, trimming old logs:', err);
@@ -4322,7 +5883,7 @@
             if (Array.isArray(state.errorLogs.dictation)) state.errorLogs.dictation = state.errorLogs.dictation.slice(0, 20);
             if (Array.isArray(state.errorLogs.quiz)) state.errorLogs.quiz = state.errorLogs.quiz.slice(0, 20);
           }
-          localStorage.setItem('strawberry_jp_notebook_v4', JSON.stringify(state));
+          localStorage.setItem(getActiveStorageKey(), JSON.stringify(state));
           showToast('⚠️ 存储空间接近上限，已自动精简较早聊天记录');
         } catch (err2) {
           showToast('❌ 本地存储已满！建议先导出备份或更换较小的背景图');
@@ -4330,7 +5891,8 @@
       }
       updateCounts();
       const lbl = document.getElementById('syncLabel');
-      if (lbl) lbl.textContent = '已自动保存 ' + new Date().toTimeString().slice(0, 5);
+      if (lbl) lbl.textContent = (getCloudSession() ? '☁️ 本地已存 · 同步中 ' : '已自动保存 ') + new Date().toTimeString().slice(0, 5);
+      scheduleCloudSync();
     }
 
     function persistState() {
@@ -4504,10 +6066,74 @@
       showVcResult(formOk && groupOk, groupOk, formOk);
     }
 
-    function showVcResult(allOk, groupOk, formOk) {
+    // ==========================================
+    // PRACTICE RESULT MODAL CONTROLLER (听写 & 变形共用)
+    // ==========================================
+    let _prNextCallback = null;
+    let _prOpenedAt = 0;
+
+    function openPracticeResultModal({ status = 'ok', title = '', subtitle = '', answerHtml = '', subAnswerHtml = '', detailHtml = '', onNext = null }) {
+      if (document.activeElement && document.activeElement.blur) {
+        document.activeElement.blur();
+      }
+      _prNextCallback = onNext;
+      _prOpenedAt = Date.now();
+
+      const orb = document.getElementById('prStatusOrb');
+      const titleEl = document.getElementById('prTitle');
+      const subEl = document.getElementById('prSubtitle');
+      const ansMain = document.getElementById('prAnswerMain');
+      const ansSub = document.getElementById('prAnswerSub');
+      const detailBox = document.getElementById('prDetailBox');
+
+      orb.className = 'pr-status-orb ' + status;
+      orb.textContent = status === 'ok' ? '🎉' : (status === 'err' ? '💡' : '👀');
+
+      titleEl.className = 'pr-title cute-font ' + status;
+      titleEl.textContent = title;
+      subEl.textContent = subtitle || '';
+      subEl.style.display = subtitle ? 'block' : 'none';
+
+      ansMain.innerHTML = answerHtml || '';
+      ansSub.innerHTML = subAnswerHtml || '';
+      ansSub.style.display = subAnswerHtml ? 'block' : 'none';
+
+      detailBox.innerHTML = detailHtml || '';
+      detailBox.style.display = detailHtml ? 'block' : 'none';
+
+      const modal = document.getElementById('practiceResultModal');
+      if (modal) {
+        modal.classList.add('open');
+        setTimeout(() => document.getElementById('prNextBtn')?.focus(), 80);
+      }
+    }
+
+    function closePracticeResultModal() {
+      document.getElementById('practiceResultModal')?.classList.remove('open');
+    }
+
+    function confirmPracticeNext() {
+      closePracticeResultModal();
+      const cb = _prNextCallback;
+      _prNextCallback = null;
+      if (typeof cb === 'function') cb();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('practiceResultModal');
+      if (e.key === 'Enter' && modal && modal.classList.contains('open')) {
+        if (Date.now() - _prOpenedAt < 260) return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        e.preventDefault();
+        confirmPracticeNext();
+      }
+    });
+
+    function showVcResult(allOk, groupOk, formOk, isReveal = false) {
       const { verb, targetForm } = vcCurrent;
       const [kanjiAns, kanaAns] = verb.f[targetForm];
       const groupNames = { '1': '第Ⅰ类（五段动词）', '2': '第Ⅱ类（一段动词）', '3': '第Ⅲ类（カ/サ变动词）' };
+
       if (allOk) {
         vcStreak++;
         vcTotalRight++;
@@ -4515,28 +6141,38 @@
         speakJp(kanaAns);
       } else {
         vcStreak = 0;
-        if (formOk) speakJp(kanaAns);
+        speakJp(kanaAns);
       }
+
       document.getElementById('vcStatsPill').textContent = `连对 ${vcStreak} 题 🔥 · 累计答对 ${vcTotalRight} 题`;
-      const fb = document.getElementById('vcFeedback');
-      fb.style.display = 'block';
-      const statusHtml = vcSelectedGroup
-        ? `分类判断：${groupOk ? '✅ 正确' : '❌ 选成了第' + vcSelectedGroup + '类'} ｜ 变形拼写：${formOk ? '✅ 正确' : '❌ 需注意'}`
-        : '👀 答案揭晓';
-      fb.innerHTML = `
-        <div style="font-weight:700;color:${allOk ? 'var(--mint-text)' : 'var(--pink-deep)'};margin-bottom:4px;">
-          ${allOk ? '🎉 分类与变形全部正确！太厉害啦！' : statusHtml}
-        </div>
-        <div>📌 <strong>动词归类：</strong>${esc(verb.masu)} 属于 <strong>${groupNames[verb.g]}</strong></div>
-        <div>✨ <strong>【${esc(targetForm)}】答案：</strong><strong>${esc(kanjiAns)}</strong>（${esc(kanaAns)}）
-          <button class="chip" style="padding:2px 8px;font-size:11px;margin-left:6px;" onclick="speakJp('${escAttr(kanaAns)}')">🔊 听发音</button>
-        </div>
-        <div style="color:var(--cocoa-light);margin-top:4px;">💡 口诀：${esc(verb.tip)}</div>
-      `;
+
+      const status = isReveal ? 'reveal' : (allOk ? 'ok' : 'err');
+      const title = isReveal
+        ? '答案与解析'
+        : (allOk ? `太棒啦！连对 ${vcStreak} 题 🔥` : '差一点点，看看解析～');
+      const subtitle = isReveal
+        ? `${verb.masu}（${verb.cn}）→ ${targetForm}`
+        : `分类判断：${groupOk ? '✅ 正确' : '❌ 选成了第' + vcSelectedGroup + '类'} ｜ 变形拼写：${formOk ? '✅ 正确' : '❌ 需注意'}`;
+
+      openPracticeResultModal({
+        status,
+        title,
+        subtitle,
+        answerHtml: `
+          <span>${esc(kanjiAns)}</span>
+          <button class="chip" style="padding:3px 10px;font-size:12px;" onclick="speakJp('${escAttr(kanaAns)}')">🔊 朗读</button>
+        `,
+        subAnswerHtml: `读音：${esc(kanaAns)} ｜ 目标：${esc(targetForm)}`,
+        detailHtml: `
+          <div>📌 <strong>动词归类：</strong>${esc(verb.masu)} 属于 <strong>${groupNames[verb.g]}</strong></div>
+          <div style="margin-top:6px;color:var(--cocoa-light);">💡 <strong>变形口诀：</strong>${esc(verb.tip)}</div>
+        `,
+        onNext: nextVcQuestion
+      });
     }
 
     function revealVcAnswer() {
-      showVcResult(false, false, false);
+      showVcResult(false, false, false, true);
     }
 
 
@@ -4973,6 +6609,10 @@
       }
       if (document.getElementById('chkExpAi').checked) {
         payload.persona = state.persona;
+        payload.wxFriends = state.wxFriends || [];
+        payload.activeFriendId = state.activeFriendId || '';
+        payload.friendChats = state.friendChats || {};
+        payload.userPersona = state.userPersona || DEFAULT_USER_PERSONA;
         payload.worldbook = state.worldbook || [];
         payload.aiVocabs = state.aiVocabs || [];
         payload.chatBg = state.chatBg || '';
@@ -4986,9 +6626,7 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      const dateStr = new Date().toISOString().slice(0, 10);
-      const fileName = `草莓日语手账_${dateStr}.json`;
-      a.download = fileName;
+      a.download = `strawberry_jp_${selectedModules.join('_')}_${getTodayIso()}.json`;
       a.click();
       closeModal('backupModal');
       showToast('📤 已成功导出：' + selectedModules.join('、'));
@@ -5067,6 +6705,10 @@
       }
       if (chosen.includes('ai')) {
         if (pendingImportData.persona) state.persona = pendingImportData.persona;
+        if (Array.isArray(pendingImportData.wxFriends) && pendingImportData.wxFriends.length) state.wxFriends = pendingImportData.wxFriends;
+        if (pendingImportData.activeFriendId) state.activeFriendId = pendingImportData.activeFriendId;
+        if (pendingImportData.friendChats && typeof pendingImportData.friendChats === 'object') state.friendChats = pendingImportData.friendChats;
+        if (pendingImportData.userPersona && typeof pendingImportData.userPersona === 'object') state.userPersona = { ...DEFAULT_USER_PERSONA, ...pendingImportData.userPersona };
         if (Array.isArray(pendingImportData.worldbook)) state.worldbook = pendingImportData.worldbook;
         if (Array.isArray(pendingImportData.aiVocabs)) state.aiVocabs = pendingImportData.aiVocabs;
         if (typeof pendingImportData.chatBg === 'string') state.chatBg = pendingImportData.chatBg;
@@ -5087,10 +6729,8 @@
       const now = new Date();
       el.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     }
-    document.addEventListener('DOMContentLoaded', () => {
-      updatePhoneClock();
-      setInterval(updatePhoneClock, 60 * 1000);
-    });
+    updatePhoneClock();
+    setInterval(updatePhoneClock, 15000);
 
     function adjustMobileChatHeight() {
       // Flexbox inside .phone-chassis automatically fits chat 100% cleanly on both desktop mini-phone & real mobile!
@@ -5184,25 +6824,19 @@
       if (homeStrip) homeStrip.innerHTML = html;
     }
 
-    // Speech Synthesis
+    // Unified Speech Entry: readAloud(text, lang) & speakJp(text) -> Ark Doubao-Seed-TTS-3.0
     function speakJp(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('当前浏览器不支持语音朗读哦');
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ja-JP';
-      utter.rate = state.speechRate || 0.75;
-      window.speechSynthesis.speak(utter);
+      return readAloud(text, 'ja');
     }
 
     function setSpeechRate(rate) {
       state.speechRate = rate;
+      const cfg = getTtsConfig();
+      cfg.speedRatio = rate;
       ['rate075', 'mRate075'].forEach(id => document.getElementById(id)?.classList.toggle('active', rate === 0.75));
       ['rate10', 'mRate10'].forEach(id => document.getElementById(id)?.classList.toggle('active', rate === 1.0));
       persistState();
-      showToast('日语朗读语速已切换为 ' + rate + 'x');
+      showToast('朗读语速已切换为 ' + rate + 'x');
     }
 
     // Render Diary
@@ -5297,7 +6931,7 @@
             <span class="${maskState.kanji ? 'masked' : ''}" onclick="this.classList.toggle('revealed')">${renderWordRuby(v.word, v.kana)}</span>
           </div>
           <div style="font-size:14px;font-weight:700;margin-bottom:8px;">
-            <span class="${maskState.meaning ? 'masked' : ''}" onclick="this.classList.toggle('revealed')">${esc(v.meaning)}</span>
+            <span class="${maskState.meaning ? 'masked' : ''}" onclick="this.classList.toggle('revealed');if(!this.classList.contains('masked')||this.classList.contains('revealed'))readAloud('${escAttr(v.meaning)}','zh')" title="点击朗读中文释义">${esc(v.meaning)}</span>
           </div>
           ${v.example ? `
             <div style="background:#FFF5F9;border-radius:12px;padding:7px 10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -5485,11 +7119,13 @@
         : [normalizeJp(item.kana), normalizeJp(item.word)].filter(Boolean);
 
       const isCorrect = validAnswers.includes(userVal);
+      const audioText = isSentence ? item.example : (item.kana || item.word);
+
       if (isCorrect) {
         dictCorrectCount++;
         recordTodayPractice(1);
-        speakJp(isSentence ? item.example : (item.kana || item.word));
       }
+      speakJp(audioText);
 
       const refTarget = isSentence ? normalizeJp(item.example) : normalizeJp(item.kana || item.word);
       let diffHtml = '';
@@ -5521,19 +7157,26 @@
         renderErrorArchives();
       }
 
-      const fb = document.getElementById('dictFeedback');
-      fb.style.display = 'block';
-      fb.innerHTML = `
-        <div style="font-weight:700;font-size:15px;color:${isCorrect ? 'var(--mint-text)' : 'var(--pink-deep)'};margin-bottom:6px;">
-          ${isCorrect ? '🎉 完全正确！耳朵和拼写都超棒！' : '💡 已自动加入「今日Anki重点复习」并记入纠错档案：'}
-        </div>
-        <div style="font-size:13px;margin-bottom:6px;">你的输入逐字对比：<div class="char-diff">${diffHtml}</div></div>
-        <div style="font-size:14px;background:#FFF7FA;padding:8px 10px;border-radius:10px;margin-top:8px;">
-          <strong>标准写法：</strong>${isSentence ? renderSentenceRuby(item.example) : renderWordRuby(item.word, item.kana)}<br/>
-          ${!isSentence ? `<strong>假名读音：</strong>${esc(item.kana)} ｜ <strong>中文：</strong>${esc(item.meaning)}` : `<strong>关联词：</strong>${esc(item.word)}（${esc(item.meaning)}）`}
-        </div>
-      `;
       document.getElementById('dictStatsPill').textContent = `进度 ${dictIndex + 1} / ${pool.length} · 已对 ${dictCorrectCount}`;
+
+      openPracticeResultModal({
+        status: isCorrect ? 'ok' : 'err',
+        title: isCorrect ? '完全正确！超棒 ✨' : '已记入 Anki 重点复习',
+        subtitle: isCorrect ? '耳朵和拼写都稳稳拿捏～' : '下面标出了逐字差异，看完直接点下一题',
+        answerHtml: `
+          <span>${isSentence ? renderSentenceRuby(item.example) : renderWordRuby(item.word, item.kana)}</span>
+          <button class="chip" style="padding:3px 10px;font-size:12px;" onclick="speakJp('${escAttr(audioText)}')">🔊</button>
+        `,
+        subAnswerHtml: isSentence
+          ? `关联词：${esc(item.word)}（${esc(item.meaning)}）`
+          : `假名：${esc(item.kana)} ｜ 中文：${esc(item.meaning)}`,
+        detailHtml: `
+          <div><strong>你的输入逐字核对：</strong></div>
+          <div class="char-diff">${diffHtml}</div>
+          ${!isSentence && item.example ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border-pink);"><strong>例句：</strong>${renderSentenceRuby(item.example)}</div>` : ''}
+        `,
+        onNext: nextDictationCard
+      });
     }
 
     function revealDictationAnswer() {
@@ -5541,15 +7184,25 @@
       const item = pool[dictIndex];
       const poolType = document.getElementById('dictPoolSelect')?.value || 'ALL';
       const isSentence = poolType === 'SENTENCE' && item.example;
-      speakJp(isSentence ? item.example : (item.kana || item.word));
+      const audioText = isSentence ? item.example : (item.kana || item.word);
+      speakJp(audioText);
 
-      const fb = document.getElementById('dictFeedback');
-      fb.style.display = 'block';
-      fb.innerHTML = `
-        <strong>👀 答案揭晓：</strong><br/>
-        写法：<strong>${esc(isSentence ? item.example : item.word)}</strong><br/>
-        假名：${esc(item.kana)} ｜ 释义：${esc(item.meaning)}
-      `;
+      openPracticeResultModal({
+        status: 'reveal',
+        title: '答案揭晓',
+        subtitle: '记住读音和写法后，点下方直接下一题',
+        answerHtml: `
+          <span>${isSentence ? renderSentenceRuby(item.example) : renderWordRuby(item.word, item.kana)}</span>
+          <button class="chip" style="padding:3px 10px;font-size:12px;" onclick="speakJp('${escAttr(audioText)}')">🔊</button>
+        `,
+        subAnswerHtml: isSentence
+          ? `关联词：${esc(item.word)}（${esc(item.meaning)}）`
+          : `假名：${esc(item.kana)} ｜ 中文：${esc(item.meaning)}`,
+        detailHtml: !isSentence && item.example
+          ? `<strong>例句：</strong>${renderSentenceRuby(item.example)}`
+          : '',
+        onNext: nextDictationCard
+      });
     }
 
     function nextDictationCard() {
@@ -6136,13 +7789,78 @@
       });
     }
 
-    function buildFullSystemPrompt(latestUserMsg = '') {
-      const basePersona = (state.persona || MALE_PRESETS[0]).prompt;
-      const triggered = getTriggeredLoreEntries(latestUserMsg);
-      if (!triggered.length) return basePersona;
+    function getActiveFriend() {
+      if (!Array.isArray(state.wxFriends) || !state.wxFriends.length) {
+        state.wxFriends = JSON.parse(JSON.stringify(DEFAULT_WX_FRIENDS));
+      }
+      const found = state.wxFriends.find(f => f.id === state.activeFriendId) || state.wxFriends[0];
+      state.activeFriendId = found.id;
+      state.persona = found;
+      return found;
+    }
 
-      const loreText = triggered.map(e => `【世界书设定 · ${e.title}】\n${e.content}`).join('\n\n');
-      return `${basePersona}\n\n以下是当前生效的世界书（Worldbook）背景与设定，请在对话与教学中严格自然地遵循这些设定：\n${loreText}`;
+    function getUserPersona() {
+      if (!state.userPersona || typeof state.userPersona !== 'object') {
+        state.userPersona = JSON.parse(JSON.stringify(DEFAULT_USER_PERSONA));
+      }
+      return state.userPersona;
+    }
+
+    function getActiveChatHistory() {
+      const f = getActiveFriend();
+      if (!state.friendChats || typeof state.friendChats !== 'object') state.friendChats = {};
+      if (!Array.isArray(state.friendChats[f.id])) {
+        state.friendChats[f.id] = [];
+      }
+      state.chatHistory = state.friendChats[f.id];
+      return state.friendChats[f.id];
+    }
+
+    function buildFullSystemPrompt(latestUserMsg = '') {
+      const f = getActiveFriend();
+      const u = getUserPersona();
+      const callName = (f.callUser && f.callUser.trim()) || u.nickname || u.name || '你';
+      const jpRatio = typeof f.jpRatio === 'number' ? f.jpRatio : 35;
+      let jpRule = '以温暖自然的中文聊天为主，偶尔在合适的地方轻轻带入 1 句简短温暖的日语表达（附中文意思）即可。';
+      if (jpRatio <= 5) {
+        jpRule = '本轮以纯中文情感陪伴聊天为主，除非对方主动问日语，否则不要强行塞日语教学。';
+      } else if (jpRatio >= 60) {
+        jpRule = `聊天中约 ${jpRatio}% 使用自然地道的生活日语（可贴合第15~20课及日常口语），并贴心附上简短中文意译，兼顾情感温度与沉浸感。`;
+      } else {
+        jpRule = `聊天中以温暖中文为主，自然穿插约 ${jpRatio}% 地道生活日语短句（附简短中文意思），让对方在被陪伴的过程中轻松吸收表达。`;
+      }
+
+      const traitsText = Array.isArray(f.traits) && f.traits.length ? f.traits.join('、') : '温柔、情绪稳定';
+      const styleText = Array.isArray(f.chatStyle) && f.chatStyle.length ? f.chatStyle.join('、') : '像真实微信聊天一样自然';
+
+      let sys = `你正在手机上和对方一对一聊天。绝对不要自称“AI”“人工智能”或“助教机器人”，你就是对方手机里的真实好友。
+
+【你的好友人设】
+- 昵称：${f.name}
+- 你们的关系：${f.relation || '亲密好友'}
+- 你对对方的称呼：${callName}
+- 性格标签：${traitsText}
+- 聊天习惯：${styleText}
+- 语言与日语比例：${jpRule}
+- 详细背景与人设：${f.prompt || ''}
+
+【对方（User）的人设与情感偏好，请自然记在心里】
+- 昵称：${u.name || '小草莓'}（希望被称呼为：${callName}）
+- 身份与性格：${u.bio || ''}
+- 兴趣喜好：${u.hobbies || ''}
+- 情绪偏好与雷区：${u.moodPref || '累的时候希望先被温柔安慰，不要说教。'}
+
+【情感陪伴聊天准则】
+1. 像发真实微信一样自然有温度，可分成 2~4 个简短自然的段落，语气鲜活贴近生活，不要写成长篇大论或生硬列表。
+2. 优先共情与回应情绪：如果对方倾诉疲惫、委屈、焦虑或求抱抱，先坚定地站在对方这边温柔接住情绪、哄一哄，不要急着讲道理或催学习。
+3. 记住对方的喜好和称呼，偶尔主动关心对方有没有好好吃饭、喝水、休息。`;
+
+      const triggered = getTriggeredLoreEntries(latestUserMsg);
+      if (triggered.length) {
+        const loreText = triggered.map(e => `【世界书设定 · ${e.title}】\n${e.content}`).join('\n\n');
+        sys += `\n\n以下是当前生效的世界书（Worldbook）背景与设定，请自然融入聊天中：\n${loreText}`;
+      }
+      return sys;
     }
 
     function renderWorldbook() {
@@ -6241,42 +7959,537 @@
       showToast('已删除该条世界书');
     }
 
-    // 1-on-1 WeChat-Style Coach Chat with Frosted Glass Bubbles & Auto Vocab Collector
+    // 1-on-1 WeChat-Style Emotional Companion Chat with Frosted Glass Bubbles & Auto Vocab Collector
+    let _isAiTyping = false;
+
+    function formatWxTime(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function renderUserAvatarInner() {
+      const u = getUserPersona();
+      if (u.avatarImg) {
+        return `<img src="${u.avatarImg}" alt="me" />`;
+      }
+      return esc(u.avatar || '🍓');
+    }
+
+    function setHeaderTypingState(isTyping) {
+      _isAiTyping = isTyping;
+      const subEl = document.getElementById('coachTagView');
+      const f = getActiveFriend();
+      if (!subEl) return;
+      if (isTyping) {
+        subEl.classList.add('wx-typing-indicator');
+        subEl.textContent = '对方正在输入...';
+      } else {
+        subEl.classList.remove('wx-typing-indicator');
+        subEl.textContent = f.relation || '好友';
+      }
+    }
+
+    function copyChatMsg(idx) {
+      const history = getActiveChatHistory();
+      const m = history[idx];
+      if (!m || !m.content) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(m.content).then(() => showToast('📋 已复制消息内容')).catch(() => showToast('复制失败'));
+      } else {
+        showToast('当前浏览器不支持快捷复制');
+      }
+    }
+
+    async function regenerateLastAiReply() {
+      if (_isAiTyping) return;
+      const history = getActiveChatHistory();
+      if (!history.length) return;
+      // Remove trailing AI message if present
+      if (history[history.length - 1].role === 'ai') {
+        history.pop();
+      }
+      const lastUser = [...history].reverse().find(m => m.role === 'user');
+      if (!lastUser) {
+        renderCoachChat();
+        return;
+      }
+      persistState();
+      await requestAiChatReply(lastUser.content);
+    }
+
+    function triggerPatFriend(autoReply = false) {
+      const f = getActiveFriend();
+      const history = getActiveChatHistory();
+      const patLine = (f.patText && f.patText.trim())
+        ? f.patText.replace(/TA/g, f.name)
+        : `拍了拍 ${f.name} 的脑袋 ✨`;
+      const noticeText = patLine.startsWith('你') ? patLine : `你${patLine}`;
+      history.push({ role: 'system', content: noticeText, ts: Date.now() });
+      persistState();
+      renderCoachChat();
+      if (autoReply && !_isAiTyping) {
+        requestAiChatReply(`（系统动作：${noticeText}。请用符合你微信好友人设的口吻，自然、有爱、略带反应地回应这个“拍一拍”！）`);
+      }
+    }
+
+    // ==========================================
+    // 火山方舟 Doubao-Seed-TTS-3.0 代理中转引擎
+    // API Key 仅存放在 Cloudflare Worker 内部，前端不填写、不校验密钥
+    // 前端仅向 Proxy URL 发送 { text, model, voice, speed }
+    // ==========================================
+    const ARK_TTS_DEFAULTS = {
+      proxyUrl: '',
+      model: 'doubao-seed-tts-3.0',
+      voiceZh: 'zh_male_yangguangqingnian',
+      voiceJa: 'ja_male_ken'
+    };
+
+    let _currentTtsAudio = null;
+    let _ttsPlayToken = 0;
+    let _ttsPlayingMsgIdx = -1;
+    let _ttsTempEnabled = true;
+    const _ttsAudioCache = new Map();
+
+    function getTtsConfig() {
+      if (!state.ttsConfig || typeof state.ttsConfig !== 'object') {
+        state.ttsConfig = JSON.parse(JSON.stringify(DEFAULT_STATE.ttsConfig));
+      }
+      return state.ttsConfig;
+    }
+
+    function getEffectiveTtsProxyUrl(cfg = null) {
+      const c = cfg || getTtsConfig();
+      const explicit = (c.proxyUrl || '').trim();
+      if (explicit) return explicit;
+      const backend = getBackendUrl();
+      return backend ? (backend + '/api/tts') : '';
+    }
+
+    function isArkTtsConfigured() {
+      const c = getTtsConfig();
+      return Boolean(c.enabled !== false && getEffectiveTtsProxyUrl(c));
+    }
+
+    function updateTtsStatusUI() {
+      const c = getTtsConfig();
+      const configured = isArkTtsConfigured();
+      const hdrBtn = document.getElementById('wxTtsHeaderBtn');
+      if (hdrBtn) {
+        hdrBtn.classList.toggle('tts-on', configured);
+        hdrBtn.textContent = configured ? (c.autoPlay ? '🔊 自动' : '🎙️ 方舟') : '🎙️ 语音';
+      }
+      const pill = document.getElementById('ttsSettingsPill');
+      if (pill) {
+        pill.className = 'switch-pill ' + (configured ? 'switch-on' : 'switch-off');
+        pill.textContent = configured ? '已接入 ›' : '去配置 ›';
+      }
+      const sub = document.getElementById('ttsSettingsSubLabel');
+      if (sub) {
+        sub.textContent = configured
+          ? `模型：${c.model || ARK_TTS_DEFAULTS.model} · 中(${c.voiceZh || ARK_TTS_DEFAULTS.voiceZh}) / 日(${c.voiceJa || ARK_TTS_DEFAULTS.voiceJa})`
+          : '填写 Cloudflare Worker 代理地址即可使用（无需前端密钥）';
+      }
+      const autoBtn = document.getElementById('autoPlayTtsToggle');
+      if (autoBtn) {
+        autoBtn.className = 'switch-pill ' + (c.autoPlay ? 'switch-on' : 'switch-off');
+        autoBtn.textContent = c.autoPlay ? '✨ 已开启' : '⚪ 已关闭';
+      }
+    }
+
+    function toggleAutoPlayTts() {
+      const c = getTtsConfig();
+      c.autoPlay = !c.autoPlay;
+      persistState();
+      updateTtsStatusUI();
+      showToast(c.autoPlay ? '🔊 已开启：好友回复自动语音播放' : '⚪ 已关闭自动语音播放');
+    }
+
+    function toggleTtsModalEnabled() {
+      _ttsTempEnabled = !_ttsTempEnabled;
+      const btn = document.getElementById('ttsModalEnableBtn');
+      if (btn) {
+        btn.className = 'switch-pill ' + (_ttsTempEnabled ? 'switch-on' : 'switch-off');
+        btn.textContent = _ttsTempEnabled ? '已开启' : '已停用';
+      }
+    }
+
+    function syncTtsSpeedInputs(val) {
+      let num = parseFloat(val);
+      if (isNaN(num)) return;
+      num = Math.max(0.6, Math.min(1.5, num));
+      const rangeEl = document.getElementById('ttsSpeedRange');
+      const numEl = document.getElementById('ttsSpeedInput');
+      const lblEl = document.getElementById('ttsSpeedValLabel');
+      if (rangeEl && document.activeElement !== rangeEl) rangeEl.value = num;
+      if (numEl && document.activeElement !== numEl) numEl.value = num.toFixed(2);
+      if (lblEl) lblEl.textContent = num.toFixed(2) + 'x';
+    }
+
+    function openTtsModal() {
+      const c = getTtsConfig();
+      _ttsTempEnabled = c.enabled !== false;
+      const enBtn = document.getElementById('ttsModalEnableBtn');
+      if (enBtn) {
+        enBtn.className = 'switch-pill ' + (_ttsTempEnabled ? 'switch-on' : 'switch-off');
+        enBtn.textContent = _ttsTempEnabled ? '已开启' : '已停用';
+      }
+      document.getElementById('ttsProxyUrl').value = c.proxyUrl || '';
+      document.getElementById('ttsModel').value = c.model || ARK_TTS_DEFAULTS.model;
+      document.getElementById('ttsVoiceZh').value = c.voiceZh || ARK_TTS_DEFAULTS.voiceZh;
+      document.getElementById('ttsVoiceJa').value = c.voiceJa || ARK_TTS_DEFAULTS.voiceJa;
+      const spd = typeof c.speedRatio === 'number' ? c.speedRatio : (state.speechRate || 1.0);
+      document.getElementById('ttsSpeedRange').value = spd;
+      document.getElementById('ttsSpeedInput').value = Number(spd).toFixed(2);
+      document.getElementById('ttsSpeedValLabel').textContent = Number(spd).toFixed(2) + 'x';
+      document.getElementById('ttsAutoPlayChk').checked = !!c.autoPlay;
+      document.getElementById('ttsTestMsg').textContent = '';
+      openModal('ttsModal');
+    }
+
+    function readTtsFormValues() {
+      const rawSpd = parseFloat(document.getElementById('ttsSpeedInput')?.value || document.getElementById('ttsSpeedRange')?.value);
+      const speedRatio = isNaN(rawSpd) ? 1.0 : Math.max(0.6, Math.min(1.5, rawSpd));
+      return {
+        enabled: _ttsTempEnabled,
+        proxyUrl: (document.getElementById('ttsProxyUrl')?.value || '').trim(),
+        model: (document.getElementById('ttsModel')?.value || '').trim() || ARK_TTS_DEFAULTS.model,
+        voiceZh: (document.getElementById('ttsVoiceZh')?.value || '').trim() || ARK_TTS_DEFAULTS.voiceZh,
+        voiceJa: (document.getElementById('ttsVoiceJa')?.value || '').trim() || ARK_TTS_DEFAULTS.voiceJa,
+        speedRatio,
+        autoPlay: !!document.getElementById('ttsAutoPlayChk')?.checked
+      };
+    }
+
+    function saveTtsConfig() {
+      state.ttsConfig = readTtsFormValues();
+      state.speechRate = state.ttsConfig.speedRatio;
+      _ttsAudioCache.clear();
+      persistStateNow();
+      updateTtsStatusUI();
+      closeModal('ttsModal');
+      const curUser = getCurrentUsername();
+      showToast(curUser ? `🎙️ 方舟 TTS 代理配置已保存到账号「${curUser}」！` : '🎙️ 方舟 TTS 代理配置已保存！');
+    }
+
+    function showTtsErrorPopup(title, detail) {
+      const tEl = document.getElementById('ttsErrTitle');
+      const dEl = document.getElementById('ttsErrDetail');
+      if (tEl) tEl.textContent = title || '语音合成异常';
+      if (dEl) dEl.textContent = detail || '请检查 Proxy URL 与 Cloudflare Worker 服务状态。';
+      const modal = document.getElementById('ttsErrorModal');
+      if (modal) modal.classList.add('open');
+      else alert(`${title}\n${detail}`);
+    }
+
+    function cleanTextForTts(raw) {
+      return String(raw || '')
+        .replace(/<VOCAB_JSON>[\s\S]*?<\/VOCAB_JSON>/gi, '')
+        .replace(/[*_`#~>]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 600);
+    }
+
+    function stopCurrentTtsPlayback() {
+      _ttsPlayToken++;
+      if (_currentTtsAudio) {
+        try { _currentTtsAudio.pause(); } catch (e) {}
+        _currentTtsAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      _ttsPlayingMsgIdx = -1;
+    }
+
+    // 严格区分中日语种音色：日文走 ja_male_ken，中文走 zh_male_yangguangqingnian
+    function resolveVoiceByLang(lang, cfg) {
+      const c = cfg || getTtsConfig();
+      return lang === 'ja'
+        ? (c.voiceJa || ARK_TTS_DEFAULTS.voiceJa)
+        : (c.voiceZh || ARK_TTS_DEFAULTS.voiceZh);
+    }
+
+    // 混合文本按语种拆分，避免同一音色混读中/日文
+    function splitTextByLanguage(text, forceLang = 'auto') {
+      const cleaned = cleanTextForTts(text);
+      if (!cleaned) return [];
+      if (forceLang === 'ja' || forceLang === 'zh') {
+        return [{ lang: forceLang, text: cleaned }];
+      }
+      const rawParts = cleaned.split(/(?<=[。！？!?\n])/).map(s => s.trim()).filter(Boolean);
+      const segments = [];
+      for (const part of rawParts) {
+        const segLang = /[ぁ-んァ-ン]/.test(part) ? 'ja' : 'zh';
+        if (segments.length && segments[segments.length - 1].lang === segLang) {
+          segments[segments.length - 1].text += ' ' + part;
+        } else {
+          segments.push({ lang: segLang, text: part });
+        }
+      }
+      return segments.length ? segments : [{ lang: 'zh', text: cleaned }];
+    }
+
+    // 代理中转请求：前端不校验、不发送 API Key，只发送 { text, model, voice, speed } 到 Proxy URL
+    async function fetchArkTtsAudioUrl(text, lang, overrideCfg = null) {
+      const c = overrideCfg || getTtsConfig();
+      const proxyUrl = getEffectiveTtsProxyUrl(c);
+      if (!proxyUrl) {
+        const err = new Error('尚未填写 Proxy URL（Cloudflare Worker 代理地址），请点击「🎙️ 语音」填写后再试。');
+        err.errTitle = '未填写代理地址';
+        throw err;
+      }
+
+      const model = (c.model || ARK_TTS_DEFAULTS.model).trim();
+      const voice = resolveVoiceByLang(lang, c);
+      const speed = Math.max(0.6, Math.min(1.5, Number(c.speedRatio || state.speechRate || 1.0)));
+      const cacheKey = `${proxyUrl}|${model}|${voice}|${speed}|${text}`;
+
+      if (!overrideCfg && _ttsAudioCache.has(cacheKey)) {
+        return _ttsAudioCache.get(cacheKey);
+      }
+
+      let resp;
+      try {
+        resp = await fetch(proxyUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            text,
+            model,
+            voice,
+            speed
+          })
+        });
+      } catch (netErr) {
+        const err = new Error('无法连接到 Proxy URL，请检查 Cloudflare Worker 地址是否正确以及是否返回了 CORS 响应头。');
+        err.errTitle = '接口异常（网络 / 跨域）';
+        throw err;
+      }
+
+      if (!resp.ok) {
+        let serverMsg = '';
+        try {
+          const errJson = await resp.json();
+          serverMsg = errJson?.error?.message || errJson?.message || JSON.stringify(errJson);
+        } catch (_) {
+          try { serverMsg = await resp.text(); } catch (__) {}
+        }
+        const err = new Error(serverMsg || `HTTP ${resp.status}`);
+        if (resp.status === 401 || resp.status === 403) {
+          err.errTitle = '鉴权失败（HTTP 401/403）';
+          err.message = `请检查 Cloudflare Worker 环境变量中的方舟 API Key 是否有效或有权限访问该模型。\n详情：${serverMsg || resp.status}`;
+        } else if (resp.status === 402 || resp.status === 429) {
+          err.errTitle = '额度不够（HTTP 402/429）';
+          err.message = `火山方舟账户余额不足、额度耗尽或请求触发限流。\n详情：${serverMsg || resp.status}`;
+        } else {
+          err.errTitle = `接口异常（HTTP ${resp.status}）`;
+          err.message = `代理合成失败，请检查模型（${model}）与音色（${voice}）。\n详情：${serverMsg || resp.status}`;
+        }
+        throw err;
+      }
+
+      const ct = (resp.headers.get('content-type') || '').toLowerCase();
+      let audioUrl = '';
+      if (ct.includes('application/json')) {
+        const data = await resp.json();
+        const b64 = data?.data || data?.audio || data?.audio_base64;
+        if (!b64) {
+          const err = new Error(data?.error?.message || data?.message || '代理返回 JSON 中未包含音频数据');
+          err.errTitle = '接口异常（音频解析失败）';
+          throw err;
+        }
+        audioUrl = b64.startsWith('data:audio') ? b64 : ('data:audio/mp3;base64,' + b64);
+      } else {
+        const blob = await resp.blob();
+        if (!blob || blob.size < 64) {
+          const err = new Error('代理返回的音频文件为空。');
+          err.errTitle = '接口异常（空音频）';
+          throw err;
+        }
+        audioUrl = URL.createObjectURL(blob);
+      }
+
+      if (!overrideCfg) {
+        if (_ttsAudioCache.size > 40) {
+          const firstKey = _ttsAudioCache.keys().next().value;
+          const oldUrl = _ttsAudioCache.get(firstKey);
+          if (oldUrl && oldUrl.startsWith('blob:')) URL.revokeObjectURL(oldUrl);
+          _ttsAudioCache.delete(firstKey);
+        }
+        _ttsAudioCache.set(cacheKey, audioUrl);
+      }
+      return audioUrl;
+    }
+
+    function playSingleAudioPromise(url, token) {
+      return new Promise((resolve, reject) => {
+        if (token !== _ttsPlayToken) return resolve();
+        const audio = new Audio(url);
+        _currentTtsAudio = audio;
+        audio.onended = () => {
+          if (_currentTtsAudio === audio) _currentTtsAudio = null;
+          resolve();
+        };
+        audio.onerror = () => {
+          if (_currentTtsAudio === audio) _currentTtsAudio = null;
+          reject(new Error('音频解码或播放失败，请检查返回格式是否为 MP3'));
+        };
+        audio.play().catch(reject);
+      });
+    }
+
+    // 统一朗读入口：readAloud(text, 'ja' | 'zh' | 'auto')
+    async function readAloud(text, langOrOpts = 'auto') {
+      const opts = typeof langOrOpts === 'string' ? { lang: langOrOpts } : (langOrOpts || {});
+      const lang = opts.lang || 'auto';
+      const cleaned = cleanTextForTts(text);
+      if (!cleaned) return;
+
+      const cfg = opts.overrideCfg || getTtsConfig();
+      if (!cfg.enabled && !opts.overrideCfg) {
+        showTtsErrorPopup('TTS 语音已停用', '请在「🎙️ 语音」设置中重新开启语音开关。');
+        return;
+      }
+
+      stopCurrentTtsPlayback();
+      const myToken = _ttsPlayToken;
+      const segments = splitTextByLanguage(cleaned, lang);
+
+      try {
+        for (const seg of segments) {
+          if (myToken !== _ttsPlayToken) break;
+          const url = await fetchArkTtsAudioUrl(seg.text, seg.lang, opts.overrideCfg || null);
+          if (myToken !== _ttsPlayToken) break;
+          await playSingleAudioPromise(url, myToken);
+        }
+      } catch (e) {
+        if (myToken === _ttsPlayToken && !opts.silentPopup) {
+          showTtsErrorPopup(e.errTitle || '接口异常', e.message || String(e));
+        }
+        if (opts.rethrow) throw e;
+      }
+    }
+
+    async function testArkTts(lang) {
+      const btnId = lang === 'ja' ? 'btnTestTtsJa' : 'btnTestTtsZh';
+      const btn = document.getElementById(btnId);
+      const msg = document.getElementById('ttsTestMsg');
+      const cfg = readTtsFormValues();
+      if (!getEffectiveTtsProxyUrl(cfg)) {
+        showTtsErrorPopup('未填写代理地址', '请先填写 Cloudflare Worker 的 Proxy URL 再试听哦～');
+        return;
+      }
+      if (btn) btn.disabled = true;
+      msg.textContent = lang === 'ja' ? '正在通过代理合成日语男声...' : '正在通过代理合成中文男声...';
+      try {
+        const sample = lang === 'ja'
+          ? 'お疲れ様。今日もよく頑張ったね、ゆっくり休んでいいよ。'
+          : '今天辛苦啦，不管遇到什么事，我都会一直陪着你的。';
+        await readAloud(sample, { lang, overrideCfg: cfg, silentPopup: true, rethrow: true });
+        msg.textContent = `✅ ${lang === 'ja' ? '日语男声 (' + cfg.voiceJa + ')' : '中文男声 (' + cfg.voiceZh + ')'} 试听成功！`;
+      } catch (e) {
+        msg.textContent = `❌ ${e.errTitle || '试听失败'}：${e.message}`;
+        showTtsErrorPopup(e.errTitle || '接口异常', e.message);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function playChatMsgTts(idx, isAuto = false) {
+      if (_ttsPlayingMsgIdx === idx) {
+        stopCurrentTtsPlayback();
+        renderCoachChat();
+        return;
+      }
+      const history = getActiveChatHistory();
+      const m = history[idx];
+      if (!m || !m.content) return;
+
+      if (!isArkTtsConfigured()) {
+        if (isAuto) return;
+        showTtsErrorPopup('未填写代理地址', '请先点击右上角「🎙️ 语音」填写你的 Cloudflare Worker Proxy URL，即可播放语音。');
+        return;
+      }
+
+      stopCurrentTtsPlayback();
+      _ttsPlayingMsgIdx = idx;
+      renderCoachChat();
+
+      try {
+        await readAloud(m.content, { lang: 'auto', silentPopup: false, rethrow: false });
+      } finally {
+        if (_ttsPlayingMsgIdx === idx) {
+          _ttsPlayingMsgIdx = -1;
+          renderCoachChat();
+        }
+      }
+    }
+
     function renderCoachChat() {
       applyChatWallpaperStyle();
       updateAutoCollectToggleUI();
       const box = document.getElementById('coachChatBox');
-      const p = state.persona || MALE_PRESETS[0];
-      const history = state.chatHistory || [];
-      const aiAvatarHtml = `<div class="wx-avatar" onclick="openPersonaModal()">${renderAvatarInner(p)}</div>`;
-      const userAvatarHtml = `<div class="wx-avatar" style="background:linear-gradient(135deg,#FFD6E5,#FFB8D2);">🍓</div>`;
+      if (!box) return;
+      const p = getActiveFriend();
+      const history = getActiveChatHistory();
+      const aiAvatarHtml = `<div class="wx-avatar" onclick="openPersonaModal()" ondblclick="event.stopPropagation();triggerPatFriend(true)" title="单击看资料 / 双击拍一拍">${renderAvatarInner(p)}</div>`;
+      const userAvatarHtml = `<div class="wx-avatar" onclick="openUserPersonaModal()" title="点击修改我的微信名片" style="background:linear-gradient(135deg,#FFD6E5,#FFB8D2);">${renderUserAvatarInner()}</div>`;
 
+      let htmlParts = [];
       if (!history.length) {
-        box.innerHTML = `
+        htmlParts.push(`<div class="wx-time-divider">${formatWxTime()}</div>`);
+        htmlParts.push(`<div class="wx-sys-notice">你已添加了 ${esc(p.name)}（${esc(p.relation || '微信好友')}），现在可以开始聊天了 ✨</div>`);
+        htmlParts.push(`
           <div class="wx-row ai">
             ${aiAvatarHtml}
             <div class="wx-bubble-col">
               <div class="wx-sender-name">${esc(p.name)}</div>
-              <div class="wx-bubble">${esc(p.greeting)}</div>
+              <div class="wx-bubble">${esc(p.greeting || '在干嘛呀？随时都可以找我聊天哦～')}</div>
             </div>
           </div>
-        `;
-        return;
+        `);
+      } else {
+        let lastTs = 0;
+        history.forEach((m, idx) => {
+          const ts = m.ts || 0;
+          if (ts && (!lastTs || ts - lastTs > 5 * 60 * 1000)) {
+            htmlParts.push(`<div class="wx-time-divider">${formatWxTime(ts)}</div>`);
+            lastTs = ts;
+          }
+          if (m.role === 'system') {
+            htmlParts.push(`<div class="wx-sys-notice">${esc(m.content)}</div>`);
+            return;
+          }
+          const isUser = m.role === 'user';
+          const jpExtract = !isUser ? extractJapaneseForSpeech(m.content) : '';
+          const collectedList = m.collectedVocabs || [];
+          const isLastAi = !isUser && idx === history.length - 1;
+          htmlParts.push(`
+            <div class="wx-row ${isUser ? 'user' : 'ai'}">
+              ${isUser ? userAvatarHtml : aiAvatarHtml}
+              <div class="wx-bubble-col">
+                ${!isUser ? `<div class="wx-sender-name">${esc(p.name)}</div>` : ''}
+                <div class="wx-bubble">${esc(m.content)}${!isUser ? `<div class="wx-bubble-tools"><button class="wx-voice-pill ${_ttsPlayingMsgIdx === idx ? 'playing' : ''}" id="wxVoiceBtn_${idx}" onclick="playChatMsgTts(${idx})"><span class="wx-wave"><i></i><i></i><i></i></span><span>${_ttsPlayingMsgIdx === idx ? '播放中' : '听语音'}</span></button>${jpExtract ? `<button class="wx-mini-tool" onclick="speakJp('${escAttr(jpExtract)}')">🇯🇵 日语慢读</button>` : ''}<button class="wx-mini-tool" onclick="copyChatMsg(${idx})">📋 复制</button>${isLastAi ? `<button class="wx-mini-tool" onclick="regenerateLastAiReply()">🔄 换一句</button>` : ''}</div>` : ''}${collectedList.length ? `<div class="ai-vocab-chip-bar"><span style="font-size:11px;color:#5C434B;font-weight:700;">📒 已收入词本：</span>${collectedList.map(v => `<span class="ai-vocab-pill" onclick="speakJp('${escAttr(v.kana || v.word)}')">🔊 ${esc(v.word)}（${esc(v.meaning)}）</span>`).join('')}</div>` : ''}</div>
+              </div>
+            </div>
+          `);
+        });
       }
-      box.innerHTML = history.map(m => {
-        const isUser = m.role === 'user';
-        const jpExtract = !isUser ? extractJapaneseForSpeech(m.content) : '';
-        const collectedList = m.collectedVocabs || [];
-        return `
-          <div class="wx-row ${isUser ? 'user' : 'ai'}">
-            ${isUser ? userAvatarHtml : aiAvatarHtml}
+
+      if (_isAiTyping) {
+        htmlParts.push(`
+          <div class="wx-row ai">
+            ${aiAvatarHtml}
             <div class="wx-bubble-col">
-              ${!isUser ? `<div class="wx-sender-name">${esc(p.name)}</div>` : ''}
-              <div class="wx-bubble">${esc(m.content)}${!isUser && jpExtract ? `<div style="margin-top:6px;"><button class="chip" style="padding:2px 9px;font-size:11px;background:rgba(255,255,255,0.75);" onclick="speakJp('${escAttr(jpExtract)}')">🔊 朗读日语</button></div>` : ''}${collectedList.length ? `<div class="ai-vocab-chip-bar"><span style="font-size:11px;color:#5C434B;font-weight:700;">📒 已收入词本：</span>${collectedList.map(v => `<span class="ai-vocab-pill" onclick="speakJp('${escAttr(v.kana || v.word)}')">🔊 ${esc(v.word)}（${esc(v.meaning)}）</span>`).join('')}</div>` : ''}</div>
+              <div class="wx-sender-name">${esc(p.name)}</div>
+              <div class="wx-bubble"><div class="wx-typing-dots"><span></span><span></span><span></span></div></div>
             </div>
           </div>
-        `;
-      }).join('');
+        `);
+      }
+
+      box.innerHTML = htmlParts.join('');
       box.scrollTop = box.scrollHeight;
     }
 
@@ -6293,35 +8506,49 @@
     async function sendCoachChat() {
       const input = document.getElementById('coachChatInput');
       const text = input.value.trim();
-      if (!text) return;
+      if (!text || _isAiTyping) return;
       input.value = '';
-      if (!state.chatHistory) state.chatHistory = [];
+      const history = getActiveChatHistory();
       if (!state.aiVocabs) state.aiVocabs = [];
 
-      const triggered = getTriggeredLoreEntries(text);
+      history.push({ role: 'user', content: text, ts: Date.now() });
+      if (history.length > MAX_CHAT_HISTORY) {
+        history.splice(0, history.length - MAX_CHAT_HISTORY);
+      }
+      persistState();
+      await requestAiChatReply(text);
+    }
+
+    async function requestAiChatReply(triggerText) {
+      const history = getActiveChatHistory();
+      const triggered = getTriggeredLoreEntries(triggerText);
       const triggeredTitles = triggered.map(t => t.title);
 
-      state.chatHistory.push({ role: 'user', content: text });
-      if (state.chatHistory.length > MAX_CHAT_HISTORY) {
-        state.chatHistory = state.chatHistory.slice(-MAX_CHAT_HISTORY);
-      }
+      const btn = document.getElementById('btnSendChat');
+      if (btn) btn.disabled = true;
+      setHeaderTypingState(true);
       renderCoachChat();
 
-      const btn = document.getElementById('btnSendChat');
-      btn.disabled = true;
       try {
-        const recent = state.chatHistory.slice(-10).map(m => ({
-          role: m.role === 'ai' ? 'assistant' : 'user',
-          content: m.content
-        }));
+        const recent = history
+          .filter(m => m.role === 'user' || m.role === 'ai')
+          .slice(-12)
+          .map(m => ({
+            role: m.role === 'ai' ? 'assistant' : 'user',
+            content: m.content
+          }));
+
+        if (!recent.length || recent[recent.length - 1].role !== 'user') {
+          recent.push({ role: 'user', content: triggerText });
+        }
 
         const autoCollect = state.autoCollectAiVocab !== false;
         const vocabAutoRule = autoCollect
-          ? `\n\n【隐藏任务 · 自动提取本轮生词】请在正常回复的最后，另起一行严格附上 XML 标签 <VOCAB_JSON>[...]</VOCAB_JSON>，提取本轮对话（包含用户问到的词或你回复中使用的日语生词/重点表达，最多4个，动词优先给ます形）生成 JSON 数组，格式为：[{"word":"日语写法","kana":"平假名读音","meaning":"中文释义","pos":"词性","example":"本轮对话中的例句"}]。如果没有生词则返回 <VOCAB_JSON>[]</VOCAB_JSON>。正文里不要提及这个标签。`
+          ? `\n\n【隐藏任务 · 自动提取本轮生词】请在正常回复的最后，另起一行严格附上 XML 标签 <VOCAB_JSON>[...]</VOCAB_JSON>，提取本轮对话中出现的日语生词或地道日语表达（最多4个，动词优先给ます形）生成 JSON 数组，格式为：[{"word":"日语写法","kana":"平假名读音","meaning":"中文释义","pos":"词性","example":"本轮对话中的例句"}]。如果本轮完全没有出现日语生词则返回 <VOCAB_JSON>[]</VOCAB_JSON>。正文里绝对不要提及这个标签。`
           : '';
 
         const rawReply = await callChatApi([
-          { role: 'system', content: buildFullSystemPrompt(text) + vocabAutoRule },
+          { role: 'system', content: buildFullSystemPrompt(triggerText) + vocabAutoRule },
           ...recent
         ]);
 
@@ -6356,30 +8583,40 @@
           } catch (parseErr) {}
         }
 
-        state.chatHistory.push({
+        history.push({
           role: 'ai',
           content: cleanReply,
+          ts: Date.now(),
           triggeredLore: triggeredTitles,
           collectedVocabs: newlyCollected
         });
+        if (history.length > MAX_CHAT_HISTORY) {
+          history.splice(0, history.length - MAX_CHAT_HISTORY);
+        }
         persistState();
-        renderCoachChat();
         renderAiVocabBook();
         if (newlyCollected.length) {
           showToast(`📒 已自动把 ${newlyCollected.length} 个聊天生词收入「AI聊天词本」`);
         }
+        const cfg = getTtsConfig();
+        if (cfg.enabled && cfg.autoPlay && cleanReply) {
+          const newIdx = history.length - 1;
+          setTimeout(() => playChatMsgTts(newIdx, true), 120);
+        }
       } catch (e) {
-        state.chatHistory.push({ role: 'ai', content: '❌ ' + e.message });
-        renderCoachChat();
+        history.push({ role: 'ai', content: '❌ ' + e.message, ts: Date.now() });
       } finally {
-        btn.disabled = false;
+        setHeaderTypingState(false);
+        if (btn) btn.disabled = false;
+        renderCoachChat();
       }
     }
 
     function clearCoachChat() {
+      const f = getActiveFriend();
+      if (!state.friendChats) state.friendChats = {};
+      state.friendChats[f.id] = [];
       state.chatHistory = [];
-      const box = document.getElementById('coachChatBox');
-      if (box) box.innerHTML = '';
       persistState();
       renderCoachChat();
     }
@@ -6543,17 +8780,109 @@
     }
 
     // ==========================================
-    // PERSONA, CUSTOM IMAGE AVATAR & CHAT WALLPAPER STUDIO
+    // WECHAT FRIEND STUDIO + USER PERSONA STUDIO (CUSTOMIZABLE, CLEAN)
     // ==========================================
     let tempAvatarImg = '';
     let tempChatBg = '';
+    let tempEditingFriendId = '';
+    let tempFriendTraits = [];
+    let tempFriendStyles = [];
+    let tempUserAvatarImg = '';
 
     function renderPersonaBanner() {
-      const p = state.persona || MALE_PRESETS[0];
-      document.getElementById('coachAvatarView').innerHTML = renderAvatarInner(p);
-      document.getElementById('coachNameView').textContent = p.name;
-      document.getElementById('coachTagView').textContent = p.tag;
-      document.getElementById('coachGreetingView').textContent = p.greeting;
+      const f = getActiveFriend();
+      const avaEl = document.getElementById('coachAvatarView');
+      const nameEl = document.getElementById('coachNameView');
+      const tagEl = document.getElementById('coachTagView');
+      const greetEl = document.getElementById('coachGreetingView');
+      if (avaEl) avaEl.innerHTML = renderAvatarInner(f);
+      if (nameEl) nameEl.textContent = f.name;
+      if (tagEl && !_isAiTyping) {
+        tagEl.textContent = f.relation || '好友';
+      }
+      if (greetEl) greetEl.textContent = f.greeting || '';
+    }
+
+    function renderWxContactStrip() {
+      const strip = document.getElementById('wxContactStrip');
+      if (!strip) return;
+      const friends = state.wxFriends || DEFAULT_WX_FRIENDS;
+      strip.innerHTML = friends.map(f => `
+        <button type="button" class="wx-contact-item ${f.id === tempEditingFriendId ? 'active' : ''}" onclick="selectWxFriendInModal('${f.id}')">
+          <div class="wx-contact-ava">${renderAvatarInner(f)}</div>
+          <span class="wx-contact-name">${esc(f.name)}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderTraitAndStyleChips() {
+      const tGrid = document.getElementById('pTraitsGrid');
+      const sGrid = document.getElementById('pStyleGrid');
+      if (tGrid) {
+        const allTraits = [...new Set([...FRIEND_TRAIT_OPTIONS, ...tempFriendTraits])];
+        tGrid.innerHTML = allTraits.map(t => `
+          <button type="button" class="trait-chip ${tempFriendTraits.includes(t) ? 'selected' : ''}" onclick="toggleFriendTrait('${escAttr(t)}')">${esc(t)}</button>
+        `).join('');
+      }
+      if (sGrid) {
+        const allStyles = [...new Set([...FRIEND_STYLE_OPTIONS, ...tempFriendStyles])];
+        sGrid.innerHTML = allStyles.map(s => `
+          <button type="button" class="trait-chip ${tempFriendStyles.includes(s) ? 'selected' : ''}" onclick="toggleFriendStyle('${escAttr(s)}')">${esc(s)}</button>
+        `).join('');
+      }
+      syncFriendHeroPreview();
+    }
+
+    function setFriendRelationPreset(rel) {
+      const el = document.getElementById('pRelation');
+      if (el) el.value = rel;
+      syncFriendHeroPreview();
+    }
+
+    function addCustomFriendTrait() {
+      const input = document.getElementById('pCustomTraitInput');
+      const val = (input?.value || '').trim();
+      if (!val) return;
+      if (!tempFriendTraits.includes(val)) tempFriendTraits.push(val);
+      input.value = '';
+      renderTraitAndStyleChips();
+    }
+
+    function addCustomFriendStyle() {
+      const input = document.getElementById('pCustomStyleInput');
+      const val = (input?.value || '').trim();
+      if (!val) return;
+      if (!tempFriendStyles.includes(val)) tempFriendStyles.push(val);
+      input.value = '';
+      renderTraitAndStyleChips();
+    }
+
+    function toggleFriendTrait(t) {
+      if (tempFriendTraits.includes(t)) tempFriendTraits = tempFriendTraits.filter(x => x !== t);
+      else tempFriendTraits.push(t);
+      renderTraitAndStyleChips();
+    }
+
+    function toggleFriendStyle(s) {
+      if (tempFriendStyles.includes(s)) tempFriendStyles = tempFriendStyles.filter(x => x !== s);
+      else tempFriendStyles.push(s);
+      renderTraitAndStyleChips();
+    }
+
+    function updateJpRatioLabel(val) {
+      const v = Number(val);
+      const el = document.getElementById('pJpRatioLabel');
+      if (!el) return;
+      if (v <= 5) el.textContent = `${v}%（纯中文情感陪伴）`;
+      else if (v <= 45) el.textContent = `${v}%（轻松夹杂地道日语）`;
+      else el.textContent = `${v}%（双语沉浸日常聊）`;
+    }
+
+    function syncFriendHeroPreview() {
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('pHeroName', document.getElementById('pName')?.value.trim() || '微信好友');
+      setT('pHeroRelation', document.getElementById('pRelation')?.value.trim() || '好友');
+      setT('pHeroSummary', tempFriendTraits.length ? tempFriendTraits.slice(0, 4).join(' · ') : '自由定制 TA 的性格标签');
     }
 
     function updatePersonaAvatarPreview() {
@@ -6562,7 +8891,7 @@
       if (tempAvatarImg) {
         box.innerHTML = `<img src="${tempAvatarImg}" alt="avatar" />`;
       } else {
-        box.textContent = document.getElementById('pAvatar').value.trim() || '🐶';
+        box.textContent = document.getElementById('pAvatar').value.trim() || '🌙';
       }
     }
 
@@ -6582,54 +8911,211 @@
       const file = event.target.files?.[0];
       if (!file) return;
       try {
-        tempAvatarImg = await compressImage(file, 720, 0.55);
+        tempAvatarImg = await compressImageFile(file, 240, 0.85);
         updatePersonaAvatarPreview();
-        showToast('📷 头像图片已压缩加载，点击下方「保存」生效！');
+        showToast('📷 好友头像已加载，记得点保存哦！');
       } catch (e) {
-        showToast('❌ 头像压缩或读取失败，请换一张图片试试');
+        showToast('❌ 图片读取失败，请换一张试试');
       } finally {
         event.target.value = '';
       }
     }
 
-    function openPersonaModal() {
-      const p = state.persona || MALE_PRESETS[0];
-      tempAvatarImg = p.avatarImg || '';
-      document.getElementById('pName').value = p.name;
-      document.getElementById('pAvatar').value = p.avatar || '🐶';
-      document.getElementById('pTag').value = p.tag;
-      document.getElementById('pGreeting').value = p.greeting;
-      document.getElementById('pPrompt').value = p.prompt;
+    function loadFriendIntoModalForm(f) {
+      tempEditingFriendId = f.id;
+      tempAvatarImg = f.avatarImg || '';
+      tempFriendTraits = Array.isArray(f.traits) ? [...f.traits] : [];
+      tempFriendStyles = Array.isArray(f.chatStyle) ? [...f.chatStyle] : [];
+
+      document.getElementById('pName').value = f.name || '';
+      document.getElementById('pAvatar').value = f.avatar || '🌙';
+      document.getElementById('pRelation').value = f.relation || '青梅竹马';
+      document.getElementById('pCallUser').value = f.callUser || '';
+      const ratio = typeof f.jpRatio === 'number' ? f.jpRatio : 35;
+      document.getElementById('pJpRatio').value = ratio;
+      updateJpRatioLabel(ratio);
+      document.getElementById('pPatText').value = f.patText || `拍了拍 ${f.name || 'TA'} 的脑袋`;
+      document.getElementById('pGreeting').value = f.greeting || '';
+      document.getElementById('pPrompt').value = f.prompt || '';
+
+      const delBtn = document.getElementById('btnDeleteWxFriend');
+      if (delBtn) delBtn.style.display = (state.wxFriends || []).length > 1 ? 'inline-block' : 'none';
+
+      renderWxContactStrip();
+      renderTraitAndStyleChips();
       updatePersonaAvatarPreview();
+      syncFriendHeroPreview();
+    }
+
+    function openPersonaModal() {
+      const f = getActiveFriend();
+      loadFriendIntoModalForm(f);
       openModal('personaModal');
     }
 
-    function applyMalePreset(idx) {
-      const p = MALE_PRESETS[idx];
-      tempAvatarImg = '';
-      document.getElementById('pName').value = p.name;
-      document.getElementById('pAvatar').value = p.avatar;
-      document.getElementById('pTag').value = p.tag;
-      document.getElementById('pGreeting').value = p.greeting;
-      document.getElementById('pPrompt').value = p.prompt;
-      updatePersonaAvatarPreview();
-      showToast('已填充「' + p.name + '」人设，记得点保存哦～');
+    function selectWxFriendInModal(friendId) {
+      const f = (state.wxFriends || []).find(item => item.id === friendId);
+      if (!f) return;
+      state.activeFriendId = f.id;
+      state.persona = f;
+      getActiveChatHistory();
+      persistState();
+      renderPersonaBanner();
+      renderCoachChat();
+      loadFriendIntoModalForm(f);
+      showToast(`💬 已切换到好友「${f.name}」`);
+    }
+
+    function createNewWxFriend() {
+      const newId = 'wx_custom_' + Date.now();
+      const newFriend = {
+        id: newId,
+        name: '新好友',
+        avatar: '☁️',
+        avatarImg: '',
+        relation: '灵魂挚友',
+        callUser: '',
+        traits: ['温柔宠溺', '情绪稳定', '治愈倾听'],
+        chatStyle: ['像真微信一样短句自然', '先共情再聊天', '温柔哄人夸夸'],
+        jpRatio: 30,
+        patText: '拍了拍 新好友 的脑袋',
+        greeting: '嗨～以后随时都可以找我聊天或者吐槽哦～',
+        prompt: '你是用户的专属微信好友，性格温柔真诚，懂得提供情绪价值，像真实朋友一样陪伴对方。'
+      };
+      if (!Array.isArray(state.wxFriends)) state.wxFriends = JSON.parse(JSON.stringify(DEFAULT_WX_FRIENDS));
+      state.wxFriends.push(newFriend);
+      state.activeFriendId = newId;
+      state.persona = newFriend;
+      persistState();
+      loadFriendIntoModalForm(newFriend);
+      renderPersonaBanner();
+      renderCoachChat();
+      showToast('✨ 已新建一位好友，快来定制 TA 的人设吧！');
+    }
+
+    function deleteCurrentWxFriend() {
+      if ((state.wxFriends || []).length <= 1) {
+        return showToast('至少保留一位好友哦～');
+      }
+      const targetId = tempEditingFriendId || state.activeFriendId;
+      state.wxFriends = state.wxFriends.filter(f => f.id !== targetId);
+      if (state.friendChats && state.friendChats[targetId]) {
+        delete state.friendChats[targetId];
+      }
+      state.activeFriendId = state.wxFriends[0].id;
+      state.persona = state.wxFriends[0];
+      persistState();
+      loadFriendIntoModalForm(state.wxFriends[0]);
+      renderPersonaBanner();
+      renderCoachChat();
+      showToast('🗑️ 已删除该好友');
     }
 
     function savePersona() {
-      state.persona = {
-        name: document.getElementById('pName').value.trim() || '晴真前辈',
-        avatar: document.getElementById('pAvatar').value.trim() || '🐶',
+      const friends = state.wxFriends || [];
+      const idx = friends.findIndex(f => f.id === tempEditingFriendId);
+      const name = document.getElementById('pName').value.trim() || '陆知遥';
+      const updated = {
+        id: tempEditingFriendId || ('wx_' + Date.now()),
+        name,
+        avatar: document.getElementById('pAvatar').value.trim() || '🌙',
         avatarImg: tempAvatarImg || '',
-        tag: document.getElementById('pTag').value.trim() || '温柔男助教',
+        relation: document.getElementById('pRelation').value.trim() || '好友',
+        callUser: document.getElementById('pCallUser').value.trim(),
+        jpRatio: Number(document.getElementById('pJpRatio').value) || 35,
+        traits: [...tempFriendTraits],
+        chatStyle: [...tempFriendStyles],
+        patText: document.getElementById('pPatText').value.trim() || `拍了拍 ${name} 的脑袋`,
         greeting: document.getElementById('pGreeting').value.trim(),
         prompt: document.getElementById('pPrompt').value.trim()
       };
+      if (idx !== -1) friends[idx] = updated;
+      else friends.push(updated);
+      state.wxFriends = friends;
+      state.activeFriendId = updated.id;
+      state.persona = updated;
+
       persistState();
       renderPersonaBanner();
       renderCoachChat();
       closeModal('personaModal');
-      showToast('💖 AI 头像与人设已更新！');
+      showToast(`💖 好友「${updated.name}」人设已保存！`);
+    }
+
+    // --- USER PERSONA (MY PROFILE) ---
+    function updateUserAvatarPreview() {
+      const box = document.getElementById('uAvatarPreviewBox');
+      if (!box) return;
+      if (tempUserAvatarImg) {
+        box.innerHTML = `<img src="${tempUserAvatarImg}" alt="me" />`;
+      } else {
+        box.textContent = document.getElementById('uAvatar').value.trim() || '🍓';
+      }
+    }
+
+    function syncUserHeroPreview() {
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      const nm = document.getElementById('uName')?.value.trim() || '小草莓';
+      const nick = document.getElementById('uNickname')?.value.trim() || nm;
+      setT('uHeroName', nm);
+      setT('uHeroNickSub', '希望被称呼：' + nick);
+    }
+
+    function setUserEmoji(emoji) {
+      tempUserAvatarImg = '';
+      document.getElementById('uAvatar').value = emoji;
+      updateUserAvatarPreview();
+    }
+
+    function clearUserAvatarImg() {
+      tempUserAvatarImg = '';
+      updateUserAvatarPreview();
+      showToast('已切换回 Emoji 头像');
+    }
+
+    async function handleUserAvatarUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        tempUserAvatarImg = await compressImageFile(file, 240, 0.85);
+        updateUserAvatarPreview();
+        showToast('📷 我的头像已加载，点击保存生效！');
+      } catch (e) {
+        showToast('❌ 图片读取失败，请换一张试试');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function openUserPersonaModal() {
+      const u = getUserPersona();
+      tempUserAvatarImg = u.avatarImg || '';
+      document.getElementById('uAvatar').value = u.avatar || '🍓';
+      document.getElementById('uName').value = u.name || '';
+      document.getElementById('uNickname').value = u.nickname || '';
+      document.getElementById('uBio').value = u.bio || '';
+      document.getElementById('uHobbies').value = u.hobbies || '';
+      document.getElementById('uMoodPref').value = u.moodPref || '';
+      updateUserAvatarPreview();
+      syncUserHeroPreview();
+      openModal('userPersonaModal');
+    }
+
+    function saveUserPersona() {
+      const name = document.getElementById('uName').value.trim() || '小草莓';
+      state.userPersona = {
+        avatar: document.getElementById('uAvatar').value.trim() || '🍓',
+        avatarImg: tempUserAvatarImg || '',
+        name,
+        nickname: document.getElementById('uNickname').value.trim() || name,
+        bio: document.getElementById('uBio').value.trim(),
+        hobbies: document.getElementById('uHobbies').value.trim(),
+        moodPref: document.getElementById('uMoodPref').value.trim()
+      };
+      persistState();
+      renderCoachChat();
+      closeModal('userPersonaModal');
+      showToast('🪪 我的名片与人设已保存！');
     }
 
     let tempBubbleAlpha = 0.68;
@@ -6738,9 +9224,7 @@
       const cfg = getApiConfig();
       if (!cfg.apiKey) {
         openModal('apiModal');
-        const msg = '请先在 API 设置中填写你的 API Key 哦～';
-        showToast('⚠️ ' + msg);
-        throw new Error(msg);
+        throw new Error('请先在 API 设置中填写你的 API Key 哦～');
       }
       const body = {
         model: cfg.model || 'deepseek-chat',
@@ -6749,26 +9233,20 @@
       };
       if (jsonMode) body.response_format = { type: 'json_object' };
 
-      try {
-        const res = await fetch(cfg.baseUrl + '/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + cfg.apiKey
-          },
-          body: JSON.stringify(body)
-        });
-        if (!res.ok) {
-          const errText = await res.text().catch(() => '');
-          throw new Error('接口请求失败 (' + res.status + '): ' + errText.slice(0, 120));
-        }
-        const data = await res.json();
-        return data.choices?.[0]?.message?.content || '';
-      } catch (err) {
-        const errMsg = err?.message || '网络请求异常，请检查网络或 API 地址';
-        showToast('❌ ' + errMsg);
-        throw err;
+      const res = await fetch(cfg.baseUrl + '/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + cfg.apiKey
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error('接口请求失败 (' + res.status + '): ' + errText.slice(0, 120));
       }
+      const data = await res.json();
+      return data.choices?.[0]?.message?.content || '';
     }
 
 
@@ -6820,9 +9298,7 @@
         }
         msg.textContent = '✅ 成功拉取 ' + models.length + ' 个可用模型！可在下方下拉框直接点选～';
       } catch (e) {
-        const errMsg = e?.message || '拉取模型失败，请检查网络或 API 配置';
-        msg.textContent = '❌ ' + errMsg;
-        showToast('❌ ' + errMsg);
+        msg.textContent = '❌ ' + e.message;
       } finally {
         btn.disabled = false;
         btn.textContent = '🔄 拉取模型';
@@ -7140,9 +9616,7 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      const dateStr = new Date().toISOString().slice(0, 10);
-      const fileName = `草莓日语手账_${dateStr}.json`;
-      a.download = fileName;
+      a.download = 'strawberry_japanese_notebook_' + new Date().toISOString().slice(0, 10) + '.json';
       a.click();
       showToast('📤 备份文件已导出！');
     }
@@ -7246,6 +9720,7 @@
     }
 
     initRender();
+    if (getCloudSession() && getBackendUrl()) { pullStateFromCloud(false); }
   </script>
 
 
