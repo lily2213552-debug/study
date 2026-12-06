@@ -3318,6 +3318,575 @@
       box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3) !important;
     }
 
+
+    /* =========================================================
+       V27: REAL WECHAT SESSION LIST, GROUP CHAT, ARCHIVES & STATUS/OS CARD
+       ========================================================= */
+    body.on-chat-tab .phone-chassis #aiPanel-wxlist.wx-shell {
+      flex: 1 !important;
+      height: 100% !important;
+      width: 100% !important;
+      min-height: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      flex-direction: column !important;
+    }
+    .wx-list-search-wrap {
+      padding: 8px 12px 6px;
+      background: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      flex-shrink: 0;
+    }
+    .wx-list-search-wrap input {
+      padding: 7px 14px !important;
+      font-size: 14px !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.72) !important;
+      border: 0.8px solid rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03) !important;
+    }
+    .wx-session-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 6px 10px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .wx-session-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.66);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      border: 0.8px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+      text-align: left;
+      width: 100%;
+    }
+    .wx-session-item:active {
+      transform: scale(0.985);
+      background: rgba(255, 255, 255, 0.86);
+    }
+    [data-theme="tenshi"] .wx-session-item {
+      border: 1px dotted rgba(179, 229, 252, 0.85);
+      box-shadow: 0 4px 16px rgba(129, 212, 250, 0.1);
+    }
+    .wx-session-ava {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .wx-session-ava img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Classic WeChat 2x2 Group Avatar Mosaic */
+    .wx-group-ava-grid {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(226, 236, 248, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      padding: 3px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .wx-group-ava-grid.mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      padding: 2px;
+      gap: 1.5px;
+    }
+    .wx-group-ava-cell {
+      background: #fff;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      overflow: hidden;
+      line-height: 1;
+    }
+    .wx-group-ava-grid.mini .wx-group-ava-cell {
+      font-size: 9px;
+      border-radius: 3px;
+    }
+    .wx-group-ava-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wx-session-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .wx-session-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .wx-session-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1E293B;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .wx-session-time {
+      font-size: 10.5px;
+      color: #94A3B8;
+      flex-shrink: 0;
+    }
+    .wx-session-preview {
+      font-size: 12px;
+      color: #64748B;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wx-mini-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      flex-shrink: 0;
+    }
+    .wx-mini-badge.grp {
+      background: #E0F2FE;
+      color: #0284C7;
+    }
+    .wx-mini-badge.slot {
+      background: rgba(243, 236, 255, 0.85);
+      color: var(--lavender-text);
+    }
+
+    /* Group Member Quick Mention Strip (subtle, optional in group chat) */
+    .wx-group-members-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.72);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .wx-group-members-bar::-webkit-scrollbar { display: none; }
+    .wx-member-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px 2px 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 0.8px solid rgba(255, 255, 255, 0.9);
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .wx-member-pill-ava {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      background: #F1F5F9;
+    }
+    .wx-member-pill-ava img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* =========================================================
+       BEAUTIFIED COMPACT STATUS BAR & INNER OS CARD (克制、通透、高颜值)
+       ========================================================= */
+    .wx-status-card {
+      margin-top: 6px;
+      max-width: 100%;
+      padding: 7px 11px 8px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 245, 250, 0.52));
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 0.8px solid rgba(255, 214, 229, 0.72);
+      box-shadow: 0 4px 14px rgba(232, 85, 138, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #5C434B;
+    }
+    [data-theme="tenshi"] .wx-status-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(237, 247, 254, 0.58));
+      border: 1px dotted rgba(129, 212, 250, 0.78);
+      box-shadow: 0 4px 16px rgba(79, 195, 247, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      color: #334155;
+    }
+    .wx-status-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .wx-status-mood {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(255, 230, 240, 0.85);
+      color: #D6457B;
+    }
+    [data-theme="tenshi"] .wx-status-mood {
+      background: rgba(225, 245, 254, 0.92);
+      color: #0277BD;
+    }
+    .wx-status-dot-pulse {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.75;
+    }
+    .wx-status-action {
+      font-size: 11px;
+      color: #64748B;
+      font-weight: 600;
+    }
+    .wx-status-os {
+      position: relative;
+      padding-left: 8px;
+      font-size: 11.5px;
+      color: #64748B;
+      font-style: italic;
+      word-break: break-word;
+    }
+    .wx-status-os::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 3px;
+      bottom: 3px;
+      width: 2px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #FF9EC0, #FFD2E4);
+    }
+    [data-theme="tenshi"] .wx-status-os::before {
+      background: linear-gradient(180deg, #4FC3F7, #B3E5FC);
+    }
+    .wx-status-os-label {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 10px;
+      opacity: 0.72;
+      margin-right: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Archive Slot Cards inside Archive Modal */
+    .wx-archive-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #FAFDFF;
+      border: 1.5px solid var(--border-pink);
+      margin-bottom: 8px;
+    }
+    .wx-archive-card.active {
+      background: linear-gradient(135deg, #FFFFFF, #EDF7FE);
+      border-color: var(--pink-deep);
+      box-shadow: 0 4px 12px rgba(41, 159, 217, 0.14);
+    }
+
+    /* Member Checklist inside Create/Edit Group Modal */
+    .wx-member-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      background: #FAFDFF;
+      border: 1.5px solid var(--border-pink);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .wx-member-check-row input[type="checkbox"] {
+      width: 19px !important;
+      height: 19px !important;
+      accent-color: var(--pink-main);
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+
+    /* =========================================================
+       V28: FIX HORIZONTAL OVERFLOW ON WECHAT LIST & HEADER ACTIONS
+       ========================================================= */
+    body.on-chat-tab .phone-chassis .container,
+    body.on-chat-tab .phone-chassis main,
+    body.on-chat-tab .phone-chassis #tab-ai,
+    body.on-chat-tab .phone-chassis #aiPanel-wxlist.wx-shell,
+    body.on-chat-tab .phone-chassis #aiPanel-chat.wx-shell {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box !important;
+    }
+    .wx-header,
+    .wx-list-search-wrap,
+    .wx-session-list,
+    .wx-session-item,
+    .wx-session-body {
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .wx-header {
+      overflow: hidden !important;
+    }
+    .wx-header-actions {
+      gap: 4px !important;
+      flex-shrink: 0 !important;
+    }
+    .wx-header-actions .wx-icon-btn {
+      padding: 4px 8px !important;
+      font-size: 11.5px !important;
+      white-space: nowrap !important;
+    }
+
+
+    /* V29: Avatar Library Picker & Modal Open Guard */
+    .modal-backdrop.open { display: flex !important; }
+    .ava-lib-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .ava-lib-btn {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #FFF7FA;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .ava-lib-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ava-lib-btn.active {
+      border-color: var(--pink-deep);
+      transform: scale(1.06);
+      box-shadow: 0 4px 12px rgba(41, 159, 217, 0.35);
+    }
+
+
+    /* =========================================================
+       V30: IPHONE-STYLE LUXURY APP ICONS & HOME SCREEN WALLPAPER
+       ========================================================= */
+    .phone-chassis.home-has-bg {
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+    }
+    .phone-chassis.home-has-bg .phone-status-bar {
+      background: rgba(255, 255, 255, 0.28) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #1E293B !important;
+    }
+    .phone-chassis.home-has-bg .home-widget {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+    .phone-chassis.home-has-bg .app-icon-label {
+      color: #FFFFFF !important;
+      text-shadow: 0 1px 4px rgba(15, 23, 42, 0.65), 0 0 10px rgba(15, 23, 42, 0.35);
+      font-weight: 600;
+    }
+    .phone-chassis.home-has-bg .home-bg-quick-btn {
+      background: rgba(255, 255, 255, 0.56) !important;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      color: #1E293B !important;
+    }
+
+    /* Authentic iPhone iOS Frosted Glass (毛玻璃) Squircle App Icons */
+    .app-grid {
+      gap: 18px 10px !important;
+      padding: 8px 6px 14px !important;
+    }
+    .app-squircle {
+      width: 60px !important;
+      height: 60px !important;
+      border-radius: 16px !important;
+      position: relative !important;
+      overflow: visible !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.28) 100%) !important;
+      backdrop-filter: blur(22px) saturate(185%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow:
+        0 10px 24px -6px rgba(15, 23, 42, 0.14),
+        0 3px 10px -2px rgba(56, 189, 248, 0.1),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92),
+        inset 0 -1.5px 3px rgba(255, 255, 255, 0.28) !important;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.18s ease !important;
+    }
+    .app-squircle::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 45%, rgba(255, 255, 255, 0) 60%);
+      pointer-events: none;
+    }
+    .phone-chassis.home-has-bg .app-squircle {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.22) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.68) !important;
+      box-shadow:
+        0 12px 26px -6px rgba(15, 23, 42, 0.24),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.82),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.2) !important;
+    }
+    [data-theme="tenshi"] .app-squircle {
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow:
+        0 10px 24px -6px rgba(56, 189, 248, 0.18),
+        0 3px 10px -2px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 1.8px rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 3px rgba(186, 230, 253, 0.35) !important;
+    }
+    .app-icon-tile:hover .app-squircle {
+      transform: translateY(-2.5px) scale(1.04) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 100%) !important;
+      box-shadow:
+        0 14px 28px -6px rgba(15, 23, 42, 0.18),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.98) !important;
+    }
+    .app-icon-tile:active .app-squircle {
+      transform: scale(0.91) !important;
+    }
+    .ios-svg-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--ico-tint, #0284C7);
+      filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.55));
+      position: relative;
+      z-index: 2;
+      display: block;
+    }
+    .phone-chassis.home-has-bg .ios-svg-icon {
+      filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.72));
+    }
+    .app-icon-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Noto Sans SC', sans-serif !important;
+      font-size: 11.5px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.1px !important;
+      margin-top: 1px;
+    }
+    .home-bg-quick-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(179, 229, 252, 0.75);
+      border-radius: 16px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cocoa-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+    }
+    .home-bg-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .home-bg-swatch {
+      height: 52px;
+      border-radius: 14px;
+      border: 2px solid var(--border-pink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .home-bg-swatch:active { transform: scale(0.95); }
+    .home-bg-swatch.light-txt { color: #334155; text-shadow: none; }
+
     /* Custom Tag Inline Adder */
     .custom-chip-add-row {
       display: flex;
@@ -3478,70 +4047,97 @@
           <div class="checkin-strip" id="homeCheckinStrip" style="margin-top:10px;"></div>
         </div>
 
-        <!-- Complete 4x2 Phone App Icon Grid (All Apps on Home Screen, No Bottom Dock!) -->
+        <!-- Complete 4x2 iPhone-Style App Icon Grid -->
         <div class="app-grid">
           <button class="app-icon-tile" onclick="switchTab('diary')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#E8F4FD,#B3E5FC);">
-              <span>📔</span>
+            <div class="app-squircle" style="--ico-tint:#EA580C;">
+              <svg class="ios-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                <line x1="9" y1="7" x2="16" y2="7"/>
+                <line x1="9" y1="11" x2="14" y2="11"/>
+              </svg>
             </div>
             <span class="app-icon-label">手账本</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('vocab')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#E1F5FE,#81D4FA);">
-              <span>🎧</span>
+            <div class="app-squircle" style="--ico-tint:#0284C7;">
+              <svg class="ios-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+              </svg>
               <span class="app-dot-badge" id="appBadgeVocab" style="display:none;">0</span>
             </div>
             <span class="app-icon-label">生词词库</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('grammar')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#F3ECFF,#D7C4FF);">
-              <span>🌸</span>
+            <div class="app-squircle" style="--ico-tint:#7C3AED;">
+              <svg class="ios-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8L12 3z"/>
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+              </svg>
             </div>
             <span class="app-icon-label">语法本</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('verbtable')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#E0F7FA,#80DEEA);">
-              <span>📊</span>
+            <div class="app-squircle" style="--ico-tint:#0D9488;">
+              <svg class="ios-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="3" y1="15" x2="21" y2="15"/>
+                <line x1="9" y1="3" x2="9" y2="21"/>
+              </svg>
             </div>
             <span class="app-icon-label">动词变形</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('dictation')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#EDF7FE,#90CAF9);">
-              <span>✍️</span>
+            <div class="app-squircle" style="--ico-tint:#2563EB;">
+              <svg class="ios-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
             </div>
             <span class="app-icon-label">听写特训</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('practice')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#FFF0F5,#F8BBD0);">
-              <span>📝</span>
+            <div class="app-squircle" style="--ico-tint:#E11D48;">
+              <svg class="ios-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
               <span class="app-dot-badge" id="appBadgeQuiz" style="display:none;">0</span>
             </div>
             <span class="app-icon-label">进阶题库</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('ai')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#E8F8F2,#A7E9D1);">
-              <span>💬</span>
+            <div class="app-squircle" style="--ico-tint:#16A34A;">
+              <svg class="ios-svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3C6.48 3 2 6.82 2 11.5c0 2.52 1.31 4.78 3.4 6.32-.14 1.15-.63 2.47-1.26 3.36-.15.22.04.5.3.44 1.62-.36 3.16-.95 4.24-1.56 1.04.29 2.16.44 3.32.44 5.52 0 10-3.82 10-8.5S17.52 3 12 3zm-3.5 9.75a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm3.5 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm3.5 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+              </svg>
             </div>
             <span class="app-icon-label">微信聊天</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('settings')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#F1F5F9,#CFD8DC);">
-              <span>⚙️</span>
+            <div class="app-squircle" style="--ico-tint:#475569;">
+              <svg class="ios-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
             </div>
             <span class="app-icon-label">系统设置</span>
           </button>
         </div>
 
-        <div class="home-mini-tip">
-          <span>✚ 点击任意图标进入学习，左上角「‹ 桌面」随时返回主屏幕 ✧</span>
-        </div>
+        <button type="button" class="home-bg-quick-btn" onclick="openHomeBgModal()">
+          <span>🖼️ 更换桌面壁纸与背景</span>
+        </button>
       </section>
 
       <!-- TAB 7: SYSTEM SETTINGS APP (HOUSES ALL UTILITY BUTTONS FROM OLD TOPBAR) -->
@@ -3588,6 +4184,10 @@
           <button class="settings-row" onclick="toggleAppTheme()">
             <div class="settings-row-left"><span class="set-ico" style="background:#E1F5FE;">✚</span><span>小手机主题风格</span></div>
             <span class="switch-pill switch-on" id="themeTogglePill">✚ 水色天堂</span>
+          </button>
+          <button class="settings-row" onclick="openHomeBgModal()">
+            <div class="settings-row-left"><span class="set-ico" style="background:#F3ECFF;">🖼️</span><span>桌面壁纸与背景设置</span></div>
+            <span class="settings-arrow">更换 ›</span>
           </button>
           <button class="settings-row" onclick="openModal('apiModal')">
             <div class="settings-row-left"><span class="set-ico" style="background:#EDF7FE;">🔌</span><span>自定义 AI API 设置</span></div>
@@ -4133,27 +4733,53 @@
         </div>
       </section>
 
-      <!-- TAB 6: WECHAT-STYLE IMMERSIVE AI CHAT WITH FROSTED GLASS BUBBLES -->
+      <!-- TAB 6: WECHAT-STYLE IMMERSIVE AI CHAT WITH SESSION LIST, GROUP CHAT & ARCHIVES -->
       <section id="tab-ai" style="display:none;">
-        <!-- PANEL A: WECHAT MESSENGER VIEW -->
-        <div id="aiPanel-chat" class="wx-shell">
-          <!-- WeChat Top Bar -->
+        <!-- PANEL 0: WECHAT SESSION LIST (LIKE REAL WECHAT HOME) -->
+        <div id="aiPanel-wxlist" class="wx-shell">
           <div class="wx-header">
             <button class="wx-back-chevron" onclick="switchTab('home')" title="返回桌面">‹</button>
-            <div class="wx-title-group" onclick="openPersonaModal()">
-              <div class="wx-avatar" id="coachAvatarView" style="width:34px;height:34px;border-radius:7px;font-size:18px;">🐶</div>
+            <div style="min-width:0;flex:1;">
+              <div class="wx-title-name" id="wxListTitle">微信</div>
+              <div class="wx-title-sub" id="wxListSub">好友单聊 · 多人群聊 · 独立存档</div>
+            </div>
+            <div class="wx-header-actions">
+              <button class="wx-icon-btn" onclick="openGroupModal('')" title="拉好友建群聊">
+                👥 拉群
+              </button>
+              <button class="wx-icon-btn" onclick="openPersonaModal();createNewWxFriend();" title="新建微信好友">
+                ＋ 好友
+              </button>
+              <button class="wx-icon-btn" onclick="toggleAiSubPanel('aivocab')" title="AI聊天专属生词本">
+                📒 <span style="color:var(--pink-deep);" id="aiVocabCountBadgeList">0</span>
+              </button>
+            </div>
+          </div>
+          <div class="wx-list-search-wrap">
+            <input type="text" id="wxListSearch" placeholder="🔍 搜索好友或群聊..." oninput="renderWxSessionList()" />
+          </div>
+          <div class="wx-session-list" id="wxSessionList"></div>
+        </div>
+
+        <!-- PANEL A: WECHAT MESSENGER VIEW (1-ON-1 OR GROUP) -->
+        <div id="aiPanel-chat" class="wx-shell ai-sub-hidden" style="display:none;">
+          <!-- WeChat Top Bar -->
+          <div class="wx-header">
+            <button class="wx-back-chevron" onclick="toggleAiSubPanel('wxlist')" title="返回微信列表">‹</button>
+            <div class="wx-title-group" onclick="openActiveChatProfile()">
+              <div class="wx-avatar" id="coachAvatarView" style="width:34px;height:34px;border-radius:7px;font-size:18px;">🌙</div>
               <div style="min-width:0;flex:1;">
-                <div class="wx-title-name" id="coachNameView">晴真前辈</div>
-                <div class="wx-title-sub" id="coachTagView">温柔宠溺竹马学长</div>
+                <div class="wx-title-name" id="coachNameView">陆知遥</div>
+                <div class="wx-title-sub" id="coachTagView">青梅竹马</div>
               </div>
             </div>
 
             <div class="wx-header-actions">
+              <button class="wx-icon-btn" id="wxArchiveHeaderBtn" onclick="openChatArchiveModal()" title="当前角色/群聊存档管理">
+                💾 <span id="wxActiveSlotBadge">存档</span>
+              </button>
               <button class="wx-icon-btn" id="wxTtsHeaderBtn" onclick="openTtsModal()" title="火山引擎 TTS 语音设置">
                 🎙️ 语音
-              </button>
-              <button class="wx-icon-btn" onclick="toggleAiSubPanel('aivocab')" title="AI聊天专属生词本">
-                📒 <span style="color:var(--pink-deep);" id="aiVocabCountBadge">0</span>
               </button>
               <button class="wx-icon-btn" onclick="toggleAiSubPanel('settings')" title="聊天设置">
                 •••
@@ -4161,23 +4787,19 @@
             </div>
           </div>
 
+          <!-- Group Chat Quick @Mention Bar (only visible in group chats) -->
+          <div class="wx-group-members-bar" id="wxGroupMembersBar" style="display:none;"></div>
 
           <!-- Hidden compatibility holders -->
           <span id="activeLoreSummary" style="display:none;"></span>
           <span id="coachGreetingView" style="display:none;"></span>
+          <span id="aiVocabCountBadge" style="display:none;">0</span>
 
           <!-- WeChat Chat Stream with Frosted Glass Bubbles -->
           <div class="wx-feed" id="coachChatBox"></div>
 
-          <!-- WeChat Bottom Input Area -->
+          <!-- WeChat Bottom Input Area (Clean, no recommended prompt pills) -->
           <div class="wx-footer">
-            <div class="wx-quick-row">
-              <button class="wx-quick-pill" onclick="quickChatPrompt('今天有点累了，想听你哄哄我、夸夸我～')">🫂 抱抱夸夸</button>
-              <button class="wx-quick-pill" onclick="quickChatPrompt('在干嘛呀？突然很想找你随便聊聊天，听听你今天的小事。')">💬 找你闲聊</button>
-              <button class="wx-quick-pill" onclick="triggerPatFriend(true)">🫶 拍一拍 TA</button>
-              <button class="wx-quick-pill" onclick="quickChatPrompt('用轻松自然的日语和我聊几句日常吧，顺便带一句温柔的关心～')">🗣️ 日语轻聊</button>
-              <button class="wx-quick-pill" onclick="quickChatPrompt('有点焦虑静不下心，你能温柔陪我聊一会儿，顺便教我一句治愈的日语吗？')">🌙 情绪治愈</button>
-            </div>
             <div class="wx-input-row">
               <input type="text" id="coachChatInput" placeholder="发消息..." onkeydown="if(event.key==='Enter') sendCoachChat()" />
               <button class="wx-send-btn" onclick="sendCoachChat()" id="btnSendChat">发送</button>
@@ -4200,7 +4822,7 @@
                   <span class="set-ico" style="background:#E0F2FE;">🎙️</span>
                   <div>
                     <div>火山引擎 TTS 语音配置</div>
-                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;" id="ttsSettingsSubLabel">对接方舟 Doubao-Seed-TTS-3.0 中日男声朗读</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;" id="ttsSettingsSubLabel">对接方舟 Doubao-Seed-TTS-3.0 日语语音朗读（仅播报日语）</div>
                   </div>
                 </div>
                 <span class="switch-pill switch-off" id="ttsSettingsPill">去配置 ›</span>
@@ -4210,7 +4832,7 @@
                   <span class="set-ico" style="background:#FFF0F5;">🔊</span>
                   <div>
                     <div>收到消息自动播放语音</div>
-                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">好友回复后自动用方舟 Doubao-Seed-TTS-3.0 朗读</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">好友回复后自动朗读其中的日语内容（不播中文）</div>
                   </div>
                 </div>
                 <span class="switch-pill switch-off" id="autoPlayTtsToggle">已关闭</span>
@@ -4218,7 +4840,27 @@
             </div>
 
             <div class="settings-group">
-              <div class="settings-group-title">✨ 聊天词本自动化</div>
+              <div class="settings-group-title">✨ 聊天体验与存档</div>
+              <button class="settings-row" onclick="openChatArchiveModal()">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#F3ECFF;">💾</span>
+                  <div>
+                    <div>当前角色 / 群聊存档管理</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">每个角色独立多存档 · 随时新建、切换或重命名</div>
+                  </div>
+                </div>
+                <span class="settings-arrow">管理 ›</span>
+              </button>
+              <button class="settings-row" onclick="toggleShowChatStatus()">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#FFF0F5;">💭</span>
+                  <div>
+                    <div>回复附带状态栏与内心OS</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">精简展示角色此刻心情、动作与一句话内心OS</div>
+                  </div>
+                </div>
+                <span class="switch-pill switch-on" id="showChatStatusToggle">✨ 已开启</span>
+              </button>
               <button class="settings-row" onclick="toggleAutoCollectAiVocab()">
                 <div class="settings-row-left">
                   <span class="set-ico" style="background:#E1F5FE;">📒</span>
@@ -4543,25 +5185,15 @@
       <!-- Section 1: Avatar & Basic Name -->
       <div class="wx-form-section">
         <div class="wx-form-section-title">
-          <span>📋 基础资料与头像</span>
+          <span>📋 基础资料与头像库</span>
           <div style="display:flex;gap:5px;">
-            <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('pAvatarFileInput').click()">📷 换相册头像</button>
-            <button type="button" class="chip" style="padding:3px 8px;font-size:11px;" onclick="clearPersonaAvatarImg()">用Emoji</button>
+            <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('pAvatarFileInput').click()">📷 相册上传</button>
             <input type="file" id="pAvatarFileInput" accept="image/*" style="display:none" onchange="handleAvatarImageUpload(event)" />
           </div>
         </div>
 
-        <div class="form-group" style="margin-bottom:8px;">
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-            <input type="text" id="pAvatar" style="width:58px;text-align:center;padding:5px;" oninput="updatePersonaAvatarPreview()" />
-            <button type="button" class="chip" onclick="setPersonaEmoji('🌙')">🌙</button>
-            <button type="button" class="chip" onclick="setPersonaEmoji('🐶')">🐶</button>
-            <button type="button" class="chip" onclick="setPersonaEmoji('🦊')">🦊</button>
-            <button type="button" class="chip" onclick="setPersonaEmoji('🐻')">🐻</button>
-            <button type="button" class="chip" onclick="setPersonaEmoji('🎧')">🎧</button>
-            <button type="button" class="chip" onclick="setPersonaEmoji('☕')">☕</button>
-            <button type="button" class="chip" onclick="setPersonaEmoji('🎀')">🎀</button>
-          </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <div class="ava-lib-grid" id="pAvatarLibGrid"></div>
         </div>
 
         <div class="wx-two-col">
@@ -4670,24 +5302,15 @@
 
       <div class="wx-form-section">
         <div class="wx-form-section-title">
-          <span>📷 我的头像与称呼</span>
+          <span>📷 我的头像库与称呼</span>
           <div style="display:flex;gap:5px;">
-            <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('uAvatarFileInput').click()">📷 相册选头像</button>
-            <button type="button" class="chip" style="padding:3px 8px;font-size:11px;" onclick="clearUserAvatarImg()">用Emoji</button>
+            <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('uAvatarFileInput').click()">📷 相册上传</button>
             <input type="file" id="uAvatarFileInput" accept="image/*" style="display:none" onchange="handleUserAvatarUpload(event)" />
           </div>
         </div>
 
-        <div class="form-group" style="margin-bottom:8px;">
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
-            <input type="text" id="uAvatar" style="width:58px;text-align:center;padding:5px;" oninput="updateUserAvatarPreview()" />
-            <button type="button" class="chip" onclick="setUserEmoji('🍓')">🍓</button>
-            <button type="button" class="chip" onclick="setUserEmoji('🐰')">🐰</button>
-            <button type="button" class="chip" onclick="setUserEmoji('🐱')">🐱</button>
-            <button type="button" class="chip" onclick="setUserEmoji('🎀')">🎀</button>
-            <button type="button" class="chip" onclick="setUserEmoji('☁️')">☁️</button>
-            <button type="button" class="chip" onclick="setUserEmoji('🌸')">🌸</button>
-          </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <div class="ava-lib-grid" id="uAvatarLibGrid"></div>
         </div>
 
         <div class="wx-two-col">
@@ -4773,6 +5396,52 @@
     </div>
   </div>
 
+
+  <!-- MODAL: Home Screen Wallpaper Studio -->
+  <div class="modal-backdrop" id="homeBgModal" onclick="if(event.target===this) closeModal('homeBgModal')">
+    <div class="modal-box" style="max-width:460px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 class="cute-font" style="color:var(--pink-deep);margin:0;">🖼️ 自定义小手机桌面壁纸</h3>
+        <button type="button" class="chip" style="padding:3px 9px;" onclick="closeModal('homeBgModal')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--cocoa-light);margin-top:0;">
+        上传手机相册壁纸，或一键切换高颜值 iOS 渐变桌面背景（仅作用于桌面，不影响阅读页清晰度）～
+      </p>
+      <div class="form-group">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-pink" onclick="document.getElementById('homeBgFileInput').click()">📷 相册上传壁纸</button>
+          <button type="button" class="btn-outline" onclick="selectHomeBgPreset('')">恢复默认主题底</button>
+          <input type="file" id="homeBgFileInput" accept="image/*" style="display:none" onchange="handleHomeBgUpload(event)" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">精选 iOS 风格桌面壁纸预设</label>
+        <div class="home-bg-swatch-grid">
+          <div class="home-bg-swatch light-txt" style="background:linear-gradient(180deg,#F5FAFE,#E1F5FE);" onclick="selectHomeBgPreset('')">默认水色</div>
+          <div class="home-bg-swatch" style="background:linear-gradient(160deg,#60A5FA 0%,#A78BFA 55%,#F472B6 100%);" onclick="selectHomeBgPreset('linear-gradient(160deg, #60A5FA 0%, #A78BFA 55%, #F472B6 100%)')">晚霞极光</div>
+          <div class="home-bg-swatch" style="background:linear-gradient(160deg,#0F172A 0%,#1E3A8A 55%,#38BDF8 100%);" onclick="selectHomeBgPreset('linear-gradient(160deg, #0F172A 0%, #1E3A8A 55%, #38BDF8 100%)')">深海星夜</div>
+          <div class="home-bg-swatch" style="background:linear-gradient(160deg,#FBCFE8 0%,#DDD6FE 50%,#BAE6FD 100%);" onclick="selectHomeBgPreset('linear-gradient(160deg, #FBCFE8 0%, #DDD6FE 50%, #BAE6FD 100%)')">樱雾晴空</div>
+          <div class="home-bg-swatch" style="background:linear-gradient(160deg,#34D399 0%,#38BDF8 55%,#818CF8 100%);" onclick="selectHomeBgPreset('linear-gradient(160deg, #34D399 0%, #38BDF8 55%, #818CF8 100%)')">薄荷海风</div>
+          <div class="home-bg-swatch" style="background:linear-gradient(160deg,#FB923C 0%,#F472B6 55%,#6366F1 100%);" onclick="selectHomeBgPreset('linear-gradient(160deg, #FB923C 0%, #F472B6 55%, #6366F1 100%)')">落日橘紫</div>
+          <div class="home-bg-swatch" style="background:linear-gradient(160deg,#1E293B 0%,#334155 50%,#64748B 100%);" onclick="selectHomeBgPreset('linear-gradient(160deg, #1E293B 0%, #334155 50%, #64748B 100%)')">钛金属灰</div>
+          <div class="home-bg-swatch light-txt" style="background:linear-gradient(160deg,#FEF3C7 0%,#FCE7F3 55%,#E0E7FF 100%);" onclick="selectHomeBgPreset('linear-gradient(160deg, #FEF3C7 0%, #FCE7F3 55%, #E0E7FF 100%)')">奶油蜜桃</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">桌面效果预览</label>
+        <div id="homeBgPreviewBox" style="height:126px;border-radius:18px;border:1.5px solid var(--border-pink);background:linear-gradient(180deg,#F5FAFE,#E1F5FE);background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;">
+          <div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,0.58),rgba(255,255,255,0.28));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.8);box-shadow:0 6px 16px rgba(15,23,42,0.16);display:flex;align-items:center;justify-content:center;color:#0284C7;font-size:19px;font-weight:700;">🎧</div>
+          <div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,0.58),rgba(255,255,255,0.28));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.8);box-shadow:0 6px 16px rgba(15,23,42,0.16);display:flex;align-items:center;justify-content:center;color:#16A34A;font-size:19px;font-weight:700;">💬</div>
+          <div style="width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,0.58),rgba(255,255,255,0.28));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.8);box-shadow:0 6px 16px rgba(15,23,42,0.16);display:flex;align-items:center;justify-content:center;color:#E11D48;font-size:19px;font-weight:700;">✓</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn-outline" onclick="closeModal('homeBgModal')">取消</button>
+        <button type="button" class="btn-pink" onclick="saveHomeBg()">✨ 应用桌面壁纸</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: Manual Add to AI Extra Vocab Book -->
   <div class="modal-backdrop" id="aiVocabModal">
     <div class="modal-box">
@@ -4796,6 +5465,55 @@
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button class="btn-outline" onclick="closeModal('aiVocabModal')">取消</button>
         <button class="btn-pink" onclick="saveManualAiVocab()">存入 AI 聊天词本</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MODAL: Character / Group Multi-Slot Archive Manager -->
+  <div class="modal-backdrop" id="chatArchiveModal" onclick="if(event.target===this) closeModal('chatArchiveModal')">
+    <div class="modal-box" style="max-width:460px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 class="cute-font" style="color:var(--pink-deep);margin:0;" id="archiveModalTitle">💾 角色存档管理</h3>
+        <button type="button" class="chip" style="padding:3px 9px;" onclick="closeModal('chatArchiveModal')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--cocoa-light);margin-top:0;line-height:1.5;">
+        每个角色和群聊都拥有独立的多存档位。你可以随时备份当前剧情线，或新建一条全新故事线，互不干扰～
+      </p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button type="button" class="btn-pink" style="flex:1;padding:8px 10px;font-size:12.5px;" onclick="createChatArchiveSlot(false)">✨ 新建空白存档</button>
+        <button type="button" class="btn-soft" style="flex:1;padding:8px 10px;font-size:12.5px;" onclick="createChatArchiveSlot(true)">📑 复制当前为新档</button>
+      </div>
+      <div id="chatArchiveListWrap" style="max-height:50vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Create / Edit WeChat Group Chat -->
+  <div class="modal-backdrop" id="groupChatModal" onclick="if(event.target===this) closeModal('groupChatModal')">
+    <div class="modal-box" style="max-width:460px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 class="cute-font" style="color:var(--pink-deep);margin:0;" id="groupModalTitle">👥 发起微信群聊</h3>
+        <button type="button" class="chip" style="padding:3px 9px;" onclick="closeModal('groupChatModal')">✕</button>
+      </div>
+      <input type="hidden" id="editGroupId" value="" />
+      <div class="form-group">
+        <label class="form-label">群聊名称（留空则自动用成员名拼接）</label>
+        <input type="text" id="groupNameInput" placeholder="例：东京周末约饭小分队" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">群聊背景 / 主题设定（选填）</label>
+        <textarea id="groupTopicInput" rows="2" placeholder="例：大家都是认识很久的好朋友，平时在群里互怼、分享日常，顺便用轻松日语聊天～"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">选择群聊成员（至少选择 2 位好友）</label>
+        <div id="groupMemberPickerList" style="max-height:220px;overflow-y:auto;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-outline" id="btnDeleteGroupChat" style="color:#D9385A;display:none;padding:8px 12px;font-size:12.5px;" onclick="deleteCurrentGroupChat()">🗑️ 解散群聊</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button type="button" class="btn-outline" onclick="closeModal('groupChatModal')">取消</button>
+          <button type="button" class="btn-pink" onclick="saveGroupChat()">💖 保存并进入群聊</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4826,19 +5544,13 @@
       </div>
 
       <div class="wx-form-section">
-        <div class="wx-form-section-title"><span>🎧 中日男声音色与语速</span></div>
-        <div class="wx-two-col">
-          <div class="form-group">
-            <label class="form-label">🇨🇳 中文男声音色 ID</label>
-            <input type="text" id="ttsVoiceZh" placeholder="zh_male_yangguangqingnian" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">🇯🇵 日语男声音色 ID</label>
-            <input type="text" id="ttsVoiceJa" placeholder="ja_male_ken" />
-          </div>
+        <div class="wx-form-section-title"><span>🎧 日语音色与语速</span></div>
+        <div class="form-group">
+          <label class="form-label">🇯🇵 日语男声音色 ID</label>
+          <input type="text" id="ttsVoiceJa" placeholder="ja_male_ken" />
         </div>
         <p style="font-size:11.5px;color:var(--cocoa-light);margin:0 0 10px;">
-          严格区分语种：中文用 <code>zh_male_yangguangqingnian</code>，日文用 <code>ja_male_ken</code>，绝不混用。
+          仅使用日语音色（默认 <code>ja_male_ken</code>），聊天语音也只播报日语部分，不播报中文。
         </p>
 
         <div class="form-group">
@@ -4863,7 +5575,6 @@
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;gap:6px;">
           <button type="button" class="btn-soft" id="btnTestTtsJa" onclick="testArkTts('ja')">🇯🇵 试听日语</button>
-          <button type="button" class="btn-soft" id="btnTestTtsZh" onclick="testArkTts('zh')">🇨🇳 试听中文</button>
         </div>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn-outline" onclick="closeModal('ttsModal')">关闭</button>
@@ -5085,11 +5796,21 @@
   </div>
 
   <script>
+    const AVATAR_LIBRARY = [
+      'https://img.cdn1.vip/i/6b1593a56b643_1796576165.webp',
+      'https://img.cdn1.vip/i/6b1593a3bf228_1796576163.webp',
+      'https://img.cdn1.vip/i/6b1593a46ff8d_1796576164.webp',
+      'https://img.cdn1.vip/i/6b1593a1099b8_1796576161.webp',
+      'https://img.cdn1.vip/i/6b1593a0568d8_1796576160.webp',
+      'https://img.cdn1.vip/i/6b159397ee19e_1796576151.webp',
+      'https://img.cdn1.vip/i/6b15939982be9_1796576153.webp'
+    ];
+
     const DEFAULT_USER_PERSONA = {
       name: '小草莓',
       nickname: '小草莓',
-      avatar: '🍓',
-      avatarImg: '',
+      avatar: '',
+      avatarImg: AVATAR_LIBRARY[4],
       bio: '正在认真学习《大家的日语》第20课，习惯白天学习，热爱生活的小细节。',
       hobbies: '手账、甜品、听歌、日剧、可爱小物',
       moodPref: '累了或低落的时候不想听大道理和说教，希望先被温柔接住情绪、哄一哄、夸一夸。'
@@ -5110,8 +5831,8 @@
       {
         id: 'wx_haru',
         name: '陆知遥',
-        avatar: '🌙',
-        avatarImg: '',
+        avatar: '',
+        avatarImg: AVATAR_LIBRARY[0],
         relation: '青梅竹马',
         callUser: '',
         traits: ['温柔宠溺', '情绪稳定', '细节控', '治愈倾听'],
@@ -5124,8 +5845,8 @@
       {
         id: 'wx_rin',
         name: '沈凛',
-        avatar: '🦊',
-        avatarImg: '',
+        avatar: '',
+        avatarImg: AVATAR_LIBRARY[1],
         relation: '暧昧拉扯',
         callUser: '笨蛋',
         traits: ['傲娇嘴硬', '毒舌护短', '高冷慢热', '偶尔吃醋'],
@@ -5138,8 +5859,8 @@
       {
         id: 'wx_yuta',
         name: '林悠太',
-        avatar: '🐶',
-        avatarImg: '',
+        avatar: '',
+        avatarImg: AVATAR_LIBRARY[2],
         relation: '灵魂挚友',
         callUser: '',
         traits: ['黏人撒娇', '幽默话痨', '治愈倾听', '仪式感满满'],
@@ -5152,8 +5873,8 @@
       {
         id: 'wx_rina',
         name: '白川梨奈',
-        avatar: '🎀',
-        avatarImg: '',
+        avatar: '',
+        avatarImg: AVATAR_LIBRARY[3],
         relation: '贴心姐姐',
         callUser: '',
         traits: ['温柔宠溺', '情绪稳定', '治愈倾听', '细节控'],
@@ -5324,15 +6045,18 @@
       ],
       persona: DEFAULT_WX_FRIENDS[0],
       wxFriends: DEFAULT_WX_FRIENDS,
+      wxGroups: [],
       activeFriendId: DEFAULT_WX_FRIENDS[0].id,
+      activeChatTarget: { type: 'friend', id: DEFAULT_WX_FRIENDS[0].id },
       friendChats: {},
+      chatArchives: {},
+      showChatStatus: true,
       userPersona: DEFAULT_USER_PERSONA,
       ttsConfig: {
         enabled: true,
         // 代理中转地址（API Key 仅放在 Cloudflare Worker 内部，前端不保存不校验密钥）
         proxyUrl: '',
         model: 'doubao-seed-tts-3.0',
-        voiceZh: 'zh_male_yangguangqingnian',
         voiceJa: 'ja_male_ken',
         speedRatio: 1.0,
         autoPlay: false
@@ -5345,7 +6069,8 @@
       chatHistory: [],
       aiVocabs: [],
       autoCollectAiVocab: true,
-      chatBg: ''
+      chatBg: '',
+      homeBg: ''
     };
 
     let state = loadState();
@@ -5820,15 +6545,20 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
                 merged.friendChats[merged.activeFriendId] = merged.chatHistory;
               }
             }
+            if (!Array.isArray(merged.wxGroups)) merged.wxGroups = [];
+            if (!merged.chatArchives || typeof merged.chatArchives !== 'object') merged.chatArchives = {};
+            if (typeof merged.showChatStatus !== 'boolean') merged.showChatStatus = true;
+            if (!merged.activeChatTarget || typeof merged.activeChatTarget !== 'object') {
+              merged.activeChatTarget = { type: 'friend', id: merged.activeFriendId };
+            }
             if (!merged.ttsConfig || typeof merged.ttsConfig !== 'object') {
               merged.ttsConfig = JSON.parse(JSON.stringify(DEFAULT_STATE.ttsConfig));
             } else {
-              // 代理中转模式：前端不保存 API Key，只保留 proxyUrl / model / voiceZh / voiceJa / speedRatio / autoPlay
+              // 代理中转模式：前端不保存 API Key，仅保留日语 TTS 参数
               const cleanTts = {
                 enabled: merged.ttsConfig.enabled !== false,
                 proxyUrl: merged.ttsConfig.proxyUrl || '',
                 model: merged.ttsConfig.model || 'doubao-seed-tts-3.0',
-                voiceZh: merged.ttsConfig.voiceZh || 'zh_male_yangguangqingnian',
                 voiceJa: merged.ttsConfig.voiceJa || 'ja_male_ken',
                 speedRatio: typeof merged.ttsConfig.speedRatio === 'number' ? merged.ttsConfig.speedRatio : 1.0,
                 autoPlay: !!merged.ttsConfig.autoPlay
@@ -5839,6 +6569,13 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
               merged.userPersona = JSON.parse(JSON.stringify(DEFAULT_USER_PERSONA));
             } else {
               merged.userPersona = { ...DEFAULT_USER_PERSONA, ...merged.userPersona };
+            }
+            // Auto-migrate any friend/user still without image avatar to AVATAR_LIBRARY
+            merged.wxFriends.forEach((f, idx) => {
+              if (!f.avatarImg) f.avatarImg = AVATAR_LIBRARY[idx % AVATAR_LIBRARY.length];
+            });
+            if (!merged.userPersona.avatarImg) {
+              merged.userPersona.avatarImg = AVATAR_LIBRARY[4];
             }
             const activeF = merged.wxFriends.find(f => f.id === merged.activeFriendId) || merged.wxFriends[0];
             merged.persona = activeF;
@@ -6138,10 +6875,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         vcStreak++;
         vcTotalRight++;
         recordTodayPractice(1);
-        speakJp(kanaAns);
       } else {
         vcStreak = 0;
-        speakJp(kanaAns);
       }
 
       document.getElementById('vcStatsPill').textContent = `连对 ${vcStreak} 题 🔥 · 累计答对 ${vcTotalRight} 题`;
@@ -6610,8 +7345,11 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       if (document.getElementById('chkExpAi').checked) {
         payload.persona = state.persona;
         payload.wxFriends = state.wxFriends || [];
+        payload.wxGroups = state.wxGroups || [];
         payload.activeFriendId = state.activeFriendId || '';
+        payload.activeChatTarget = state.activeChatTarget || null;
         payload.friendChats = state.friendChats || {};
+        payload.chatArchives = state.chatArchives || {};
         payload.userPersona = state.userPersona || DEFAULT_USER_PERSONA;
         payload.worldbook = state.worldbook || [];
         payload.aiVocabs = state.aiVocabs || [];
@@ -6706,8 +7444,11 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       if (chosen.includes('ai')) {
         if (pendingImportData.persona) state.persona = pendingImportData.persona;
         if (Array.isArray(pendingImportData.wxFriends) && pendingImportData.wxFriends.length) state.wxFriends = pendingImportData.wxFriends;
+        if (Array.isArray(pendingImportData.wxGroups)) state.wxGroups = pendingImportData.wxGroups;
         if (pendingImportData.activeFriendId) state.activeFriendId = pendingImportData.activeFriendId;
+        if (pendingImportData.activeChatTarget) state.activeChatTarget = pendingImportData.activeChatTarget;
         if (pendingImportData.friendChats && typeof pendingImportData.friendChats === 'object') state.friendChats = pendingImportData.friendChats;
+        if (pendingImportData.chatArchives && typeof pendingImportData.chatArchives === 'object') state.chatArchives = pendingImportData.chatArchives;
         if (pendingImportData.userPersona && typeof pendingImportData.userPersona === 'object') state.userPersona = { ...DEFAULT_USER_PERSONA, ...pendingImportData.userPersona };
         if (Array.isArray(pendingImportData.worldbook)) state.worldbook = pendingImportData.worldbook;
         if (Array.isArray(pendingImportData.aiVocabs)) state.aiVocabs = pendingImportData.aiVocabs;
@@ -6752,9 +7493,10 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       if (containerEl) containerEl.scrollTop = 0;
 
       if (tab === 'ai') {
-        toggleAiSubPanel('chat');
+        toggleAiSubPanel('wxlist');
         setTimeout(adjustMobileChatHeight, 20);
       }
+      applyHomeWallpaperStyle(tab);
       if (tab === 'home') { updateCounts(); renderCheckins(); }
       if (tab === 'vocab') { renderAnkiSrsBox(); renderVocab(); }
       if (tab === 'verbtable') renderVcQuestion();
@@ -6779,6 +7521,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       setTxt('activeLoreSummary', '📖 已挂载 ' + enabledLore + ' 条世界书');
       setTxt('wrongCount', (state.wrongQuizIds || []).length);
       setTxt('aiVocabCountBadge', aiVocabNum);
+      setTxt('aiVocabCountBadgeList', aiVocabNum);
 
       // Home screen widget & app icon badges
       setTxt('homeDueVocabNum', dueNum);
@@ -6931,7 +7674,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
             <span class="${maskState.kanji ? 'masked' : ''}" onclick="this.classList.toggle('revealed')">${renderWordRuby(v.word, v.kana)}</span>
           </div>
           <div style="font-size:14px;font-weight:700;margin-bottom:8px;">
-            <span class="${maskState.meaning ? 'masked' : ''}" onclick="this.classList.toggle('revealed');if(!this.classList.contains('masked')||this.classList.contains('revealed'))readAloud('${escAttr(v.meaning)}','zh')" title="点击朗读中文释义">${esc(v.meaning)}</span>
+            <span class="${maskState.meaning ? 'masked' : ''}" onclick="this.classList.toggle('revealed')">${esc(v.meaning)}</span>
           </div>
           ${v.example ? `
             <div style="background:#FFF5F9;border-radius:12px;padding:7px 10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -7125,7 +7868,6 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         dictCorrectCount++;
         recordTodayPractice(1);
       }
-      speakJp(audioText);
 
       const refTarget = isSentence ? normalizeJp(item.example) : normalizeJp(item.kana || item.word);
       let diffHtml = '';
@@ -7481,7 +8223,6 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         btn.classList.add('correct');
         quizStreak++;
         state.wrongQuizIds = state.wrongQuizIds.filter(id => id !== q.id);
-        if (q.audio) speakJp(q.audio);
       } else {
         btn.classList.add('wrong');
         quizStreak = 0;
@@ -7687,24 +8428,42 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     // FEATURE 3 & 4: AI CHAT + EXTRA AI VOCAB BOOK + AVATAR/BG + WORLDBOOK
     // ==========================================
     function toggleAiSubPanel(panel) {
-      ['chat', 'settings', 'aivocab', 'worldbook', 'extract'].forEach(p => {
+      ['wxlist', 'chat', 'settings', 'aivocab', 'worldbook', 'extract'].forEach(p => {
         const el = document.getElementById('aiPanel-' + p);
         if (!el) return;
         if (p === panel) {
           el.classList.remove('ai-sub-hidden');
-          el.style.display = (p === 'chat' || p === 'settings') ? 'flex' : 'block';
+          el.style.display = (p === 'wxlist' || p === 'chat' || p === 'settings') ? 'flex' : 'block';
         } else {
           el.classList.add('ai-sub-hidden');
           el.style.display = 'none';
         }
       });
-      if (panel === 'settings') updateAutoCollectToggleUI();
+      if (panel === 'wxlist') renderWxSessionList();
+      if (panel === 'settings') { updateAutoCollectToggleUI(); updateShowChatStatusUI(); }
       if (panel === 'worldbook') renderWorldbook();
       if (panel === 'aivocab') renderAiVocabBook();
       if (panel === 'chat') {
+        renderPersonaBanner();
         renderCoachChat();
         setTimeout(adjustMobileChatHeight, 20);
       }
+    }
+
+    function toggleShowChatStatus() {
+      state.showChatStatus = state.showChatStatus === false ? true : false;
+      persistState();
+      updateShowChatStatusUI();
+      renderCoachChat();
+      showToast(state.showChatStatus ? '💭 已开启：回复附带状态栏与内心OS' : '⚪ 已关闭状态栏与内心OS');
+    }
+
+    function updateShowChatStatusUI() {
+      const btn = document.getElementById('showChatStatusToggle');
+      if (!btn) return;
+      const on = state.showChatStatus !== false;
+      btn.className = 'switch-pill ' + (on ? 'switch-on' : 'switch-off');
+      btn.textContent = on ? '✨ 已开启' : '⚪ 已关闭';
     }
 
     function toggleAutoCollectAiVocab() {
@@ -7724,10 +8483,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
     function renderAvatarInner(personaObj) {
       const p = personaObj || state.persona || MALE_PRESETS[0];
-      if (p.avatarImg) {
-        return `<img src="${p.avatarImg}" alt="avatar" />`;
-      }
-      return esc(p.avatar || '🐶');
+      const src = (p && p.avatarImg) ? p.avatarImg : AVATAR_LIBRARY[0];
+      return `<img src="${src}" alt="avatar" />`;
     }
 
     function applyChatWallpaperStyle() {
@@ -7806,14 +8563,351 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       return state.userPersona;
     }
 
-    function getActiveChatHistory() {
-      const f = getActiveFriend();
-      if (!state.friendChats || typeof state.friendChats !== 'object') state.friendChats = {};
-      if (!Array.isArray(state.friendChats[f.id])) {
-        state.friendChats[f.id] = [];
+    function getActiveChatTarget() {
+      if (!state.activeChatTarget || typeof state.activeChatTarget !== 'object') {
+        state.activeChatTarget = { type: 'friend', id: getActiveFriend().id };
       }
-      state.chatHistory = state.friendChats[f.id];
-      return state.friendChats[f.id];
+      if (state.activeChatTarget.type === 'group') {
+        const g = (state.wxGroups || []).find(x => x.id === state.activeChatTarget.id);
+        if (g) return { type: 'group', id: g.id, group: g };
+      }
+      const f = getActiveFriend();
+      state.activeChatTarget = { type: 'friend', id: f.id };
+      return { type: 'friend', id: f.id, friend: f };
+    }
+
+    function getSessionKey(type, id) {
+      return (type === 'group' ? 'group:' : 'friend:') + id;
+    }
+
+    function ensureSessionArchive(type, id) {
+      if (!state.chatArchives || typeof state.chatArchives !== 'object') state.chatArchives = {};
+      const key = getSessionKey(type, id);
+      let arch = state.chatArchives[key];
+      if (!arch || !Array.isArray(arch.slots) || !arch.slots.length) {
+        const legacyMsgs = (type === 'friend' && state.friendChats && Array.isArray(state.friendChats[id]))
+          ? state.friendChats[id]
+          : [];
+        const slotId = 'slot_default';
+        arch = {
+          activeSlotId: slotId,
+          slots: [
+            {
+              id: slotId,
+              name: '默认存档',
+              createdAt: Date.now(),
+              updatedAt: legacyMsgs.length ? (legacyMsgs[legacyMsgs.length - 1].ts || Date.now()) : Date.now(),
+              messages: legacyMsgs
+            }
+          ]
+        };
+        state.chatArchives[key] = arch;
+      }
+      let activeSlot = arch.slots.find(s => s.id === arch.activeSlotId) || arch.slots[0];
+      arch.activeSlotId = activeSlot.id;
+      if (!Array.isArray(activeSlot.messages)) activeSlot.messages = [];
+      return { arch, activeSlot };
+    }
+
+    function getActiveChatHistory() {
+      const target = getActiveChatTarget();
+      const { activeSlot } = ensureSessionArchive(target.type, target.id);
+      if (target.type === 'friend') {
+        if (!state.friendChats || typeof state.friendChats !== 'object') state.friendChats = {};
+        state.friendChats[target.id] = activeSlot.messages;
+      }
+      state.chatHistory = activeSlot.messages;
+      return activeSlot.messages;
+    }
+
+    function renderGroupAvatarMosaic(memberIds, mini = false) {
+      const friends = state.wxFriends || DEFAULT_WX_FRIENDS;
+      const members = (memberIds || []).map(id => friends.find(f => f.id === id)).filter(Boolean).slice(0, 4);
+      const cells = members.map(m => `<div class="wx-group-ava-cell">${renderAvatarInner(m)}</div>`).join('');
+      return `<div class="wx-group-ava-grid ${mini ? 'mini' : ''}">${cells}</div>`;
+    }
+
+    function renderWxSessionList() {
+      const wrap = document.getElementById('wxSessionList');
+      if (!wrap) return;
+      const kw = (document.getElementById('wxListSearch')?.value || '').trim().toLowerCase();
+      const friends = state.wxFriends || DEFAULT_WX_FRIENDS;
+      const groups = state.wxGroups || [];
+
+      const sessions = [];
+      groups.forEach(g => {
+        const { arch, activeSlot } = ensureSessionArchive('group', g.id);
+        const lastMsg = activeSlot.messages[activeSlot.messages.length - 1];
+        const preview = lastMsg
+          ? (lastMsg.senderName ? `${lastMsg.senderName}: ${lastMsg.content}` : lastMsg.content)
+          : (g.topic || `群聊（${(g.memberIds || []).length}人）`);
+        sessions.push({
+          type: 'group',
+          id: g.id,
+          name: g.name,
+          subBadge: `${(g.memberIds || []).length}人群`,
+          slotName: arch.slots.length > 1 ? activeSlot.name : '',
+          avaHtml: renderGroupAvatarMosaic(g.memberIds, false),
+          preview,
+          ts: lastMsg?.ts || activeSlot.updatedAt || g.createdAt || 0
+        });
+      });
+
+      friends.forEach(f => {
+        const { arch, activeSlot } = ensureSessionArchive('friend', f.id);
+        const lastMsg = activeSlot.messages[activeSlot.messages.length - 1];
+        const preview = lastMsg ? lastMsg.content : (f.greeting || '点击开始聊天～');
+        sessions.push({
+          type: 'friend',
+          id: f.id,
+          name: f.name,
+          subBadge: f.relation || '好友',
+          slotName: arch.slots.length > 1 ? activeSlot.name : '',
+          avaHtml: `<div class="wx-session-ava">${renderAvatarInner(f)}</div>`,
+          preview,
+          ts: lastMsg?.ts || activeSlot.updatedAt || 0
+        });
+      });
+
+      sessions.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const filtered = sessions.filter(s =>
+        !kw || s.name.toLowerCase().includes(kw) || s.preview.toLowerCase().includes(kw)
+      );
+
+      if (!filtered.length) {
+        wrap.innerHTML = '<div style="text-align:center;color:var(--cocoa-light);padding:28px 12px;font-size:13px;">没有找到匹配的好友或群聊～</div>';
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(s => `
+        <button type="button" class="wx-session-item" onclick="openWxSession('${s.type}', '${escAttr(s.id)}')">
+          ${s.avaHtml}
+          <div class="wx-session-body">
+            <div class="wx-session-top">
+              <div class="wx-session-name">
+                <span>${esc(s.name)}</span>
+                <span class="wx-mini-badge ${s.type === 'group' ? 'grp' : ''}">${esc(s.subBadge)}</span>
+                ${s.slotName ? `<span class="wx-mini-badge slot">💾 ${esc(s.slotName)}</span>` : ''}
+              </div>
+              <span class="wx-session-time">${s.ts ? formatWxTime(s.ts) : ''}</span>
+            </div>
+            <div class="wx-session-preview">${esc(s.preview)}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openWxSession(type, id) {
+      if (type === 'group') {
+        state.activeChatTarget = { type: 'group', id };
+      } else {
+        state.activeFriendId = id;
+        state.activeChatTarget = { type: 'friend', id };
+        const f = (state.wxFriends || []).find(x => x.id === id);
+        if (f) state.persona = f;
+      }
+      getActiveChatHistory();
+      persistState();
+      toggleAiSubPanel('chat');
+    }
+
+    function openActiveChatProfile() {
+      const target = getActiveChatTarget();
+      if (target.type === 'group') openGroupModal(target.id);
+      else openPersonaModal();
+    }
+
+    // --- MULTI-SLOT ARCHIVES PER CHARACTER / GROUP ---
+    function openChatArchiveModal() {
+      const target = getActiveChatTarget();
+      const titleEl = document.getElementById('archiveModalTitle');
+      if (titleEl) {
+        titleEl.textContent = target.type === 'group'
+          ? `💾 群聊「${target.group.name}」存档`
+          : `💾 「${target.friend.name}」专属存档`;
+      }
+      renderChatArchiveModal();
+      openModal('chatArchiveModal');
+    }
+
+    function renderChatArchiveModal() {
+      const wrap = document.getElementById('chatArchiveListWrap');
+      if (!wrap) return;
+      const target = getActiveChatTarget();
+      const { arch } = ensureSessionArchive(target.type, target.id);
+      wrap.innerHTML = arch.slots.map(slot => {
+        const isActive = slot.id === arch.activeSlotId;
+        const msgCount = (slot.messages || []).filter(m => m.role !== 'system').length;
+        return `
+          <div class="wx-archive-card ${isActive ? 'active' : ''}">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:14px;font-weight:700;color:var(--cocoa);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span>${esc(slot.name)}</span>
+                ${isActive ? '<span class="tag tag-mint" style="font-size:10px;padding:1px 7px;">当前使用</span>' : ''}
+              </div>
+              <div style="font-size:11px;color:var(--cocoa-light);margin-top:3px;">
+                共 ${msgCount} 条对话 · 更新于 ${formatWxTime(slot.updatedAt || slot.createdAt)}
+              </div>
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0;">
+              ${!isActive ? `<button type="button" class="btn-pink" style="padding:5px 10px;font-size:11.5px;" onclick="switchChatArchiveSlot('${slot.id}')">切换</button>` : ''}
+              <button type="button" class="chip" style="padding:4px 8px;font-size:11px;" onclick="renameChatArchiveSlot('${slot.id}')">改名</button>
+              ${arch.slots.length > 1 ? `<button type="button" class="chip" style="padding:4px 8px;font-size:11px;color:#D9385A;" onclick="deleteChatArchiveSlot('${slot.id}')">删</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function createChatArchiveSlot(copyCurrent = false) {
+      const target = getActiveChatTarget();
+      const { arch, activeSlot } = ensureSessionArchive(target.type, target.id);
+      const newId = 'slot_' + Date.now();
+      const newNum = arch.slots.length + 1;
+      const newSlot = {
+        id: newId,
+        name: copyCurrent ? `${activeSlot.name} 副本` : `存档 ${newNum}`,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+        messages: copyCurrent ? JSON.parse(JSON.stringify(activeSlot.messages || [])) : []
+      };
+      arch.slots.unshift(newSlot);
+      arch.activeSlotId = newId;
+      getActiveChatHistory();
+      persistState();
+      renderChatArchiveModal();
+      renderPersonaBanner();
+      renderCoachChat();
+      showToast(copyCurrent ? '📑 已复制当前记录为新存档！' : '✨ 已新建空白存档并切换！');
+    }
+
+    function switchChatArchiveSlot(slotId) {
+      const target = getActiveChatTarget();
+      const { arch } = ensureSessionArchive(target.type, target.id);
+      if (!arch.slots.some(s => s.id === slotId)) return;
+      arch.activeSlotId = slotId;
+      getActiveChatHistory();
+      persistState();
+      renderChatArchiveModal();
+      renderPersonaBanner();
+      renderCoachChat();
+      closeModal('chatArchiveModal');
+      showToast('💾 已切换存档！');
+    }
+
+    function renameChatArchiveSlot(slotId) {
+      const target = getActiveChatTarget();
+      const { arch } = ensureSessionArchive(target.type, target.id);
+      const slot = arch.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      const nextName = prompt('给这个存档起个名字：', slot.name);
+      if (!nextName || !nextName.trim()) return;
+      slot.name = nextName.trim().slice(0, 18);
+      persistState();
+      renderChatArchiveModal();
+      renderPersonaBanner();
+    }
+
+    function deleteChatArchiveSlot(slotId) {
+      const target = getActiveChatTarget();
+      const { arch } = ensureSessionArchive(target.type, target.id);
+      if (arch.slots.length <= 1) return showToast('至少保留一个存档哦～');
+      arch.slots = arch.slots.filter(s => s.id !== slotId);
+      if (arch.activeSlotId === slotId) arch.activeSlotId = arch.slots[0].id;
+      getActiveChatHistory();
+      persistState();
+      renderChatArchiveModal();
+      renderPersonaBanner();
+      renderCoachChat();
+      showToast('🗑️ 已删除该存档');
+    }
+
+    // --- WECHAT GROUP CHAT CREATE / EDIT / DELETE ---
+    function openGroupModal(groupId = '') {
+      try {
+      const friends = state.wxFriends || DEFAULT_WX_FRIENDS;
+      const existing = groupId ? (state.wxGroups || []).find(g => g.id === groupId) : null;
+      document.getElementById('editGroupId').value = existing ? existing.id : '';
+      document.getElementById('groupModalTitle').textContent = existing ? '👥 编辑群聊资料与成员' : '👥 发起微信群聊';
+      document.getElementById('groupNameInput').value = existing ? existing.name : '';
+      document.getElementById('groupTopicInput').value = existing ? (existing.topic || '') : '';
+      document.getElementById('btnDeleteGroupChat').style.display = existing ? 'inline-block' : 'none';
+
+      const selectedSet = new Set(existing ? (existing.memberIds || []) : friends.slice(0, 2).map(f => f.id));
+      const picker = document.getElementById('groupMemberPickerList');
+      picker.innerHTML = friends.map(f => `
+        <label class="wx-member-check-row">
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            <div class="wx-avatar" style="width:32px;height:32px;font-size:17px;">${renderAvatarInner(f)}</div>
+            <div style="min-width:0;">
+              <div style="font-size:13.5px;font-weight:700;color:var(--cocoa);">${esc(f.name)}</div>
+              <div style="font-size:11px;color:var(--cocoa-light);">${esc(f.relation || '好友')}</div>
+            </div>
+          </div>
+          <input type="checkbox" class="wx-grp-member-chk" value="${escAttr(f.id)}" ${selectedSet.has(f.id) ? 'checked' : ''} />
+        </label>
+      `).join('');
+      openModal('groupChatModal');
+      } catch (err) {
+        console.error('openGroupModal error:', err);
+        showToast('⚠️ 打开群聊窗口失败：' + (err.message || err));
+      }
+    }
+
+    function saveGroupChat() {
+      const memberIds = Array.from(document.querySelectorAll('.wx-grp-member-chk:checked')).map(el => el.value);
+      if (memberIds.length < 2) {
+        return showToast('群聊至少需要选择 2 位好友哦～');
+      }
+      const friends = state.wxFriends || DEFAULT_WX_FRIENDS;
+      const autoName = memberIds
+        .map(id => friends.find(f => f.id === id)?.name)
+        .filter(Boolean)
+        .slice(0, 3)
+        .join('、') + (memberIds.length > 3 ? '等' : '');
+      const name = document.getElementById('groupNameInput').value.trim() || autoName;
+      const topic = document.getElementById('groupTopicInput').value.trim();
+      const editId = document.getElementById('editGroupId').value;
+
+      if (!Array.isArray(state.wxGroups)) state.wxGroups = [];
+      let targetId = editId;
+      if (editId) {
+        const idx = state.wxGroups.findIndex(g => g.id === editId);
+        if (idx !== -1) {
+          state.wxGroups[idx] = { ...state.wxGroups[idx], name, topic, memberIds };
+        }
+      } else {
+        targetId = 'grp_' + Date.now();
+        state.wxGroups.unshift({
+          id: targetId,
+          name,
+          topic,
+          memberIds,
+          createdAt: Date.now()
+        });
+      }
+      closeModal('groupChatModal');
+      openWxSession('group', targetId);
+      showToast(editId ? '✨ 群聊设置已更新！' : `🎉 已创建群聊「${name}」`);
+    }
+
+    function deleteCurrentGroupChat() {
+      const editId = document.getElementById('editGroupId').value;
+      if (!editId) return;
+      state.wxGroups = (state.wxGroups || []).filter(g => g.id !== editId);
+      if (state.chatArchives) delete state.chatArchives[getSessionKey('group', editId)];
+      state.activeChatTarget = { type: 'friend', id: getActiveFriend().id };
+      persistState();
+      closeModal('groupChatModal');
+      toggleAiSubPanel('wxlist');
+      showToast('🗑️ 已解散该群聊');
+    }
+
+    function insertGroupMention(name) {
+      const input = document.getElementById('coachChatInput');
+      if (!input) return;
+      input.value = (input.value ? input.value + ' ' : '') + `@${name} `;
+      input.focus();
     }
 
     function buildFullSystemPrompt(latestUserMsg = '') {
@@ -7969,23 +9063,23 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
     function renderUserAvatarInner() {
       const u = getUserPersona();
-      if (u.avatarImg) {
-        return `<img src="${u.avatarImg}" alt="me" />`;
-      }
-      return esc(u.avatar || '🍓');
+      const src = (u && u.avatarImg) ? u.avatarImg : AVATAR_LIBRARY[4];
+      return `<img src="${src}" alt="me" />`;
     }
 
     function setHeaderTypingState(isTyping) {
       _isAiTyping = isTyping;
       const subEl = document.getElementById('coachTagView');
-      const f = getActiveFriend();
+      const target = getActiveChatTarget();
       if (!subEl) return;
       if (isTyping) {
         subEl.classList.add('wx-typing-indicator');
-        subEl.textContent = '对方正在输入...';
+        subEl.textContent = target.type === 'group' ? '群成员正在输入...' : '对方正在输入...';
       } else {
         subEl.classList.remove('wx-typing-indicator');
-        subEl.textContent = f.relation || '好友';
+        subEl.textContent = target.type === 'group'
+          ? `${(target.group.memberIds || []).length}人群聊`
+          : (target.friend.relation || '好友');
       }
     }
 
@@ -8040,7 +9134,6 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     const ARK_TTS_DEFAULTS = {
       proxyUrl: '',
       model: 'doubao-seed-tts-3.0',
-      voiceZh: 'zh_male_yangguangqingnian',
       voiceJa: 'ja_male_ken'
     };
 
@@ -8086,7 +9179,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const sub = document.getElementById('ttsSettingsSubLabel');
       if (sub) {
         sub.textContent = configured
-          ? `模型：${c.model || ARK_TTS_DEFAULTS.model} · 中(${c.voiceZh || ARK_TTS_DEFAULTS.voiceZh}) / 日(${c.voiceJa || ARK_TTS_DEFAULTS.voiceJa})`
+          ? `模型：${c.model || ARK_TTS_DEFAULTS.model} · 日语音色：${c.voiceJa || ARK_TTS_DEFAULTS.voiceJa}（仅播日语）`
           : '填写 Cloudflare Worker 代理地址即可使用（无需前端密钥）';
       }
       const autoBtn = document.getElementById('autoPlayTtsToggle');
@@ -8135,7 +9228,6 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       }
       document.getElementById('ttsProxyUrl').value = c.proxyUrl || '';
       document.getElementById('ttsModel').value = c.model || ARK_TTS_DEFAULTS.model;
-      document.getElementById('ttsVoiceZh').value = c.voiceZh || ARK_TTS_DEFAULTS.voiceZh;
       document.getElementById('ttsVoiceJa').value = c.voiceJa || ARK_TTS_DEFAULTS.voiceJa;
       const spd = typeof c.speedRatio === 'number' ? c.speedRatio : (state.speechRate || 1.0);
       document.getElementById('ttsSpeedRange').value = spd;
@@ -8153,7 +9245,6 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         enabled: _ttsTempEnabled,
         proxyUrl: (document.getElementById('ttsProxyUrl')?.value || '').trim(),
         model: (document.getElementById('ttsModel')?.value || '').trim() || ARK_TTS_DEFAULTS.model,
-        voiceZh: (document.getElementById('ttsVoiceZh')?.value || '').trim() || ARK_TTS_DEFAULTS.voiceZh,
         voiceJa: (document.getElementById('ttsVoiceJa')?.value || '').trim() || ARK_TTS_DEFAULTS.voiceJa,
         speedRatio,
         autoPlay: !!document.getElementById('ttsAutoPlayChk')?.checked
@@ -8184,10 +9275,30 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     function cleanTextForTts(raw) {
       return String(raw || '')
         .replace(/<VOCAB_JSON>[\s\S]*?<\/VOCAB_JSON>/gi, '')
+        .replace(/<STATUS_JSON>[\s\S]*?<\/STATUS_JSON>/gi, '')
+        .replace(/<GROUP_JSON>[\s\S]*?<\/GROUP_JSON>/gi, '')
         .replace(/[*_`#~>]/g, '')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 600);
+    }
+
+    // 仅提取包含日语假名的句子，过滤纯中文和中文括号解释
+    function extractJapaneseOnlyForTts(raw) {
+      const cleaned = cleanTextForTts(raw);
+      if (!cleaned) return '';
+      const parts = cleaned
+        .split(/(?<=[。！？!?\n])/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const jpParts = [];
+      for (let p of parts) {
+        p = p.replace(/[（(]([^）)]*)[）)]/g, (m, inner) => /[ぁ-んァ-ン]/.test(inner) ? m : '').trim();
+        if (/[ぁ-んァ-ン]/.test(p)) {
+          jpParts.push(p);
+        }
+      }
+      return jpParts.join(' ').trim();
     }
 
     function stopCurrentTtsPlayback() {
@@ -8202,12 +9313,10 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       _ttsPlayingMsgIdx = -1;
     }
 
-    // 严格区分中日语种音色：日文走 ja_male_ken，中文走 zh_male_yangguangqingnian
+    // 仅使用日语音色（默认 ja_male_ken）
     function resolveVoiceByLang(lang, cfg) {
       const c = cfg || getTtsConfig();
-      return lang === 'ja'
-        ? (c.voiceJa || ARK_TTS_DEFAULTS.voiceJa)
-        : (c.voiceZh || ARK_TTS_DEFAULTS.voiceZh);
+      return c.voiceJa || ARK_TTS_DEFAULTS.voiceJa;
     }
 
     // 混合文本按语种拆分，避免同一音色混读中/日文
@@ -8371,9 +9480,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       }
     }
 
-    async function testArkTts(lang) {
-      const btnId = lang === 'ja' ? 'btnTestTtsJa' : 'btnTestTtsZh';
-      const btn = document.getElementById(btnId);
+    async function testArkTts() {
+      const btn = document.getElementById('btnTestTtsJa');
       const msg = document.getElementById('ttsTestMsg');
       const cfg = readTtsFormValues();
       if (!getEffectiveTtsProxyUrl(cfg)) {
@@ -8381,13 +9489,11 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         return;
       }
       if (btn) btn.disabled = true;
-      msg.textContent = lang === 'ja' ? '正在通过代理合成日语男声...' : '正在通过代理合成中文男声...';
+      msg.textContent = '正在通过代理合成日语男声...';
       try {
-        const sample = lang === 'ja'
-          ? 'お疲れ様。今日もよく頑張ったね、ゆっくり休んでいいよ。'
-          : '今天辛苦啦，不管遇到什么事，我都会一直陪着你的。';
-        await readAloud(sample, { lang, overrideCfg: cfg, silentPopup: true, rethrow: true });
-        msg.textContent = `✅ ${lang === 'ja' ? '日语男声 (' + cfg.voiceJa + ')' : '中文男声 (' + cfg.voiceZh + ')'} 试听成功！`;
+        const sample = 'お疲れ様。今日もよく頑張ったね、ゆっくり休んでいいよ。';
+        await readAloud(sample, { lang: 'ja', overrideCfg: cfg, silentPopup: true, rethrow: true });
+        msg.textContent = `✅ 日语男声 (${cfg.voiceJa}) 试听成功！`;
       } catch (e) {
         msg.textContent = `❌ ${e.errTitle || '试听失败'}：${e.message}`;
         showTtsErrorPopup(e.errTitle || '接口异常', e.message);
@@ -8406,9 +9512,15 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const m = history[idx];
       if (!m || !m.content) return;
 
+      const jpOnly = extractJapaneseOnlyForTts(m.content);
+      if (!jpOnly) {
+        if (!isAuto) showToast('🔇 这条消息里没有日语内容哦（聊天语音仅播放日语）');
+        return;
+      }
+
       if (!isArkTtsConfigured()) {
         if (isAuto) return;
-        showTtsErrorPopup('未填写代理地址', '请先点击右上角「🎙️ 语音」填写你的 Cloudflare Worker Proxy URL，即可播放语音。');
+        showTtsErrorPopup('未填写代理地址', '请先点击右上角「🎙️ 语音」填写你的 Cloudflare Worker Proxy URL，即可播放日语语音。');
         return;
       }
 
@@ -8417,7 +9529,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       renderCoachChat();
 
       try {
-        await readAloud(m.content, { lang: 'auto', silentPopup: false, rethrow: false });
+        await readAloud(jpOnly, { lang: 'ja', silentPopup: false, rethrow: false });
       } finally {
         if (_ttsPlayingMsgIdx === idx) {
           _ttsPlayingMsgIdx = -1;
@@ -8426,29 +9538,80 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       }
     }
 
+    function renderStatusOsCard(statusObj) {
+      if (state.showChatStatus === false || !statusObj || typeof statusObj !== 'object') return '';
+      const mood = String(statusObj.mood || '').trim();
+      const action = String(statusObj.action || '').trim();
+      const os = String(statusObj.os || '').trim();
+      if (!mood && !action && !os) return '';
+      return `
+        <div class="wx-status-card">
+          ${(mood || action) ? `
+            <div class="wx-status-bar">
+              ${mood ? `<span class="wx-status-mood"><span class="wx-status-dot-pulse"></span>${esc(mood)}</span>` : ''}
+              ${action ? `<span class="wx-status-action">${esc(action)}</span>` : ''}
+            </div>
+          ` : ''}
+          ${os ? `<div class="wx-status-os"><span class="wx-status-os-label">OS</span>${esc(os)}</div>` : ''}
+        </div>
+      `;
+    }
+
     function renderCoachChat() {
       applyChatWallpaperStyle();
       updateAutoCollectToggleUI();
+      updateShowChatStatusUI();
       const box = document.getElementById('coachChatBox');
       if (!box) return;
-      const p = getActiveFriend();
+      const target = getActiveChatTarget();
+      const isGroup = target.type === 'group';
+      const friends = state.wxFriends || DEFAULT_WX_FRIENDS;
+      const p = isGroup ? null : target.friend;
+      const g = isGroup ? target.group : null;
       const history = getActiveChatHistory();
-      const aiAvatarHtml = `<div class="wx-avatar" onclick="openPersonaModal()" ondblclick="event.stopPropagation();triggerPatFriend(true)" title="单击看资料 / 双击拍一拍">${renderAvatarInner(p)}</div>`;
+
+      // Render group members @mention bar if in group chat
+      const memBar = document.getElementById('wxGroupMembersBar');
+      if (memBar) {
+        if (isGroup) {
+          const members = (g.memberIds || []).map(id => friends.find(f => f.id === id)).filter(Boolean);
+          memBar.style.display = 'flex';
+          memBar.innerHTML = `<span style="font-size:10.5px;color:#64748B;flex-shrink:0;font-weight:700;">群成员：</span>` +
+            members.map(m => `
+              <button type="button" class="wx-member-pill" onclick="insertGroupMention('${escAttr(m.name)}')" title="点击 @${escAttr(m.name)}">
+                <span class="wx-member-pill-ava">${renderAvatarInner(m)}</span>
+                <span>@${esc(m.name)}</span>
+              </button>
+            `).join('');
+        } else {
+          memBar.style.display = 'none';
+        }
+      }
+
       const userAvatarHtml = `<div class="wx-avatar" onclick="openUserPersonaModal()" title="点击修改我的微信名片" style="background:linear-gradient(135deg,#FFD6E5,#FFB8D2);">${renderUserAvatarInner()}</div>`;
+      const makeAiAvatarHtml = (senderObj) => {
+        const who = senderObj || p || friends[0];
+        return `<div class="wx-avatar" onclick="openActiveChatProfile()" ondblclick="event.stopPropagation();triggerPatFriend(true)" title="单击看资料 / 双击拍一拍">${renderAvatarInner(who)}</div>`;
+      };
 
       let htmlParts = [];
       if (!history.length) {
         htmlParts.push(`<div class="wx-time-divider">${formatWxTime()}</div>`);
-        htmlParts.push(`<div class="wx-sys-notice">你已添加了 ${esc(p.name)}（${esc(p.relation || '微信好友')}），现在可以开始聊天了 ✨</div>`);
-        htmlParts.push(`
-          <div class="wx-row ai">
-            ${aiAvatarHtml}
-            <div class="wx-bubble-col">
-              <div class="wx-sender-name">${esc(p.name)}</div>
-              <div class="wx-bubble">${esc(p.greeting || '在干嘛呀？随时都可以找我聊天哦～')}</div>
+        if (isGroup) {
+          const memberNames = (g.memberIds || []).map(id => friends.find(f => f.id === id)?.name).filter(Boolean).join('、');
+          htmlParts.push(`<div class="wx-sys-notice">你邀请了 ${esc(memberNames)} 加入了群聊「${esc(g.name)}」✨</div>`);
+        } else {
+          htmlParts.push(`<div class="wx-sys-notice">你已添加了 ${esc(p.name)}（${esc(p.relation || '微信好友')}），现在可以开始聊天了 ✨</div>`);
+          htmlParts.push(`
+            <div class="wx-row ai">
+              ${makeAiAvatarHtml(p)}
+              <div class="wx-bubble-col">
+                <div class="wx-sender-name">${esc(p.name)}</div>
+                <div class="wx-bubble">${esc(p.greeting || '在干嘛呀？随时都可以找我聊天哦～')}</div>
+              </div>
             </div>
-          </div>
-        `);
+          `);
+        }
       } else {
         let lastTs = 0;
         history.forEach((m, idx) => {
@@ -8462,15 +9625,24 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
             return;
           }
           const isUser = m.role === 'user';
-          const jpExtract = !isUser ? extractJapaneseForSpeech(m.content) : '';
+          const senderObj = !isUser
+            ? (m.senderId ? friends.find(f => f.id === m.senderId) : null) ||
+              (m.senderName ? friends.find(f => f.name === m.senderName) : null) ||
+              p || friends[0]
+            : null;
+          const senderName = !isUser ? (m.senderName || senderObj?.name || '好友') : '';
+          const jpOnly = !isUser ? extractJapaneseOnlyForTts(m.content) : '';
           const collectedList = m.collectedVocabs || [];
           const isLastAi = !isUser && idx === history.length - 1;
+          const statusCardHtml = !isUser ? renderStatusOsCard(m.status) : '';
+
           htmlParts.push(`
             <div class="wx-row ${isUser ? 'user' : 'ai'}">
-              ${isUser ? userAvatarHtml : aiAvatarHtml}
+              ${isUser ? userAvatarHtml : makeAiAvatarHtml(senderObj)}
               <div class="wx-bubble-col">
-                ${!isUser ? `<div class="wx-sender-name">${esc(p.name)}</div>` : ''}
-                <div class="wx-bubble">${esc(m.content)}${!isUser ? `<div class="wx-bubble-tools"><button class="wx-voice-pill ${_ttsPlayingMsgIdx === idx ? 'playing' : ''}" id="wxVoiceBtn_${idx}" onclick="playChatMsgTts(${idx})"><span class="wx-wave"><i></i><i></i><i></i></span><span>${_ttsPlayingMsgIdx === idx ? '播放中' : '听语音'}</span></button>${jpExtract ? `<button class="wx-mini-tool" onclick="speakJp('${escAttr(jpExtract)}')">🇯🇵 日语慢读</button>` : ''}<button class="wx-mini-tool" onclick="copyChatMsg(${idx})">📋 复制</button>${isLastAi ? `<button class="wx-mini-tool" onclick="regenerateLastAiReply()">🔄 换一句</button>` : ''}</div>` : ''}${collectedList.length ? `<div class="ai-vocab-chip-bar"><span style="font-size:11px;color:#5C434B;font-weight:700;">📒 已收入词本：</span>${collectedList.map(v => `<span class="ai-vocab-pill" onclick="speakJp('${escAttr(v.kana || v.word)}')">🔊 ${esc(v.word)}（${esc(v.meaning)}）</span>`).join('')}</div>` : ''}</div>
+                ${!isUser ? `<div class="wx-sender-name">${esc(senderName)}</div>` : ''}
+                <div class="wx-bubble">${esc(m.content)}${!isUser ? `<div class="wx-bubble-tools">${jpOnly ? `<button class="wx-voice-pill ${_ttsPlayingMsgIdx === idx ? 'playing' : ''}" id="wxVoiceBtn_${idx}" onclick="playChatMsgTts(${idx})"><span class="wx-wave"><i></i><i></i><i></i></span><span>${_ttsPlayingMsgIdx === idx ? '播放中' : '🇯🇵 日语语音'}</span></button>` : ''}<button class="wx-mini-tool" onclick="copyChatMsg(${idx})">📋 复制</button>${isLastAi ? `<button class="wx-mini-tool" onclick="regenerateLastAiReply()">🔄 换一句</button>` : ''}</div>` : ''}${collectedList.length ? `<div class="ai-vocab-chip-bar"><span style="font-size:11px;color:#5C434B;font-weight:700;">📒 已收入词本：</span>${collectedList.map(v => `<span class="ai-vocab-pill" onclick="speakJp('${escAttr(v.kana || v.word)}')">🔊 ${esc(v.word)}（${esc(v.meaning)}）</span>`).join('')}</div>` : ''}</div>
+                ${statusCardHtml}
               </div>
             </div>
           `);
@@ -8478,11 +9650,12 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       }
 
       if (_isAiTyping) {
+        const typingWho = isGroup ? (friends.find(f => (g.memberIds || []).includes(f.id)) || friends[0]) : p;
         htmlParts.push(`
           <div class="wx-row ai">
-            ${aiAvatarHtml}
+            ${makeAiAvatarHtml(typingWho)}
             <div class="wx-bubble-col">
-              <div class="wx-sender-name">${esc(p.name)}</div>
+              <div class="wx-sender-name">${isGroup ? '群成员输入中...' : esc(p.name)}</div>
               <div class="wx-bubble"><div class="wx-typing-dots"><span></span><span></span><span></span></div></div>
             </div>
           </div>
@@ -8519,8 +9692,57 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       await requestAiChatReply(text);
     }
 
+    function buildGroupSystemPrompt(group, latestUserMsg = '') {
+      const friends = state.wxFriends || DEFAULT_WX_FRIENDS;
+      const members = (group.memberIds || []).map(id => friends.find(f => f.id === id)).filter(Boolean);
+      const u = getUserPersona();
+      const memberProfiles = members.map(m => {
+        const traits = Array.isArray(m.traits) ? m.traits.join('、') : '';
+        return `- ${m.name}（关系：${m.relation || '好友'}｜性格：${traits}｜日语比例约${m.jpRatio ?? 35}%｜简介：${(m.prompt || '').slice(0, 120)}）`;
+      }).join('\n');
+
+      let sys = `你正在模拟一个真实的微信群聊「${group.name}」。绝对不要自称AI。
+【群聊主题与氛围】
+${group.topic || '大家都是关系很好的朋友，在微信群里轻松闲聊、互相接梗、顺便自然穿插一些地道日语短句。'}
+
+【群聊成员人设】
+${memberProfiles}
+
+【用户（User）资料】
+- 昵称：${u.name || '小草莓'}（希望被称呼：${u.nickname || u.name || '小草莓'}）
+- 简介：${u.bio || ''}
+- 情绪偏好：${u.moodPref || ''}
+
+【群聊回复格式要求（严格遵守）】
+请根据用户刚才说的话，安排 1~3 位最合适的群成员依次自然接话（如果用户 @ 了某位成员，TA 必须回复）。
+请严格只输出以下标签包裹的合法 JSON 数组，不要在标签外写任何多余文字：
+<GROUP_JSON>
+[
+  {
+    "speaker": "成员昵称（必须与上方成员列表完全一致）",
+    "content": "TA在群里发的自然微信消息（短句有温度，可自然穿插少量日语）",
+    "status": {
+      "mood": "2~4字心情（如：微甜/暗喜/嘴硬）",
+      "action": "4~10字当下小动作（如：捧着热可可回消息）",
+      "os": "12~28字简短真实的一句话内心OS（不要太长）"
+    }
+  }
+]
+</GROUP_JSON>`;
+
+      const triggered = getTriggeredLoreEntries(latestUserMsg);
+      if (triggered.length) {
+        const loreText = triggered.map(e => `【世界书设定 · ${e.title}】\n${e.content}`).join('\n\n');
+        sys += `\n\n以下是当前生效的世界书背景：\n${loreText}`;
+      }
+      return sys;
+    }
+
     async function requestAiChatReply(triggerText) {
-      const history = getActiveChatHistory();
+      const target = getActiveChatTarget();
+      const isGroup = target.type === 'group';
+      const { activeSlot } = ensureSessionArchive(target.type, target.id);
+      const history = activeSlot.messages;
       const triggered = getTriggeredLoreEntries(triggerText);
       const triggeredTitles = triggered.map(t => t.title);
 
@@ -8535,7 +9757,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
           .slice(-12)
           .map(m => ({
             role: m.role === 'ai' ? 'assistant' : 'user',
-            content: m.content
+            content: (isGroup && m.role === 'ai' && m.senderName) ? `[${m.senderName}]: ${m.content}` : m.content
           }));
 
         if (!recent.length || recent[recent.length - 1].role !== 'user') {
@@ -8544,23 +9766,31 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
         const autoCollect = state.autoCollectAiVocab !== false;
         const vocabAutoRule = autoCollect
-          ? `\n\n【隐藏任务 · 自动提取本轮生词】请在正常回复的最后，另起一行严格附上 XML 标签 <VOCAB_JSON>[...]</VOCAB_JSON>，提取本轮对话中出现的日语生词或地道日语表达（最多4个，动词优先给ます形）生成 JSON 数组，格式为：[{"word":"日语写法","kana":"平假名读音","meaning":"中文释义","pos":"词性","example":"本轮对话中的例句"}]。如果本轮完全没有出现日语生词则返回 <VOCAB_JSON>[]</VOCAB_JSON>。正文里绝对不要提及这个标签。`
+          ? `\n\n【隐藏任务 · 自动提取本轮生词】请在最后另起一行附上 <VOCAB_JSON>[...]</VOCAB_JSON>，提取本轮对话中出现的日语生词或地道日语表达（最多4个，动词优先ます形）：[{"word":"日语","kana":"假名","meaning":"中文","pos":"词性","example":"例句"}]。没有则返回 <VOCAB_JSON>[]</VOCAB_JSON>。`
           : '';
 
+        const statusRule = (!isGroup && state.showChatStatus !== false)
+          ? `\n\n【隐藏任务 · 精简状态栏与内心OS】请在正常回复末尾另起一行严格附上 <STATUS_JSON>{"mood":"2~4字心情","action":"4~10字当下小动作","os":"12~28字简短真实的一句话内心OS"}</STATUS_JSON>。要求克制精简、不要长篇大论，正文里不要提及此标签。`
+          : '';
+
+        const systemPrompt = isGroup
+          ? (buildGroupSystemPrompt(target.group, triggerText) + vocabAutoRule)
+          : (buildFullSystemPrompt(triggerText) + statusRule + vocabAutoRule);
+
         const rawReply = await callChatApi([
-          { role: 'system', content: buildFullSystemPrompt(triggerText) + vocabAutoRule },
+          { role: 'system', content: systemPrompt },
           ...recent
         ]);
 
-        let cleanReply = rawReply;
+        let workingReply = rawReply;
         let newlyCollected = [];
-        const match = rawReply.match(/<VOCAB_JSON>([\s\S]*?)<\/VOCAB_JSON>/i);
-        if (match) {
-          cleanReply = rawReply.replace(/<VOCAB_JSON>[\s\S]*?<\/VOCAB_JSON>/i, '').trim();
+        const vocabMatch = workingReply.match(/<VOCAB_JSON>([\s\S]*?)<\/VOCAB_JSON>/i);
+        if (vocabMatch) {
+          workingReply = workingReply.replace(/<VOCAB_JSON>[\s\S]*?<\/VOCAB_JSON>/i, '').trim();
           try {
-            const parsedArr = JSON.parse(match[1].trim());
+            const parsedArr = JSON.parse(vocabMatch[1].trim());
             if (Array.isArray(parsedArr)) {
-              const existingSet = new Set(state.aiVocabs.map(v => v.word));
+              const existingSet = new Set((state.aiVocabs || []).map(v => v.word));
               parsedArr.forEach((item, idx) => {
                 if (item && item.word && item.meaning) {
                   newlyCollected.push(item);
@@ -8583,25 +9813,68 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
           } catch (parseErr) {}
         }
 
-        history.push({
-          role: 'ai',
-          content: cleanReply,
-          ts: Date.now(),
-          triggeredLore: triggeredTitles,
-          collectedVocabs: newlyCollected
-        });
+        if (isGroup) {
+          const friends = state.wxFriends || DEFAULT_WX_FRIENDS;
+          const members = (target.group.memberIds || []).map(id => friends.find(f => f.id === id)).filter(Boolean);
+          let groupMsgs = [];
+          const grpMatch = workingReply.match(/<GROUP_JSON>([\s\S]*?)<\/GROUP_JSON>/i);
+          try {
+            const rawJsonStr = grpMatch ? grpMatch[1].trim() : workingReply.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+            const arr = JSON.parse(rawJsonStr);
+            if (Array.isArray(arr)) groupMsgs = arr;
+          } catch (e) {
+            groupMsgs = [{ speaker: members[0]?.name || '好友', content: workingReply, status: null }];
+          }
+
+          groupMsgs.slice(0, 3).forEach((gm, i) => {
+            const speakerObj = members.find(m => m.name === gm.speaker) || members[i % Math.max(1, members.length)] || friends[0];
+            history.push({
+              role: 'ai',
+              senderId: speakerObj?.id || '',
+              senderName: gm.speaker || speakerObj?.name || '好友',
+              content: String(gm.content || '').trim(),
+              status: (state.showChatStatus !== false && gm.status && typeof gm.status === 'object') ? gm.status : null,
+              ts: Date.now() + i * 50,
+              triggeredLore: triggeredTitles,
+              collectedVocabs: i === groupMsgs.length - 1 ? newlyCollected : []
+            });
+          });
+        } else {
+          let parsedStatus = null;
+          const statusMatch = workingReply.match(/<STATUS_JSON>([\s\S]*?)<\/STATUS_JSON>/i);
+          if (statusMatch) {
+            workingReply = workingReply.replace(/<STATUS_JSON>[\s\S]*?<\/STATUS_JSON>/i, '').trim();
+            try {
+              parsedStatus = JSON.parse(statusMatch[1].trim());
+            } catch (e) {}
+          }
+          history.push({
+            role: 'ai',
+            senderId: target.friend.id,
+            senderName: target.friend.name,
+            content: workingReply,
+            status: parsedStatus,
+            ts: Date.now(),
+            triggeredLore: triggeredTitles,
+            collectedVocabs: newlyCollected
+          });
+        }
+
         if (history.length > MAX_CHAT_HISTORY) {
           history.splice(0, history.length - MAX_CHAT_HISTORY);
         }
+        activeSlot.updatedAt = Date.now();
         persistState();
         renderAiVocabBook();
         if (newlyCollected.length) {
           showToast(`📒 已自动把 ${newlyCollected.length} 个聊天生词收入「AI聊天词本」`);
         }
         const cfg = getTtsConfig();
-        if (cfg.enabled && cfg.autoPlay && cleanReply) {
+        if (cfg.enabled && cfg.autoPlay) {
           const newIdx = history.length - 1;
-          setTimeout(() => playChatMsgTts(newIdx, true), 120);
+          if (newIdx >= 0 && extractJapaneseOnlyForTts(history[newIdx].content)) {
+            setTimeout(() => playChatMsgTts(newIdx, true), 120);
+          }
         }
       } catch (e) {
         history.push({ role: 'ai', content: '❌ ' + e.message, ts: Date.now() });
@@ -8613,10 +9886,14 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     }
 
     function clearCoachChat() {
-      const f = getActiveFriend();
-      if (!state.friendChats) state.friendChats = {};
-      state.friendChats[f.id] = [];
-      state.chatHistory = [];
+      const target = getActiveChatTarget();
+      const { activeSlot } = ensureSessionArchive(target.type, target.id);
+      activeSlot.messages = [];
+      activeSlot.updatedAt = Date.now();
+      if (target.type === 'friend' && state.friendChats) {
+        state.friendChats[target.id] = activeSlot.messages;
+      }
+      state.chatHistory = activeSlot.messages;
       persistState();
       renderCoachChat();
     }
@@ -8790,17 +10067,28 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     let tempUserAvatarImg = '';
 
     function renderPersonaBanner() {
-      const f = getActiveFriend();
+      const target = getActiveChatTarget();
+      const { activeSlot } = ensureSessionArchive(target.type, target.id);
       const avaEl = document.getElementById('coachAvatarView');
       const nameEl = document.getElementById('coachNameView');
       const tagEl = document.getElementById('coachTagView');
       const greetEl = document.getElementById('coachGreetingView');
-      if (avaEl) avaEl.innerHTML = renderAvatarInner(f);
-      if (nameEl) nameEl.textContent = f.name;
-      if (tagEl && !_isAiTyping) {
-        tagEl.textContent = f.relation || '好友';
+      const slotBadge = document.getElementById('wxActiveSlotBadge');
+      if (slotBadge) slotBadge.textContent = activeSlot.name.slice(0, 5);
+
+      if (target.type === 'group') {
+        const g = target.group;
+        if (avaEl) avaEl.innerHTML = renderGroupAvatarMosaic(g.memberIds, true);
+        if (nameEl) nameEl.textContent = g.name;
+        if (tagEl && !_isAiTyping) tagEl.textContent = `${(g.memberIds || []).length}人群聊`;
+        if (greetEl) greetEl.textContent = g.topic || '';
+      } else {
+        const f = target.friend;
+        if (avaEl) avaEl.innerHTML = renderAvatarInner(f);
+        if (nameEl) nameEl.textContent = f.name;
+        if (tagEl && !_isAiTyping) tagEl.textContent = f.relation || '好友';
+        if (greetEl) greetEl.textContent = f.greeting || '';
       }
-      if (greetEl) greetEl.textContent = f.greeting || '';
     }
 
     function renderWxContactStrip() {
@@ -8885,26 +10173,27 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       setT('pHeroSummary', tempFriendTraits.length ? tempFriendTraits.slice(0, 4).join(' · ') : '自由定制 TA 的性格标签');
     }
 
+    function renderAvatarLibGrid(containerId, currentUrl, onSelectFnName) {
+      const grid = document.getElementById(containerId);
+      if (!grid) return;
+      grid.innerHTML = AVATAR_LIBRARY.map(url => `
+        <button type="button" class="ava-lib-btn ${currentUrl === url ? 'active' : ''}" onclick="${onSelectFnName}('${url}')">
+          <img src="${url}" alt="avatar" loading="lazy" />
+        </button>
+      `).join('');
+    }
+
+    function selectPersonaLibAvatar(url) {
+      tempAvatarImg = url;
+      updatePersonaAvatarPreview();
+      renderAvatarLibGrid('pAvatarLibGrid', tempAvatarImg, 'selectPersonaLibAvatar');
+    }
+
     function updatePersonaAvatarPreview() {
       const box = document.getElementById('pAvatarPreviewBox');
       if (!box) return;
-      if (tempAvatarImg) {
-        box.innerHTML = `<img src="${tempAvatarImg}" alt="avatar" />`;
-      } else {
-        box.textContent = document.getElementById('pAvatar').value.trim() || '🌙';
-      }
-    }
-
-    function setPersonaEmoji(emoji) {
-      tempAvatarImg = '';
-      document.getElementById('pAvatar').value = emoji;
-      updatePersonaAvatarPreview();
-    }
-
-    function clearPersonaAvatarImg() {
-      tempAvatarImg = '';
-      updatePersonaAvatarPreview();
-      showToast('已切换回 Emoji 头像');
+      const src = tempAvatarImg || AVATAR_LIBRARY[0];
+      box.innerHTML = `<img src="${src}" alt="avatar" />`;
     }
 
     async function handleAvatarImageUpload(event) {
@@ -8928,7 +10217,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       tempFriendStyles = Array.isArray(f.chatStyle) ? [...f.chatStyle] : [];
 
       document.getElementById('pName').value = f.name || '';
-      document.getElementById('pAvatar').value = f.avatar || '🌙';
+      if (!tempAvatarImg) tempAvatarImg = AVATAR_LIBRARY[0];
+      renderAvatarLibGrid('pAvatarLibGrid', tempAvatarImg, 'selectPersonaLibAvatar');
       document.getElementById('pRelation').value = f.relation || '青梅竹马';
       document.getElementById('pCallUser').value = f.callUser || '';
       const ratio = typeof f.jpRatio === 'number' ? f.jpRatio : 35;
@@ -8971,8 +10261,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const newFriend = {
         id: newId,
         name: '新好友',
-        avatar: '☁️',
-        avatarImg: '',
+        avatar: '',
+        avatarImg: AVATAR_LIBRARY[(state.wxFriends || []).length % AVATAR_LIBRARY.length],
         relation: '灵魂挚友',
         callUser: '',
         traits: ['温柔宠溺', '情绪稳定', '治愈倾听'],
@@ -9018,8 +10308,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const updated = {
         id: tempEditingFriendId || ('wx_' + Date.now()),
         name,
-        avatar: document.getElementById('pAvatar').value.trim() || '🌙',
-        avatarImg: tempAvatarImg || '',
+        avatar: '',
+        avatarImg: tempAvatarImg || AVATAR_LIBRARY[0],
         relation: document.getElementById('pRelation').value.trim() || '好友',
         callUser: document.getElementById('pCallUser').value.trim(),
         jpRatio: Number(document.getElementById('pJpRatio').value) || 35,
@@ -9043,14 +10333,17 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     }
 
     // --- USER PERSONA (MY PROFILE) ---
+    function selectUserLibAvatar(url) {
+      tempUserAvatarImg = url;
+      updateUserAvatarPreview();
+      renderAvatarLibGrid('uAvatarLibGrid', tempUserAvatarImg, 'selectUserLibAvatar');
+    }
+
     function updateUserAvatarPreview() {
       const box = document.getElementById('uAvatarPreviewBox');
       if (!box) return;
-      if (tempUserAvatarImg) {
-        box.innerHTML = `<img src="${tempUserAvatarImg}" alt="me" />`;
-      } else {
-        box.textContent = document.getElementById('uAvatar').value.trim() || '🍓';
-      }
+      const src = tempUserAvatarImg || AVATAR_LIBRARY[4];
+      box.innerHTML = `<img src="${src}" alt="me" />`;
     }
 
     function syncUserHeroPreview() {
@@ -9059,18 +10352,6 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const nick = document.getElementById('uNickname')?.value.trim() || nm;
       setT('uHeroName', nm);
       setT('uHeroNickSub', '希望被称呼：' + nick);
-    }
-
-    function setUserEmoji(emoji) {
-      tempUserAvatarImg = '';
-      document.getElementById('uAvatar').value = emoji;
-      updateUserAvatarPreview();
-    }
-
-    function clearUserAvatarImg() {
-      tempUserAvatarImg = '';
-      updateUserAvatarPreview();
-      showToast('已切换回 Emoji 头像');
     }
 
     async function handleUserAvatarUpload(event) {
@@ -9089,8 +10370,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
     function openUserPersonaModal() {
       const u = getUserPersona();
-      tempUserAvatarImg = u.avatarImg || '';
-      document.getElementById('uAvatar').value = u.avatar || '🍓';
+      tempUserAvatarImg = u.avatarImg || AVATAR_LIBRARY[4];
+      renderAvatarLibGrid('uAvatarLibGrid', tempUserAvatarImg, 'selectUserLibAvatar');
       document.getElementById('uName').value = u.name || '';
       document.getElementById('uNickname').value = u.nickname || '';
       document.getElementById('uBio').value = u.bio || '';
@@ -9104,8 +10385,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     function saveUserPersona() {
       const name = document.getElementById('uName').value.trim() || '小草莓';
       state.userPersona = {
-        avatar: document.getElementById('uAvatar').value.trim() || '🍓',
-        avatarImg: tempUserAvatarImg || '',
+        avatar: '',
+        avatarImg: tempUserAvatarImg || AVATAR_LIBRARY[4],
         name,
         nickname: document.getElementById('uNickname').value.trim() || name,
         bio: document.getElementById('uBio').value.trim(),
@@ -9183,6 +10464,72 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       applyChatWallpaperStyle();
       closeModal('chatBgModal');
       showToast('✨ 聊天背景与毛玻璃透明度已应用！');
+    }
+
+
+    let tempHomeBg = '';
+
+    function applyHomeWallpaperStyle(activeTab = null) {
+      const chassis = document.getElementById('phoneChassis');
+      if (!chassis) return;
+      const onHome = activeTab ? (activeTab === 'home') : (document.getElementById('tab-home')?.style.display !== 'none');
+      const bg = (state.homeBg || '').trim();
+      if (onHome && bg) {
+        chassis.classList.add('home-has-bg');
+        if (bg.startsWith('data:image') || bg.startsWith('http')) {
+          chassis.style.setProperty('background-image', `url("${bg}")`, 'important');
+        } else {
+          chassis.style.setProperty('background-image', bg, 'important');
+        }
+      } else {
+        chassis.classList.remove('home-has-bg');
+        chassis.style.removeProperty('background-image');
+      }
+    }
+
+    function openHomeBgModal() {
+      tempHomeBg = state.homeBg || '';
+      updateHomeBgPreview();
+      openModal('homeBgModal');
+    }
+
+    function updateHomeBgPreview() {
+      const box = document.getElementById('homeBgPreviewBox');
+      if (!box) return;
+      if (!tempHomeBg) {
+        box.style.backgroundImage = 'linear-gradient(180deg,#F5FAFE,#E1F5FE)';
+      } else if (tempHomeBg.startsWith('data:image') || tempHomeBg.startsWith('http')) {
+        box.style.backgroundImage = `url("${tempHomeBg}")`;
+      } else {
+        box.style.backgroundImage = tempHomeBg;
+      }
+    }
+
+    function selectHomeBgPreset(val) {
+      tempHomeBg = val;
+      updateHomeBgPreview();
+    }
+
+    async function handleHomeBgUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        tempHomeBg = await compressImageFile(file, 1080, 0.82);
+        updateHomeBgPreview();
+        showToast('🖼️ 桌面壁纸已加载，点击「应用桌面壁纸」生效！');
+      } catch (e) {
+        showToast('❌ 壁纸图片读取失败');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function saveHomeBg() {
+      state.homeBg = tempHomeBg || '';
+      persistState();
+      applyHomeWallpaperStyle();
+      closeModal('homeBgModal');
+      showToast('✨ 桌面壁纸已更新！');
     }
 
     // API Config & Calls
@@ -9697,6 +11044,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
     function initRender() {
       applyAppTheme(state.theme || 'tenshi');
+      applyHomeWallpaperStyle('home');
       updateCounts();
       updatePracticeStatsUI();
       computeAdaptiveQuizProfile();
