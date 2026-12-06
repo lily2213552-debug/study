@@ -3887,6 +3887,574 @@
     .home-bg-swatch:active { transform: scale(0.95); }
     .home-bg-swatch.light-txt { color: #334155; text-shadow: none; }
 
+
+    /* =========================================================
+       V31: FROSTED GLASS & AIRY SPACING FOR ALL STUDY TABS
+       (Excludes WeChat #tab-ai and Settings #tab-settings)
+       ========================================================= */
+    .phone-chassis.study-glass-mode {
+      background:
+        radial-gradient(ellipse at 14% 10%, rgba(255, 214, 232, 0.85) 0%, transparent 52%),
+        radial-gradient(ellipse at 86% 24%, rgba(224, 242, 254, 0.85) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 88%, rgba(243, 232, 255, 0.82) 0%, transparent 56%),
+        linear-gradient(180deg, #FFF5F9 0%, #F7F6FC 100%) !important;
+    }
+    [data-theme="tenshi"] .phone-chassis.study-glass-mode {
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(186, 230, 253, 0.85) 0%, transparent 52%),
+        radial-gradient(ellipse at 88% 22%, rgba(252, 231, 243, 0.65) 0%, transparent 50%),
+        radial-gradient(ellipse at 45% 88%, rgba(219, 234, 254, 0.88) 0%, transparent 58%),
+        linear-gradient(180deg, #EAF6FE 0%, #F5FAFF 52%, #EBF4FD 100%) !important;
+    }
+
+    .phone-chassis.study-glass-mode .container {
+      padding: 14px 14px 30px !important;
+    }
+
+    #tab-diary .app-sub-bar,
+    #tab-vocab .app-sub-bar,
+    #tab-grammar .app-sub-bar,
+    #tab-verbtable .app-sub-bar,
+    #tab-dictation .app-sub-bar,
+    #tab-practice .app-sub-bar {
+      margin-bottom: 15px !important;
+      padding: 4px 2px 6px !important;
+    }
+
+    #tab-diary .app-back-btn,
+    #tab-vocab .app-back-btn,
+    #tab-grammar .app-back-btn,
+    #tab-verbtable .app-back-btn,
+    #tab-dictation .app-back-btn,
+    #tab-practice .app-back-btn {
+      background: rgba(255, 255, 255, 0.58) !important;
+      backdrop-filter: blur(18px) saturate(175%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(175%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+      padding: 6px 13px !important;
+    }
+
+    /* Frosted Glass Main Cards + Generous Breathing Room */
+    #tab-diary .card,
+    #tab-vocab .card,
+    #tab-grammar .card,
+    #tab-verbtable .card,
+    #tab-dictation .card,
+    #tab-practice .card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.44)) !important;
+      backdrop-filter: blur(26px) saturate(185%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.86) !important;
+      border-radius: 26px !important;
+      padding: 20px 16px !important;
+      margin-bottom: 18px !important;
+      box-shadow:
+        0 12px 32px -8px rgba(15, 23, 42, 0.09),
+        0 2px 8px rgba(56, 189, 248, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94) !important;
+    }
+
+    #tab-diary .section-head,
+    #tab-vocab .section-head,
+    #tab-grammar .section-head,
+    #tab-verbtable .section-head,
+    #tab-dictation .section-head,
+    #tab-practice .section-head {
+      margin-bottom: 16px !important;
+      gap: 10px !important;
+    }
+
+    #tab-diary .grid-2,
+    #tab-vocab .grid-2,
+    #tab-grammar .grid-2,
+    #tab-verbtable .grid-2,
+    #tab-dictation .grid-2,
+    #tab-practice .grid-2 {
+      gap: 14px !important;
+    }
+
+    /* Inner Frosted Glass Item Cards & Interactive Boxes */
+    #tab-diary .item-card,
+    #tab-vocab .item-card,
+    #tab-grammar .item-card,
+    #tab-verbtable .item-card,
+    #tab-dictation .item-card,
+    #tab-practice .item-card,
+    #tab-vocab .dictation-box,
+    #tab-verbtable .dictation-box,
+    #tab-dictation .dictation-box,
+    #tab-practice #quizMainBox,
+    #tab-dictation .err-log-card,
+    #tab-practice .err-log-card,
+    #tab-verbtable .conj-ex-box,
+    #tab-verbtable .conj-table-wrap,
+    #tab-practice .ai-quiz-gen-box,
+    #tab-verbtable .vc-ai-gen-box {
+      background: rgba(255, 255, 255, 0.62) !important;
+      backdrop-filter: blur(18px) saturate(170%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(170%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      border-radius: 20px !important;
+      padding: 16px 15px !important;
+      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+
+    #tab-verbtable .conj-table-wrap {
+      padding: 0 !important;
+      margin-bottom: 18px !important;
+    }
+    #tab-verbtable .conj-ex-box {
+      margin-bottom: 16px !important;
+      line-height: 1.72 !important;
+    }
+
+    #tab-diary .item-card,
+    #tab-dictation .err-log-card,
+    #tab-practice .err-log-card {
+      margin-bottom: 14px !important;
+    }
+
+    #tab-vocab .item-card > div,
+    #tab-grammar .item-card > div,
+    #tab-diary .item-card > div {
+      margin-bottom: 8px;
+    }
+
+    #tab-verbtable .quiz-option,
+    #tab-practice .quiz-option {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      border-radius: 16px !important;
+      padding: 13px 15px !important;
+      margin-bottom: 11px !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
+    }
+
+    #tab-vocab .sync-pill,
+    #tab-verbtable .sync-pill,
+    #tab-dictation .sync-pill,
+    #tab-practice .sync-pill {
+      background: rgba(255, 255, 255, 0.65) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      padding: 6px 12px !important;
+    }
+
+    #tab-vocab input, #tab-vocab select,
+    #tab-grammar select,
+    #tab-verbtable input, #tab-verbtable select,
+    #tab-dictation input, #tab-dictation select,
+    #tab-practice input, #tab-practice select {
+      background: rgba(255, 255, 255, 0.78) !important;
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04), 0 2px 8px rgba(15, 23, 42, 0.03) !important;
+    }
+
+    /* Verb Bank Manager Item Row */
+    .vc-bank-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-pink);
+      margin-bottom: 8px;
+    }
+
+
+    /* =========================================================
+       V32: NATIVE APP MULTI-SCREEN LAYOUT & IOS-STYLE BUTTONS
+       ========================================================= */
+    .app-nav-action-btn {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      color: var(--pink-deep);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .app-nav-action-btn:active { transform: scale(0.92); }
+
+    /* iOS Frosted Glass Segmented Control (Multi-Page Switcher) */
+    .ios-seg-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .ios-seg-btn {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 6px;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--cocoa-light);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-seg-btn.active {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--pink-deep);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #FFFFFF;
+    }
+
+    /* Compact Secondary Segmented Bar (Inside Cards) */
+    .ios-seg-bar.compact {
+      margin-bottom: 14px;
+      padding: 3px;
+      border-radius: 13px;
+    }
+    .ios-seg-bar.compact .ios-seg-btn {
+      padding: 6px 6px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    /* Horizontal Scrollable App Pill Bar (No Wrapping Wall of Buttons!) */
+    .ios-scroll-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 1px 8px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ios-scroll-pills::-webkit-scrollbar { display: none; }
+    .ios-scroll-pills > button {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 7px 13px !important;
+      font-size: 12.5px !important;
+      border-radius: 12px !important;
+    }
+
+    /* App-Style Bottom Action Bar (Prev / Next, Submit / Skip) */
+    .ios-action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ios-action-bar > button {
+      min-height: 44px;
+      border-radius: 15px !important;
+      font-size: 14px !important;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* Native App Stat Strip */
+    .ios-stat-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ios-stat-card {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .ios-stat-card-lbl { font-size: 12px; font-weight: 700; color: var(--cocoa-light); }
+    .ios-stat-card-val { font-size: 17px; font-weight: 700; color: var(--pink-deep); }
+
+    /* Clean App Toolbar Row */
+    .ios-toolbar-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .ios-toolbar-row > * { min-width: 0; }
+
+    /* Sub-page container spacing */
+    .subpage-pane {
+      animation: fadeSubPage 0.18s ease-out;
+    }
+    @keyframes fadeSubPage {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cleaner cards without decorative tape clutter in study glass mode */
+    .phone-chassis.study-glass-mode .washi-tape {
+      display: none !important;
+    }
+    .phone-chassis.study-glass-mode .btn-pink,
+    .phone-chassis.study-glass-mode .btn-lavender {
+      border-radius: 14px !important;
+      padding: 10px 16px !important;
+    }
+    .phone-chassis.study-glass-mode .btn-soft,
+    .phone-chassis.study-glass-mode .btn-outline {
+      border-radius: 13px !important;
+    }
+    /* Override mobile wrap rule for practice pills so it stays a sleek 1-row app bar */
+    #tab-practice .ios-scroll-pills {
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+    }
+
+
+    /* =========================================================
+       V33: HOME SCREEN BOTTOM-DOCKED ICONS (OPEN MIDDLE)
+            & ULTRA-AIRY SINGLE-LAYER GLASS STUDY PAGES
+       ========================================================= */
+    .phone-chassis.on-home-screen .container {
+      display: flex !important;
+      flex-direction: column !important;
+      padding: 12px 14px 14px !important;
+    }
+    .phone-chassis.on-home-screen main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    #tab-home {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .home-middle-spacer {
+      flex: 1;
+      min-height: 64px;
+    }
+    .home-bottom-dock-area {
+      margin-top: auto;
+      padding-top: 8px;
+      padding-bottom: 4px;
+    }
+    #tab-home .home-widget {
+      margin-bottom: 0 !important;
+    }
+    #tab-home .app-grid {
+      gap: 16px 10px !important;
+      padding: 4px 4px 10px !important;
+    }
+    #tab-home .home-bg-quick-btn {
+      margin-top: 4px !important;
+      padding: 8px 12px !important;
+      font-size: 11.5px !important;
+      border-radius: 999px !important;
+    }
+
+    /* Ultra-Airy Study Pages: Remove Double-Boxed Nesting (去套娃) */
+    .phone-chassis.study-glass-mode .container {
+      padding: 16px 18px 36px !important;
+    }
+    .phone-chassis.study-glass-mode .app-sub-bar {
+      margin-bottom: 18px !important;
+    }
+    .phone-chassis.study-glass-mode .ios-seg-bar {
+      margin-bottom: 20px !important;
+    }
+    .phone-chassis.study-glass-mode .ios-stat-strip {
+      gap: 12px !important;
+      margin-bottom: 18px !important;
+    }
+    .phone-chassis.study-glass-mode .ios-scroll-pills {
+      gap: 9px !important;
+      margin-bottom: 16px !important;
+      padding-bottom: 6px !important;
+    }
+    .phone-chassis.study-glass-mode .ios-toolbar-row {
+      margin-bottom: 16px !important;
+    }
+    .phone-chassis.study-glass-mode .card {
+      padding: 22px 18px !important;
+      margin-bottom: 20px !important;
+      border-radius: 28px !important;
+    }
+
+    /* Un-box inner dictation/quiz containers so there is NO card-inside-card crowding */
+    #tab-vocab .dictation-box,
+    #tab-verbtable .dictation-box,
+    #tab-dictation .dictation-box,
+    #tab-practice #quizMainBox {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 6px 2px 4px !important;
+      border-radius: 0 !important;
+    }
+
+    /* Generous spacing inside interactive trainers & lists */
+    #tab-vocab .grid-2,
+    #tab-grammar .grid-2 {
+      gap: 16px !important;
+    }
+    #tab-diary .item-card,
+    #tab-vocab .item-card,
+    #tab-grammar .item-card,
+    #tab-dictation .err-log-card,
+    #tab-practice .err-log-card {
+      padding: 18px 16px !important;
+      margin-bottom: 16px !important;
+      border-radius: 22px !important;
+    }
+    #tab-verbtable .quiz-option,
+    #tab-practice .quiz-option {
+      padding: 15px 16px !important;
+      margin-bottom: 13px !important;
+      border-radius: 18px !important;
+      font-size: 15px !important;
+    }
+    #tab-practice .ios-action-bar {
+      margin-top: 20px !important;
+      gap: 12px !important;
+    }
+    #tab-verbtable .form-group,
+    #tab-dictation .form-group,
+    #tab-practice .form-group {
+      margin-bottom: 16px !important;
+    }
+    #tab-verbtable #vcTrainerBox input,
+    #tab-dictation #dictationCardBox input {
+      padding: 13px 15px !important;
+      border-radius: 16px !important;
+      margin-bottom: 4px;
+    }
+    .phone-chassis.study-glass-mode .sync-pill {
+      padding: 6px 14px !important;
+      font-size: 12px !important;
+    }
+
+
+    /* =========================================================
+       V34: FIX HOME SCREEN WIDTH BUG + UNIFIED WALLPAPER + AIRY MOBILE UI
+       ========================================================= */
+    .phone-chassis.on-home-screen .container {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      padding: 12px 14px 14px !important;
+      width: 100% !important;
+    }
+    .phone-chassis.on-home-screen main,
+    #tab-home,
+    #tab-home .home-widget,
+    #tab-home .home-bottom-dock-area {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    /* Study pages inherit the EXACT same background as the Home Screen (default theme or custom wallpaper) */
+    .phone-chassis.study-glass-mode {
+      background: linear-gradient(180deg, #FFF7FA 0%, #FFF1F6 100%) !important;
+    }
+    [data-theme="tenshi"] .phone-chassis.study-glass-mode {
+      background: linear-gradient(180deg, #F5FAFE 0%, #EDF7FE 55%, #FFFFFF 100%) !important;
+    }
+    .phone-chassis.home-has-bg.study-glass-mode,
+    .phone-chassis.home-has-bg {
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+    }
+    /* Crisp frosted title pill when custom wallpaper is active on sub-pages */
+    .phone-chassis.home-has-bg .app-sub-title {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      color: #1E293B !important;
+    }
+
+    /* Balanced Mobile Padding (More horizontal room for text & buttons, generous vertical breathing room) */
+    .phone-chassis.study-glass-mode .container {
+      padding: 12px 14px 36px !important;
+    }
+    .phone-chassis.study-glass-mode .card {
+      padding: 18px 15px !important;
+      margin-bottom: 18px !important;
+      border-radius: 24px !important;
+      background: rgba(255, 255, 255, 0.68) !important;
+      backdrop-filter: blur(24px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    }
+
+    /* Clean 3-Column Group Picker & 2-Row Native Action Buttons in Trainers */
+    .ios-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .ios-grid-3 > button {
+      padding: 10px 4px !important;
+      font-size: 12.5px !important;
+      border-radius: 13px !important;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .ios-trainer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .ios-trainer-actions .ios-primary-full {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 15px !important;
+      font-size: 15px !important;
+    }
+    .ios-trainer-actions .ios-sub-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ios-trainer-actions .ios-sub-pair > button {
+      min-height: 40px;
+      border-radius: 14px !important;
+      font-size: 13px !important;
+    }
+
     /* Custom Tag Inline Adder */
     .custom-chip-add-row {
       display: flex;
@@ -4047,6 +4615,11 @@
           <div class="checkin-strip" id="homeCheckinStrip" style="margin-top:10px;"></div>
         </div>
 
+        <!-- Empty Middle Space (Lets Wallpaper Shine Through) -->
+        <div class="home-middle-spacer"></div>
+
+        <!-- Bottom-Anchored App Icons + Wallpaper Button -->
+        <div class="home-bottom-dock-area">
         <!-- Complete 4x2 iPhone-Style App Icon Grid -->
         <div class="app-grid">
           <button class="app-icon-tile" onclick="switchTab('diary')">
@@ -4138,6 +4711,7 @@
         <button type="button" class="home-bg-quick-btn" onclick="openHomeBgModal()">
           <span>🖼️ 更换桌面壁纸与背景</span>
         </button>
+        </div>
       </section>
 
       <!-- TAB 7: SYSTEM SETTINGS APP (HOUSES ALL UTILITY BUTTONS FROM OLD TOPBAR) -->
@@ -4235,137 +4809,181 @@
       <section id="tab-diary" style="display:none;">
         <div class="app-sub-bar">
           <button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button>
-          <span class="app-sub-title cute-font">📔 每日学习手账</span>
-          <span style="width:46px;"></span>
+          <span class="app-sub-title cute-font">手账本</span>
+          <button class="app-nav-action-btn" onclick="openNewDiaryModal()">＋ 记一笔</button>
         </div>
-        <div class="card">
-          <div class="washi-tape"></div>
-          <div class="section-head">
-            <h2 class="section-title cute-font">学习记录</h2>
-            <button class="btn-pink" onclick="openNewDiaryModal()">＋ 写新笔记</button>
-          </div>
-          <div id="diaryList"></div>
-        </div>
+        <div id="diaryList"></div>
       </section>
 
       <!-- TAB 2: VOCAB + ANKI SRS SPACED REPETITION + RUBY FURIGANA -->
       <section id="tab-vocab" style="display:none;">
-        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">🎧 生词与 Anki 词库</span><span style="width:46px;"></span></div>
-        <!-- Anki Spaced Repetition Review Card Box -->
-        <div class="card" style="background:linear-gradient(145deg,#FFFFFF,#FFF5F9);">
-          <div class="washi-tape"></div>
-          <div class="section-head">
-            <h2 class="section-title cute-font">🧠 Anki 间隔重复记忆复习队列</h2>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <span class="sync-pill" id="srsSummaryPill">今日到期 0 词 · 已进入长期记忆 0 词</span>
-
-            </div>
-          </div>
-          <p style="font-size:12.5px;color:var(--cocoa-light);margin-top:0;">
-            基于 <strong>SM-2 遗忘曲线算法</strong>：听写写错或答错的词会自动提前到「今日立即复习」；根据你的熟悉度选择<strong>重来 / 困难 / 良好 / 简单</strong>，系统自动计算下次复习天数！
-          </p>
-          <div id="ankiSrsBox" class="dictation-box"></div>
+        <div class="app-sub-bar">
+          <button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button>
+          <span class="app-sub-title cute-font">生词词库</span>
+          <button class="app-nav-action-btn" onclick="openModal('vocabModal')">＋ 加词</button>
         </div>
 
-        <!-- Full Vocabulary List with Ruby Furigana & Learned (已背) Tabs -->
-        <div class="card">
-          <div class="section-head">
-            <h2 class="section-title cute-font">🎧 生词听读本</h2>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button class="btn-soft" style="padding:5px 10px;font-size:12px;" onclick="toggleMask('blind')" id="btnBlind">🙈 盲听</button>
-              <button class="btn-soft" style="padding:5px 10px;font-size:12px;" onclick="toggleMask('kanji')" id="btnKanji">遮日文</button>
-              <button class="btn-soft" style="padding:5px 10px;font-size:12px;" onclick="toggleMask('meaning')" id="btnMeaning">遮中文</button>
-              <button class="btn-pink" style="padding:5px 12px;font-size:12px;" onclick="openModal('vocabModal')">＋ 加词</button>
+        <!-- Native iOS Segmented Tab Bar (2 Dedicated Screens) -->
+        <div class="ios-seg-bar">
+          <button type="button" class="ios-seg-btn active" id="vocabSegBtn-srs" onclick="switchAppSubPage('vocab','srs')">🧠 每日复习</button>
+          <button type="button" class="ios-seg-btn" id="vocabSegBtn-list" onclick="switchAppSubPage('vocab','list')">📚 词库列表</button>
+        </div>
+
+        <!-- SUB-PAGE 1: Anki Spaced Repetition (Clean & Focused) -->
+        <div id="vocabSub-srs" class="subpage-pane">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:15px;color:var(--pink-deep);">Anki 间隔记忆队列</strong>
+              <span class="sync-pill" id="srsSummaryPill" style="font-size:11.5px;">今日到期 0 词</span>
+            </div>
+            <div id="ankiSrsBox" class="dictation-box"></div>
+            <p style="font-size:11.5px;color:var(--cocoa-light);margin:14px 0 0;text-align:center;line-height:1.55;">
+              SM-2 遗忘曲线 · 听写与刷题错词会自动加入今日复习
+            </p>
+          </div>
+        </div>
+
+        <!-- SUB-PAGE 2: Full Vocabulary List -->
+        <div id="vocabSub-list" class="subpage-pane" style="display:none;">
+          <div class="card" style="padding:16px 14px !important;">
+            <!-- Status Segmented Control -->
+            <div class="ios-seg-bar compact">
+              <button type="button" class="ios-seg-btn active" id="vTabUnlearned" onclick="setVocabStatusTab('UNLEARNED')">🌱 待背 (<span id="countUnlearnedVocab">0</span>)</button>
+              <button type="button" class="ios-seg-btn" id="vTabLearned" onclick="setVocabStatusTab('LEARNED')">✅ 已背 (<span id="countLearnedVocab">0</span>)</button>
+              <button type="button" class="ios-seg-btn" id="vTabAll" onclick="setVocabStatusTab('ALL')">📚 全部 (<span id="countVocabTabAll">0</span>)</button>
+            </div>
+
+            <div class="ios-toolbar-row">
+              <input type="text" id="vocabSearch" style="flex:1;" placeholder="🔍 搜索日语、假名或中文..." oninput="debouncedRenderVocab()" />
+            </div>
+            <div class="ios-toolbar-row" style="margin-bottom:10px;">
+              <select id="vocabLessonFilter" style="flex:1;" onchange="renderVocab()">
+                <option value="ALL">📚 大家的日语上册（全部25课）</option>
+                <option value="第1课">📘 第1课</option>
+                <option value="第2课">📘 第2课</option>
+                <option value="第3课">📘 第3课</option>
+                <option value="第4课">📘 第4课</option>
+                <option value="第5课">📘 第5课</option>
+                <option value="第6课">📘 第6课</option>
+                <option value="第7课">📘 第7课</option>
+                <option value="第8课">📘 第8课</option>
+                <option value="第9课">📘 第9课</option>
+                <option value="第10课">📘 第10课</option>
+                <option value="第11课">📘 第11课</option>
+                <option value="第12课">📘 第12课</option>
+                <option value="第13课">📘 第13课</option>
+                <option value="第14课">📘 第14课</option>
+                <option value="第15课">📘 第15课</option>
+                <option value="第16课">📘 第16课</option>
+                <option value="第17课">📘 第17课</option>
+                <option value="第18课">📘 第18课</option>
+                <option value="第19课">📘 第19课</option>
+                <option value="第20课">📘 第20课</option>
+                <option value="第21课">📘 第21课</option>
+                <option value="第22课">📘 第22课</option>
+                <option value="第23课">📘 第23课</option>
+                <option value="第24课">📘 第24课</option>
+                <option value="第25课">📘 第25课</option>
+                <option value="CUSTOM">✨ 自定义/AI添加</option>
+              </select>
+              <span id="countVocab" style="display:none;">0</span>
+            </div>
+
+            <!-- Compact Mask Switch Strip -->
+            <div class="ios-scroll-pills" style="margin-bottom:0;padding-bottom:2px;">
+              <button class="btn-soft" onclick="toggleMask('blind')" id="btnBlind">🙈 盲听模式</button>
+              <button class="btn-soft" onclick="toggleMask('kanji')" id="btnKanji">遮住日文</button>
+              <button class="btn-soft" onclick="toggleMask('meaning')" id="btnMeaning">遮住中文</button>
             </div>
           </div>
 
-          <!-- Learned / Unlearned Cute Pill Tabs -->
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-            <button class="btn-pink" id="vTabUnlearned" style="padding:6px 12px;font-size:12.5px;" onclick="setVocabStatusTab('UNLEARNED')">🌱 待背 (<span id="countUnlearnedVocab">0</span>)</button>
-            <button class="btn-soft" id="vTabLearned" style="padding:6px 12px;font-size:12.5px;" onclick="setVocabStatusTab('LEARNED')">✅ 已背 (<span id="countLearnedVocab">0</span>)</button>
-            <button class="btn-soft" id="vTabAll" style="padding:6px 12px;font-size:12.5px;" onclick="setVocabStatusTab('ALL')">📚 全部 (<span id="countVocabTabAll">0</span>)</button>
-          </div>
-
-          <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-            <input type="text" id="vocabSearch" style="flex:1;min-width:140px;" placeholder="🔍 搜索日语、假名或中文..." oninput="debouncedRenderVocab()" />
-            <select id="vocabLessonFilter" style="width:100%;" onchange="renderVocab()">
-              <option value="ALL">📚 大家的日语上册（全部25课）</option>
-              <option value="第1课">📘 第1课</option>
-              <option value="第2课">📘 第2课</option>
-              <option value="第3课">📘 第3课</option>
-              <option value="第4课">📘 第4课</option>
-              <option value="第5课">📘 第5课</option>
-              <option value="第6课">📘 第6课</option>
-              <option value="第7课">📘 第7课</option>
-              <option value="第8课">📘 第8课</option>
-              <option value="第9课">📘 第9课</option>
-              <option value="第10课">📘 第10课</option>
-              <option value="第11课">📘 第11课</option>
-              <option value="第12课">📘 第12课</option>
-              <option value="第13课">📘 第13课</option>
-              <option value="第14课">📘 第14课</option>
-              <option value="第15课">📘 第15课</option>
-              <option value="第16课">📘 第16课</option>
-              <option value="第17课">📘 第17课</option>
-              <option value="第18课">📘 第18课</option>
-              <option value="第19课">📘 第19课</option>
-              <option value="第20课">📘 第20课</option>
-              <option value="第21课">📘 第21课</option>
-              <option value="第22课">📘 第22课</option>
-              <option value="第23课">📘 第23课</option>
-              <option value="第24课">📘 第24课</option>
-              <option value="第25课">📘 第25课</option>
-              <option value="CUSTOM">✨ 自定义/AI添加</option>
-            </select>
-            <span id="countVocab" style="display:none;">0</span>
-          </div>
           <div class="grid-2" id="vocabList"></div>
         </div>
       </section>
 
       <!-- TAB 3: GRAMMAR -->
       <section id="tab-grammar" style="display:none;">
-        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">🌸 语法与助词本</span><span style="width:46px;"></span></div>
-        <div class="card">
-          <div class="washi-tape"></div>
-          <div class="section-head">
-            <h2 class="section-title cute-font">🌸 语法 & 助词专项本</h2>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <select id="grammarFilter" style="width:auto;" onchange="renderGrammar()">
-                <option value="ALL">全部语法分类</option>
-                <option value="助词专项">🎯 助词专项</option>
-                <option value="动词ます形">🔄 动词ます形</option>
-                <option value="受身/使役">✨ 受身/使役</option>
-                <option value="N5核心句型">📘 N5核心句型</option>
-              </select>
-              <button class="btn-pink" onclick="openNewGrammarModal()">＋ 加新语法</button>
-            </div>
-          </div>
-          <div class="grid-2" id="grammarList"></div>
+        <div class="app-sub-bar">
+          <button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button>
+          <span class="app-sub-title cute-font">语法本</span>
+          <button class="app-nav-action-btn" onclick="openNewGrammarModal()">＋ 新增</button>
         </div>
+
+        <div class="card" style="padding:12px 14px !important;margin-bottom:14px !important;">
+          <select id="grammarFilter" style="width:100%;" onchange="renderGrammar()">
+            <option value="ALL">📚 全部语法分类</option>
+            <option value="助词专项">🎯 助词专项</option>
+            <option value="动词ます形">🔄 动词ます形</option>
+            <option value="受身/使役">✨ 受身/使役</option>
+            <option value="N5核心句型">📘 N5核心句型</option>
+          </select>
+        </div>
+
+        <div class="grid-2" id="grammarList"></div>
       </section>
 
 
       <!-- TAB: VERB CONJUGATION TABLE (FROM IMAGE, MASU-FORM HIGHLIGHTED) -->
       <section id="tab-verbtable" style="display:none;">
-        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">📊 动词变形活用总表</span><span style="width:46px;"></span></div>
-        <div class="card">
-          <div class="washi-tape"></div>
-          <div class="section-head">
-            <h2 class="section-title cute-font">📊 日语动词变形活用总表（ます形基准高亮版）</h2>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-pink" id="vtBtn1" onclick="switchVtGroup('g1')">第Ⅰ类动词（五段）</button>
-              <button class="btn-soft" id="vtBtn2" onclick="switchVtGroup('g23')">第Ⅱ类 & 第Ⅲ类动词</button>
-              <button class="btn-soft" id="vtBtnAll" onclick="switchVtGroup('all')">全部同屏对照</button>
+        <div class="app-sub-bar">
+          <button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button>
+          <span class="app-sub-title cute-font">动词变形</span>
+          <button class="app-nav-action-btn" onclick="openVcBankModal()">📋 词库(<span id="vcTotalBankCount">98</span>)</button>
+        </div>
+
+        <!-- Native iOS Segmented Tab Bar (3 Dedicated Screens) -->
+        <div class="ios-seg-bar">
+          <button type="button" class="ios-seg-btn active" id="verbSegBtn-train" onclick="switchAppSubPage('verb','train')">🎯 变形特训</button>
+          <button type="button" class="ios-seg-btn" id="verbSegBtn-table" onclick="switchAppSubPage('verb','table')">📊 活用总表</button>
+          <button type="button" class="ios-seg-btn" id="verbSegBtn-ai" onclick="switchAppSubPage('verb','ai')">🪄 AI 扩充</button>
+        </div>
+
+        <!-- SUB-PAGE 1: Interactive Verb Trainer (Focused!) -->
+        <div id="verbSub-train" class="subpage-pane">
+          <div class="card">
+            <div class="ios-seg-bar compact">
+              <button type="button" class="ios-seg-btn active" id="vcModeInputBtn" onclick="setVcMode('input')">✍️ 拼写变形</button>
+              <button type="button" class="ios-seg-btn" id="vcModeChoiceBtn" onclick="setVcMode('choice')">🔘 高难四选一</button>
             </div>
-          </div>
 
-          <div class="conj-ex-box">
-            <strong>💡 专属记忆提示：</strong> 图中粉色高亮的 <strong>「い段 ＋ ます（ます形）」</strong> 是你最熟悉的基准起点！点击表格里的任意假名或变形例词，都能直接<strong>🔊 朗读日语发音</strong>～<br/>
-            <strong>⚠️ 特别例外：</strong> 『行きます』的「て形」⇒ <strong>『行って』</strong> / 「た形」⇒ <strong>『行った』</strong> ｜ 『有ります』的「ない形」⇒ <strong>『ない』</strong> / 「なかった形」⇒ <strong>『なかった』</strong>
-          </div>
+            <div class="ios-toolbar-row">
+              <select id="vcTargetFormSelect" style="flex:1;" onchange="nextVcQuestion()">
+                <option value="ALL">🎲 随机混合所有变形</option>
+                <option value="ない形">ない形（否定）</option>
+                <option value="なかった形">なかった形（过去否定）</option>
+                <option value="て形">て形（含音便例外）</option>
+                <option value="た形">た形（含音便例外）</option>
+                <option value="辞書形">辞書形（基本形）</option>
+                <option value="可能形">可能形（能够…）</option>
+                <option value="意向形">意向形（吧…）</option>
+                <option value="受身形">受身形（被动）</option>
+                <option value="使役形">使役形（让/使）</option>
+              </select>
+            </div>
 
-          <!-- GROUP 1 TABLE -->
+            <div style="text-align:center;margin-bottom:12px;">
+              <span class="sync-pill" id="vcStatsPill">连对 0 题 🔥 · 累计答对 0 题</span>
+            </div>
+
+            <div class="dictation-box" id="vcTrainerBox"></div>
+          </div>
+        </div>
+
+        <!-- SUB-PAGE 2: Verb Conjugation Reference Tables -->
+        <div id="verbSub-table" class="subpage-pane" style="display:none;">
+          <div class="card">
+            <div class="ios-seg-bar compact">
+              <button type="button" class="ios-seg-btn active" id="vtBtn1" onclick="switchVtGroup('g1')">第Ⅰ类(五段)</button>
+              <button type="button" class="ios-seg-btn" id="vtBtn2" onclick="switchVtGroup('g23')">第Ⅱ & Ⅲ类</button>
+              <button type="button" class="ios-seg-btn" id="vtBtnAll" onclick="switchVtGroup('all')">全部对照</button>
+            </div>
+
+            <div class="conj-ex-box">
+              <strong>💡 记忆提示：</strong> 粉色高亮 <strong>「い段 ＋ ます」</strong> 是你的基准起点，点击任意格子可直接 <strong>🔊 朗读</strong>。<br/>
+              <strong>⚠️ 例外：</strong> 行きます → <strong>行って / 行った</strong> ｜ 有ります → <strong>ない / なかった</strong>
+            </div>
+
+            <!-- GROUP 1 TABLE -->
           <div id="vt-g1-wrap">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 8px;">
               <h3 style="color:var(--pink-deep);font-size:16px;margin:0;">🌸 第Ⅰ类动词活用表（点击格子可听发音）</h3>
@@ -4577,77 +5195,90 @@
               </table>
             </div>
           </div>
-
-          <!-- INTERACTIVE VERB CONJUGATION TRAINER (N5 ALL VERBS + SELF-JUDGE GROUP) -->
-          <div style="margin-top:20px;border-top:2px dashed var(--border-pink);padding-top:18px;">
-            <div class="section-head">
-              <h3 class="section-title cute-font" style="font-size:19px;">🎯 JLPT N5 全动词变形特训（先判几类，再练变形！）</h3>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn-pink" id="vcModeInputBtn" onclick="setVcMode('input')">✍️ 判分类 + 拼写变形</button>
-                <button class="btn-soft" id="vcModeChoiceBtn" onclick="setVcMode('choice')">🔘 判分类 + 四选一</button>
-              </div>
-            </div>
-            <p style="font-size:13px;color:var(--cocoa-light);margin-top:0;">
-              已收录 <strong>JLPT N5 全部核心动词（共 <span id="vcTotalBankCount">98</span> 个）</strong>！系统只给出<strong>ます形</strong>（隐藏分类），由你自己判断它是<strong>第Ⅰ类 / 第Ⅱ类 / 第Ⅲ类</strong>动词，并写出指定变形～
-            </p>
-
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
-              <select id="vcTargetFormSelect" style="width:auto;" onchange="nextVcQuestion()">
-                <option value="ALL">🎲 随机混合所有变形</option>
-                <option value="ない形">ない形（否定・あ段+ない）</option>
-                <option value="なかった形">なかった形（过去否定）</option>
-                <option value="て形">て形（连接/请求・含音便例外）</option>
-                <option value="た形">た形（简体过去・含音便例外）</option>
-                <option value="辞書形">辞書形（基本形・う段）</option>
-                <option value="可能形">可能形（能够…・え段+る）</option>
-                <option value="意向形">意向形（吧…・お段+う）</option>
-                <option value="受身形">受身形（被动・巩固复习）</option>
-                <option value="使役形">使役形（让/使・巩固复习）</option>
-              </select>
-              <span class="sync-pill" id="vcStatsPill">连对 0 题 🔥 · 累计答对 0 题</span>
-            </div>
-
-            <div class="dictation-box" id="vcTrainerBox"></div>
           </div>
+        </div>
 
+        <!-- SUB-PAGE 3: AI Verb Bank Expansion & Management -->
+        <div id="verbSub-ai" class="subpage-pane" style="display:none;">
+          <div class="card">
+            <h3 class="section-title cute-font" style="font-size:17px;margin-bottom:10px;">🪄 AI 扩充变形动词库</h3>
+            <p style="font-size:12.5px;color:var(--cocoa-light);margin:0 0 14px;line-height:1.6;">
+              自由选择新增数量与方向，AI 会自动生成不重复的新动词及全部 9 种变形，立即加入练习队列。
+            </p>
+            <div class="form-group">
+              <label class="form-label">生成方向 / 难度</label>
+              <select id="vcAiGenLevel" style="width:100%;">
+                <option value="N5~N4 实用高频动词（含Ⅰ/Ⅱ/Ⅲ类混合）">🔥 N5~N4 实用高频混合</option>
+                <option value="最容易混淆Ⅰ类和Ⅱ类的陷阱动词（如帰る/切る/知る/走る/滑る/借りる/降りる等）">⚡ 易混Ⅰ/Ⅱ类陷阱动词</option>
+                <option value="N4 进阶核心动词（大家的日语下册高频）">🚀 N4 进阶动词（下册）</option>
+                <option value="日本日常生活与口语高频动词">☕ 日常生活高频动词</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <label class="form-label" style="margin:0;">新增动词数量（1~30 个）</label>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('vcAiGenCount').value=5">5词</button>
+                  <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('vcAiGenCount').value=10">10词</button>
+                  <button type="button" class="chip" style="padding:3px 9px;font-size:11px;" onclick="document.getElementById('vcAiGenCount').value=20">20词</button>
+                </div>
+              </div>
+              <input type="number" id="vcAiGenCount" min="1" max="30" value="8" style="text-align:center;" />
+            </div>
+            <button type="button" class="btn-pink" id="btnAiGenVerbs" style="width:100%;min-height:44px;margin-top:4px;" onclick="aiGenerateVerbConjBank()">✨ 开始 AI 生成新动词</button>
+
+            <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border-pink);">
+              <button type="button" class="btn-outline" style="width:100%;min-height:42px;" onclick="openVcBankModal()">📋 打开词库管理（搜索 / 删除多余单词）</button>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- TAB 4: SPELLING & DICTATION (NEW!) -->
       <section id="tab-dictation" style="display:none;">
-        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">✍️ 拼写与听写特训</span><span style="width:46px;"></span></div>
-        <div class="card">
-          <div class="washi-tape"></div>
-          <div class="section-head">
-            <h2 class="section-title cute-font">✍️ 拼写 & 听写特训营</h2>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn-pink" id="dictModeListenBtn" onclick="setDictationMode('listen')">🎧 听音听写模式</button>
-              <button class="btn-soft" id="dictModeSpellBtn" onclick="setDictationMode('spell')">👀 看中文拼写模式</button>
+        <div class="app-sub-bar">
+          <button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button>
+          <span class="app-sub-title cute-font">听写特训</span>
+          <span style="width:52px;"></span>
+        </div>
+
+        <!-- Native iOS Segmented Tab Bar (2 Dedicated Screens) -->
+        <div class="ios-seg-bar">
+          <button type="button" class="ios-seg-btn active" id="dictSegBtn-run" onclick="switchAppSubPage('dict','run')">✍️ 开始听写</button>
+          <button type="button" class="ios-seg-btn" id="dictSegBtn-err" onclick="switchAppSubPage('dict','err')">📕 纠错存档</button>
+        </div>
+
+        <!-- SUB-PAGE 1: Focused Dictation -->
+        <div id="dictSub-run" class="subpage-pane">
+          <div class="card">
+            <div class="ios-seg-bar compact">
+              <button type="button" class="ios-seg-btn active" id="dictModeListenBtn" onclick="setDictationMode('listen')">🎧 听音听写</button>
+              <button type="button" class="ios-seg-btn" id="dictModeSpellBtn" onclick="setDictationMode('spell')">👀 看中文拼写</button>
             </div>
-          </div>
-          <p style="font-size:13px;color:var(--cocoa-light);margin-top:0;">
-            专门针对「看得懂但听力弱、易写错假名」设计！支持输入<strong>平假名读音</strong>或<strong>日语汉字写法</strong>，自动逐字核对并播报发音～
-          </p>
 
-          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;">
-            <select id="dictPoolSelect" style="width:auto;" onchange="resetDictationDeck()">
-              <option value="ALL">全部生词本单词</option>
-              <option value="AI_CHAT">📒 仅练「AI聊天专属词本」</option>
-              <option value="UNMASTERED">仅练习「🌱 背诵中」单词</option>
-              <option value="SENTENCE">例句整句听写挑战</option>
-            </select>
-            <span class="sync-pill" id="dictStatsPill">进度 1 / 1 · 答对 0</span>
-          </div>
+            <div class="ios-toolbar-row">
+              <select id="dictPoolSelect" style="flex:1;" onchange="resetDictationDeck()">
+                <option value="ALL">全部生词本单词</option>
+                <option value="AI_CHAT">📒 仅练「AI聊天专属词本」</option>
+                <option value="UNMASTERED">仅练习「🌱 背诵中」单词</option>
+                <option value="SENTENCE">例句整句听写挑战</option>
+              </select>
+            </div>
 
-          <div class="dictation-box" id="dictationCardBox">
-            <!-- Rendered by JS -->
-          </div>
+            <div style="text-align:center;margin-bottom:12px;">
+              <span class="sync-pill" id="dictStatsPill">进度 1 / 1 · 答对 0</span>
+            </div>
 
-          <!-- Detailed Dictation Error Archive -->
-          <div style="margin-top:18px;border-top:2px dashed var(--border-pink);padding-top:14px;">
-            <div class="section-head">
-              <h3 class="section-title cute-font" style="font-size:17px;">🔍 历史听写/拼写纠错存档（逐字对比 & 自动进Anki重练）</h3>
-              <button class="chip" onclick="clearErrorLogs('dictation')">清空听写错题日志</button>
+            <div class="dictation-box" id="dictationCardBox"></div>
+          </div>
+        </div>
+
+        <!-- SUB-PAGE 2: Dictation Error Archive -->
+        <div id="dictSub-err" class="subpage-pane" style="display:none;">
+          <div class="card">
+            <div class="section-head" style="margin-bottom:12px !important;">
+              <h3 class="section-title cute-font" style="font-size:16px;">🔍 历史听写纠错存档</h3>
+              <button class="chip" style="color:#D9385A;" onclick="clearErrorLogs('dictation')">清空日志</button>
             </div>
             <div id="dictationErrorArchive"></div>
           </div>
@@ -4656,77 +5287,100 @@
 
       <!-- TAB 5: PRACTICE QUIZ BANK (UPGRADED WITH TODAY STATS, PRACTICED HISTORY & AI GENERATOR) -->
       <section id="tab-practice" style="display:none;">
-        <div class="app-sub-bar"><button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button><span class="app-sub-title cute-font">📝 20课进阶题库</span><span style="width:46px;"></span></div>
-        <div class="card">
-          <div class="washi-tape"></div>
-          <div class="section-head">
-            <h2 class="section-title cute-font">📝 N5 综合练习题库</h2>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <span class="sync-pill" style="background:#FFF0F6;border-color:#FFB8D2;">
-                ☀️ 今日已练 <strong id="todayPracticedNum" style="color:var(--pink-deep);">0</strong> 题
-              </span>
-              <span class="sync-pill" style="background:#E8F8F2;border-color:#9EE0C8;">
-                ✅ 累计已练 <strong id="totalPracticedNum" style="color:var(--mint-text);">0</strong> 题
-              </span>
+        <div class="app-sub-bar">
+          <button class="app-back-btn" onclick="switchTab('home')">‹ 桌面</button>
+          <span class="app-sub-title cute-font">进阶题库</span>
+          <button class="app-nav-action-btn" onclick="openEditQuizModal('')">＋ 编题</button>
+        </div>
+
+        <!-- Native iOS Segmented Tab Bar (3 Dedicated Screens) -->
+        <div class="ios-seg-bar">
+          <button type="button" class="ios-seg-btn active" id="pracSegBtn-quiz" onclick="switchAppSubPage('prac','quiz')">📝 刷题</button>
+          <button type="button" class="ios-seg-btn" id="pracSegBtn-ai" onclick="switchAppSubPage('prac','ai')">🪄 AI 出题</button>
+          <button type="button" class="ios-seg-btn" id="pracSegBtn-err" onclick="switchAppSubPage('prac','err')">📕 错题档案</button>
+        </div>
+
+        <!-- SUB-PAGE 1: Focused Quiz Screen -->
+        <div id="pracSub-quiz" class="subpage-pane">
+          <div class="ios-stat-strip">
+            <div class="ios-stat-card">
+              <span class="ios-stat-card-lbl">☀️ 今日已练</span>
+              <span class="ios-stat-card-val" id="todayPracticedNum">0</span>
+            </div>
+            <div class="ios-stat-card">
+              <span class="ios-stat-card-lbl">✅ 累计已练</span>
+              <span class="ios-stat-card-val" id="totalPracticedNum" style="color:var(--mint-text);">0</span>
             </div>
           </div>
 
-          <!-- Category & History Tabs -->
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-            <button class="btn-pink" id="qTabUnpracticed" onclick="setQuizCategory('UNPRACTICED')">🆕 待刷题库 (<span id="unpracticedCount">0</span>)</button>
-            <button class="btn-soft" id="qTabPracticed" onclick="setQuizCategory('PRACTICED')">📜 已出题库 (<span id="practicedCount">0</span>)</button>
-            <button class="btn-soft" id="qTabParticle" onclick="setQuizCategory('助词专项')">🎯 助词新题</button>
-            <button class="btn-soft" id="qTabMasu" onclick="setQuizCategory('动词变形与句型')">🔄 动词句型新题</button>
-            <button class="btn-soft" id="qTabPlain" onclick="setQuizCategory('普通形与简体')">💬 普通形新题</button>
-            <button class="btn-soft" id="qTabWrong" onclick="setQuizCategory('WRONG')">📕 错题本 (<span id="wrongCount">0</span>)</button>
-
+          <!-- Single-Row Sleek Horizontal Category Pills -->
+          <div class="ios-scroll-pills">
+            <button class="btn-pink" id="qTabUnpracticed" onclick="setQuizCategory('UNPRACTICED')">🆕 待刷 (<span id="unpracticedCount">0</span>)</button>
+            <button class="btn-soft" id="qTabPracticed" onclick="setQuizCategory('PRACTICED')">📜 已出 (<span id="practicedCount">0</span>)</button>
+            <button class="btn-soft" id="qTabParticle" onclick="setQuizCategory('助词专项')">🎯 助词</button>
+            <button class="btn-soft" id="qTabMasu" onclick="setQuizCategory('动词变形与句型')">🔄 动词句型</button>
+            <button class="btn-soft" id="qTabPlain" onclick="setQuizCategory('普通形与简体')">💬 普通形</button>
+            <button class="btn-soft" id="qTabWrong" onclick="setQuizCategory('WRONG')">📕 错题 (<span id="wrongCount">0</span>)</button>
           </div>
 
-          <!-- AI Adaptive Difficulty Quiz Generator Box -->
-          <div style="background:#F8F4FF;border:1.5px dashed #C4A5FF;border-radius:18px;padding:12px 14px;margin-bottom:14px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-              <strong style="font-size:13px;color:var(--lavender-text);">✨ AI 智能进阶出题机（已同步第20课进度）</strong>
-              <span class="tag tag-mint" id="adaptiveDifficultyBadge">📈 当前难度：进阶实战（20课+）</span>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px;">
+              <span style="font-size:12.5px;font-weight:700;color:var(--pink-deep);" id="quizProgressLabel">第 1 题 · 连对 0 题 🔥</span>
+              <span style="font-size:11.5px;color:var(--cocoa-light);" id="quizItemStatusTag"></span>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <select id="aiQuizDifficulty" style="width:auto;padding:7px 12px;font-size:14px !important;">
+
+            <div id="quizMainBox"></div>
+
+            <div id="quizNavBar" class="ios-action-bar">
+              <button class="btn-outline" onclick="prevQuizQuestion()">⬅️ 上一题</button>
+              <button class="btn-pink" onclick="nextQuizQuestion()">下一题 ➡️</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PAGE 2: Dedicated AI Quiz Generator -->
+        <div id="pracSub-ai" class="subpage-pane" style="display:none;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+              <h3 class="section-title cute-font" style="font-size:17px;">✨ AI 智能进阶出题</h3>
+              <span class="tag tag-mint" id="adaptiveDifficultyBadge">📈 进阶实战</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">难度档位</label>
+              <select id="aiQuizDifficulty" style="width:100%;">
                 <option value="AUTO">🤖 智能自适应（根据历史正确率自动加难）</option>
                 <option value="L15_20">🔥 第15~20课进阶（普通形/て形/ない形/句型）</option>
                 <option value="N5_HARD">⚡ N5高难陷阱 & 复合长句辨析</option>
                 <option value="N4_BRIDGE">🚀 N4 衔接挑战（可能/意向/条件/授受）</option>
               </select>
-              <select id="aiQuizFocus" style="width:auto;padding:7px 12px;font-size:14px !important;">
+            </div>
+            <div class="form-group">
+              <label class="form-label">考察专项</label>
+              <select id="aiQuizFocus" style="width:100%;">
                 <option value="第14~20课综合语法与普通形转换">第14~20课综合 & 普通形</option>
                 <option value="易混助词（に/で/を/が/へ/と/から/まで）语境辨析">易混助词高阶语境辨析</option>
                 <option value="动词ます形与て形/ない形/辞書形/た形复合句">动词多形态复合句实战</option>
                 <option value="大家的日语15~25课中后段核心词汇与句型">大家的日语15~25课中后段</option>
               </select>
-              <input type="text" id="aiQuizCustomTopic" style="flex:1;min-width:160px;padding:7px 12px;font-size:14px !important;" placeholder="自定义想练的难点（选填）..." />
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn-lavender" onclick="aiGeneratePracticeSet()" id="btnAiGenQuiz">🪄 AI 生成 5 道进阶题</button>
-                <button class="btn-outline" style="padding:7px 12px;font-size:13px;" onclick="openEditQuizModal('')">＋ 手动编题</button>
-              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">自定义考点（选填）</label>
+              <input type="text" id="aiQuizCustomTopic" placeholder="例：专门考 に 和 で 的区分..." />
+            </div>
+            <button class="btn-pink" style="width:100%;min-height:44px;margin-top:4px;" onclick="aiGeneratePracticeSet()" id="btnAiGenQuiz">🪄 AI 生成 5 道进阶题</button>
+
+            <div style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--border-pink);">
+              <button class="btn-outline" style="width:100%;min-height:42px;" onclick="openEditQuizModal('')">＋ 手动编写一道自定义题目</button>
             </div>
           </div>
+        </div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-            <span style="font-size:13px;font-weight:700;color:var(--pink-deep);" id="quizProgressLabel">第 1 题 · 连对 0 题 🔥</span>
-            <span style="font-size:12px;color:var(--cocoa-light);" id="quizItemStatusTag"></span>
-          </div>
-
-          <!-- Main Quiz Card or Practiced History List -->
-          <div id="quizMainBox" style="background:#FFF8FB;border:1.5px dashed var(--pink-main);border-radius:20px;padding:18px;"></div>
-
-          <div id="quizNavBar" style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <button class="btn-outline" onclick="prevQuizQuestion()">⬅️ 上一题</button>
-            <button class="btn-pink" onclick="nextQuizQuestion()">下一题 ➡️</button>
-          </div>
-
-          <!-- Detailed Quiz Mistake Archive -->
-          <div style="margin-top:18px;border-top:2px dashed var(--border-pink);padding-top:14px;">
-            <div class="section-head">
-              <h3 class="section-title cute-font" style="font-size:17px;">📋 练习题错因纠错存档（记录每次选错项与解析）</h3>
-              <button class="chip" onclick="clearErrorLogs('quiz')">清空做题纠错日志</button>
+        <!-- SUB-PAGE 3: Dedicated Mistake Archive -->
+        <div id="pracSub-err" class="subpage-pane" style="display:none;">
+          <div class="card">
+            <div class="section-head" style="margin-bottom:12px !important;">
+              <h3 class="section-title cute-font" style="font-size:16px;">📋 练习题错因纠错存档</h3>
+              <button class="chip" style="color:#D9385A;" onclick="clearErrorLogs('quiz')">清空日志</button>
             </div>
             <div id="quizErrorArchive"></div>
           </div>
@@ -4958,6 +5612,7 @@
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button class="btn-mint" style="padding:6px 11px;font-size:12px;" onclick="syncAllAiVocabsToMainAnki()">🔄 同步到Anki</button>
               <button class="btn-pink" style="padding:6px 11px;font-size:12px;" onclick="openAddAiVocabModal()">＋ 手动记词</button>
+              <button class="btn-outline" style="padding:6px 11px;font-size:12px;color:#D9385A;" onclick="clearAllAiVocabs()">🗑️ 一键清空</button>
             </div>
           </div>
           <p style="font-size:12.5px;color:var(--cocoa-light);margin-top:0;line-height:1.5;">
@@ -5405,7 +6060,7 @@
         <button type="button" class="chip" style="padding:3px 9px;" onclick="closeModal('homeBgModal')">✕</button>
       </div>
       <p style="font-size:12px;color:var(--cocoa-light);margin-top:0;">
-        上传手机相册壁纸，或一键切换高颜值 iOS 渐变桌面背景（仅作用于桌面，不影响阅读页清晰度）～
+        上传手机相册壁纸，或一键切换高颜值 iOS 渐变背景（桌面与所有学习板块同步生效，搭配毛玻璃卡片清晰通透）～
       </p>
       <div class="form-group">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -5469,6 +6124,36 @@
     </div>
   </div>
 
+
+
+  <!-- MODAL: Verb Conjugation Bank Manager (Search & Delete Excess Verbs) -->
+  <div class="modal-backdrop" id="vcBankModal" onclick="if(event.target===this) closeModal('vcBankModal')">
+    <div class="modal-box" style="max-width:500px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 class="cute-font" style="color:var(--pink-deep);margin:0;">📋 变形动词库管理（共 <span id="vcModalTotalCnt">0</span> 个）</h3>
+        <button type="button" class="chip" style="padding:3px 9px;" onclick="closeModal('vcBankModal')">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+        <input type="text" id="vcBankSearch" style="flex:1;min-width:140px;padding:7px 12px;font-size:14px !important;" placeholder="🔍 搜索动词、假名或中文..." oninput="renderVcBankModal()" />
+        <select id="vcBankGroupFilter" style="width:auto;padding:7px 10px;font-size:13.5px !important;" onchange="renderVcBankModal()">
+          <option value="ALL">全部分类</option>
+          <option value="AI">✨ 仅看 AI 新增</option>
+          <option value="1">第Ⅰ类（五段）</option>
+          <option value="2">第Ⅱ类（一段）</option>
+          <option value="3">第Ⅲ类（カ/サ变）</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="chip" style="padding:4px 9px;font-size:11.5px;" onclick="toggleSelectAllVcBank(true)">☑️ 全选</button>
+          <button type="button" class="chip" style="padding:4px 9px;font-size:11.5px;" onclick="toggleSelectAllVcBank(false)">取消</button>
+          <button type="button" class="btn-outline" style="padding:4px 10px;font-size:11.5px;color:#D9385A;" onclick="deleteSelectedVcBankVerbs()">🗑️ 删除选中</button>
+        </div>
+        <button type="button" class="chip" style="padding:4px 9px;font-size:11.5px;" onclick="restoreDefaultVcBank()">🔄 恢复默认词库</button>
+      </div>
+      <div id="vcBankListWrap" style="max-height:52vh;overflow-y:auto;"></div>
+    </div>
+  </div>
 
   <!-- MODAL: Character / Group Multi-Slot Archive Manager -->
   <div class="modal-backdrop" id="chatArchiveModal" onclick="if(event.target===this) closeModal('chatArchiveModal')">
@@ -6651,12 +7336,36 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     }
 
 
+
+    // Multi-Page App Sub-View Switcher (iOS Segmented Navigation)
+    function switchAppSubPage(app, sub) {
+      const map = {
+        vocab: ['srs', 'list'],
+        verb: ['train', 'table', 'ai'],
+        dict: ['run', 'err'],
+        prac: ['quiz', 'ai', 'err']
+      };
+      const pages = map[app];
+      if (!pages) return;
+      pages.forEach(p => {
+        const el = document.getElementById(app + 'Sub-' + p);
+        const btn = document.getElementById(app + 'SegBtn-' + p);
+        if (el) el.style.display = (p === sub) ? 'block' : 'none';
+        if (btn) btn.classList.toggle('active', p === sub);
+      });
+      if (app === 'vocab' && sub === 'srs') renderAnkiSrsBox();
+      if (app === 'vocab' && sub === 'list') renderVocab();
+      if (app === 'verb' && sub === 'train') renderVcQuestion();
+      if (app === 'dict' && sub === 'err') renderErrorArchives();
+      if (app === 'prac' && sub === 'err') renderErrorArchives();
+    }
+
     function switchVtGroup(mode) {
       document.getElementById('vt-g1-wrap').style.display = (mode === 'g1' || mode === 'all') ? 'block' : 'none';
       document.getElementById('vt-g23-wrap').style.display = (mode === 'g23' || mode === 'all') ? 'block' : 'none';
-      document.getElementById('vtBtn1').className = mode === 'g1' ? 'btn-pink' : 'btn-soft';
-      document.getElementById('vtBtn2').className = mode === 'g23' ? 'btn-pink' : 'btn-soft';
-      document.getElementById('vtBtnAll').className = mode === 'all' ? 'btn-pink' : 'btn-soft';
+      document.getElementById('vtBtn1').classList.toggle('active', mode === 'g1');
+      document.getElementById('vtBtn2').classList.toggle('active', mode === 'g23');
+      document.getElementById('vtBtnAll').classList.toggle('active', mode === 'all');
     }
 
 
@@ -6673,8 +7382,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
     function setVcMode(m) {
       vcMode = m;
-      document.getElementById('vcModeInputBtn').className = m === 'input' ? 'btn-pink' : 'btn-soft';
-      document.getElementById('vcModeChoiceBtn').className = m === 'choice' ? 'btn-pink' : 'btn-soft';
+      document.getElementById('vcModeInputBtn').classList.toggle('active', m === 'input');
+      document.getElementById('vcModeChoiceBtn').classList.toggle('active', m === 'choice');
       renderVcQuestion();
     }
 
@@ -6686,79 +7395,233 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       });
     }
 
+    function getVerbConjBank() {
+      if (!Array.isArray(state.verbConjBank)) {
+        state.verbConjBank = JSON.parse(JSON.stringify(VERB_CONJ_BANK));
+      }
+      return state.verbConjBank;
+    }
+
+    // Generate 3 realistic SAME-FORM distractors (all share the exact target grammatical ending!)
+    function generatePlausibleVerbDistractors(verb, targetForm, correctAns) {
+      const stem = String(verb.masu || '').replace(/ます$/, '');
+      const base = stem.length > 1 ? stem.slice(0, -1) : stem;
+      const last = stem.slice(-1);
+
+      const iToA = { 'い':'わ','き':'か','ぎ':'が','し':'さ','ち':'た','に':'な','び':'ば','み':'ま','り':'ら' };
+      const iToU = { 'い':'う','き':'く','ぎ':'ぐ','し':'す','ち':'つ','に':'ぬ','び':'ぶ','み':'む','り':'る' };
+      const iToE = { 'い':'え','き':'け','ぎ':'げ','し':'せ','ち':'て','に':'ね','び':'べ','み':'め','り':'れ' };
+      const iToO = { 'い':'お','き':'こ','ぎ':'ご','し':'そ','ち':'と','に':'の','び':'ぼ','み':'も','り':'ろ' };
+
+      const aCh = iToA[last] || 'ら';
+      const uCh = iToU[last] || 'る';
+      const eCh = iToE[last] || 'れ';
+      const oCh = iToO[last] || 'ろ';
+
+      const isKuru = verb.masu.endsWith('来ます') || verb.masu === 'きます';
+      const isSuru = verb.masu.endsWith('します') && verb.g === '3';
+      const suruPrefix = isSuru ? verb.masu.slice(0, -3) : '';
+      const kuruPrefix = isKuru ? verb.masu.slice(0, -3) : '';
+
+      let cands = [];
+      if (targetForm === 'て形') {
+        if (isKuru) {
+          cands = [kuruPrefix + '来って', kuruPrefix + '来いて', kuruPrefix + 'こて', kuruPrefix + '来んで'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'しって', suruPrefix + 'すて', suruPrefix + 'しんで', suruPrefix + 'しいて'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'て', base + 'って', base + 'いて', base + 'いで', base + 'んで', base + 'して'];
+        } else {
+          cands = [stem + 'って', stem + 'いて', stem + 'んで', base + 'って', base + 'いて', stem + 'で'];
+        }
+      } else if (targetForm === 'た形') {
+        if (isKuru) {
+          cands = [kuruPrefix + '来った', kuruPrefix + '来いた', kuruPrefix + 'こた', kuruPrefix + '来んだ'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'しった', suruPrefix + 'すた', suruPrefix + 'しんだ', suruPrefix + 'しいた'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'た', base + 'った', base + 'いた', base + 'いだ', base + 'んだ', base + 'した'];
+        } else {
+          cands = [stem + 'った', stem + 'いた', stem + 'んだ', base + 'った', base + 'いた', stem + 'だ'];
+        }
+      } else if (targetForm === 'ない形') {
+        if (verb.masu === '有ります') {
+          cands = ['有らない', '有りない', 'あらない', 'ありない'];
+        } else if (isKuru) {
+          cands = [kuruPrefix + '来らない', kuruPrefix + 'きない', kuruPrefix + 'くない', kuruPrefix + '来わない'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'すない', suruPrefix + 'さない', suruPrefix + 'しらない', suruPrefix + 'せない'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'ない', base + uCh + 'ない', base + eCh + 'ない', base + 'わない', base + 'らない', base + 'かない'];
+        } else {
+          cands = [stem + 'らない', base + aCh + 'ない', stem + 'わない', base + 'らない', base + 'ない'];
+        }
+      } else if (targetForm === 'なかった形') {
+        if (verb.masu === '有ります') {
+          cands = ['有らなかった', '有りなかった', 'あらなかった', 'ありなかった'];
+        } else if (isKuru) {
+          cands = [kuruPrefix + '来らなかった', kuruPrefix + 'きなかった', kuruPrefix + 'くなかった', kuruPrefix + '来わなかった'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'すなかった', suruPrefix + 'さなかった', suruPrefix + 'しらなかった', suruPrefix + 'せなかった'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'なかった', base + uCh + 'なかった', base + eCh + 'なかった', base + 'わなかった', base + 'らなかった'];
+        } else {
+          cands = [stem + 'らなかった', base + aCh + 'なかった', stem + 'わなかった', base + 'らなかった', base + 'なかった'];
+        }
+      } else if (targetForm === '辞書形') {
+        if (isKuru) {
+          cands = [kuruPrefix + '来く', kuruPrefix + '来す', kuruPrefix + 'きる', kuruPrefix + 'こる'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'しる', suruPrefix + 'す', suruPrefix + 'さる', suruPrefix + 'せる'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'る', base + 'る', base + 'く', base + 'す', base + 'う', base + 'つ', base + 'む'];
+        } else {
+          cands = [base + uCh, stem + 'う', stem + 'く', stem + 'す', base + 'く', base + 'う'];
+        }
+      } else if (targetForm === '可能形') {
+        if (isKuru) {
+          cands = [kuruPrefix + '来ける', kuruPrefix + 'きられる', kuruPrefix + 'くられる', kuruPrefix + '来せる'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'しられる', suruPrefix + 'しれる', suruPrefix + 'すれる', suruPrefix + 'しえる'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'られる', base + aCh + 'れる', base + eCh + 'られる', stem + 'れる', base + 'える'];
+        } else {
+          cands = [stem + 'える', stem + 'ける', base + eCh + 'る', stem + 'せる', base + 'られる'];
+        }
+      } else if (targetForm === '意向形') {
+        if (isKuru) {
+          cands = [kuruPrefix + 'きよう', kuruPrefix + 'くよう', kuruPrefix + '来ろう', kuruPrefix + '来おう'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'すよう', suruPrefix + 'そう', suruPrefix + 'しろう', suruPrefix + 'さよう'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'よう', base + aCh + 'う', base + uCh + 'う', base + eCh + 'よう', base + 'ろう', base + 'おう'];
+        } else {
+          cands = [stem + 'ろう', stem + 'おう', base + oCh + 'う', stem + 'こう', base + 'よう'];
+        }
+      } else if (targetForm === '受身形') {
+        if (isKuru) {
+          cands = [kuruPrefix + 'きられる', kuruPrefix + 'くられる', kuruPrefix + '来れる', kuruPrefix + '来われる'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'しられる', suruPrefix + 'すられる', suruPrefix + 'しれる', suruPrefix + 'せられる'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'られる', base + eCh + 'れる', base + uCh + 'れる', base + 'われる', base + 'られる', base + 'かれる'];
+        } else {
+          cands = [stem + 'れる', stem + 'われる', base + aCh + 'れる', stem + 'かれる', base + 'られる'];
+        }
+      } else if (targetForm === '使役形') {
+        if (isKuru) {
+          cands = [kuruPrefix + 'きさせる', kuruPrefix + 'くさせる', kuruPrefix + '来せる', kuruPrefix + '来わせる'];
+        } else if (isSuru) {
+          cands = [suruPrefix + 'しさせる', suruPrefix + 'すさせる', suruPrefix + 'しせる', suruPrefix + 'せさせる'];
+        } else if (verb.g === '1') {
+          cands = [stem + 'させる', base + eCh + 'せる', base + uCh + 'せる', base + 'わせる', base + 'らせる', base + 'かせる'];
+        } else {
+          cands = [stem + 'せる', stem + 'わせる', base + aCh + 'せる', stem + 'かせる', base + 'させる'];
+        }
+      }
+
+      const unique = [];
+      for (const c of cands) {
+        if (c && c !== correctAns && !unique.includes(c)) unique.push(c);
+      }
+      return unique.sort(() => Math.random() - 0.5).slice(0, 3);
+    }
+
     function nextVcQuestion() {
+      const bank = getVerbConjBank();
+      const countEl = document.getElementById('vcTotalBankCount');
+      if (countEl) countEl.textContent = bank.length;
+      if (!bank.length) {
+        vcCurrent = null;
+        renderVcQuestion();
+        return;
+      }
       const selForm = document.getElementById('vcTargetFormSelect')?.value || 'ALL';
       const allForms = ['ない形', 'なかった形', 'て形', 'た形', '辞書形', '可能形', '意向形', '受身形', '使役形'];
       const targetForm = selForm === 'ALL' ? allForms[Math.floor(Math.random() * allForms.length)] : selForm;
-      const verb = VERB_CONJ_BANK[Math.floor(Math.random() * VERB_CONJ_BANK.length)];
+      const verb = bank[Math.floor(Math.random() * bank.length)];
       vcCurrent = { verb, targetForm };
       vcSelectedGroup = null;
       renderVcQuestion();
     }
 
+    function deleteCurrentVcVerb() {
+      if (!vcCurrent || !vcCurrent.verb) return;
+      const targetMasu = vcCurrent.verb.masu;
+      const bank = getVerbConjBank();
+      if (bank.length <= 1) return showToast('词库至少保留 1 个动词哦～');
+      state.verbConjBank = bank.filter(v => v.masu !== targetMasu);
+      persistState();
+      showToast(`🗑️ 已将「${targetMasu}」从变形词库中删除`);
+      nextVcQuestion();
+    }
+
     function renderVcQuestion() {
       const box = document.getElementById('vcTrainerBox');
       if (!box) return;
+      const bank = getVerbConjBank();
       const countEl = document.getElementById('vcTotalBankCount');
-      if (countEl) countEl.textContent = VERB_CONJ_BANK.length;
-      if (!vcCurrent) return nextVcQuestion();
+      if (countEl) countEl.textContent = bank.length;
+      if (!bank.length) {
+        box.innerHTML = `<div style="text-align:center;padding:16px;"><p style="color:var(--cocoa-light);">变形词库目前为空～</p><button class="btn-pink" onclick="restoreDefaultVcBank()">🔄 恢复默认词库</button></div>`;
+        return;
+      }
+      if (!vcCurrent || !bank.some(v => v.masu === vcCurrent.verb.masu)) return nextVcQuestion();
 
       const { verb, targetForm } = vcCurrent;
       const [kanjiAns, kanaAns] = verb.f[targetForm];
       document.getElementById('vcStatsPill').textContent = `连对 ${vcStreak} 题 🔥 · 累计答对 ${vcTotalRight} 题`;
 
       const groupPickerHtml = `
-        <div style="margin-bottom:14px;">
-          <div style="font-size:12.5px;font-weight:700;color:var(--cocoa);margin-bottom:6px;">第一步：先判断它是第几类动词？</div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button type="button" id="vcGrpBtn1" class="${vcSelectedGroup==='1'?'btn-pink':'btn-outline'}" style="padding:7px 14px;font-size:13px;" onclick="selectVcGroup('1')">第Ⅰ类（五段）</button>
-            <button type="button" id="vcGrpBtn2" class="${vcSelectedGroup==='2'?'btn-pink':'btn-outline'}" style="padding:7px 14px;font-size:13px;" onclick="selectVcGroup('2')">第Ⅱ类（一段）</button>
-            <button type="button" id="vcGrpBtn3" class="${vcSelectedGroup==='3'?'btn-pink':'btn-outline'}" style="padding:7px 14px;font-size:13px;" onclick="selectVcGroup('3')">第Ⅲ类（カ/サ变）</button>
+        <div style="margin-bottom:18px;">
+          <div style="font-size:12.5px;font-weight:700;color:var(--cocoa-light);margin-bottom:8px;">1. 先判断它是第几类动词</div>
+          <div class="ios-grid-3">
+            <button type="button" id="vcGrpBtn1" class="${vcSelectedGroup==='1'?'btn-pink':'btn-outline'}" onclick="selectVcGroup('1')">Ⅰ类 五段</button>
+            <button type="button" id="vcGrpBtn2" class="${vcSelectedGroup==='2'?'btn-pink':'btn-outline'}" onclick="selectVcGroup('2')">Ⅱ类 一段</button>
+            <button type="button" id="vcGrpBtn3" class="${vcSelectedGroup==='3'?'btn-pink':'btn-outline'}" onclick="selectVcGroup('3')">Ⅲ类 变格</button>
+          </div>
+        </div>
+      `;
+
+      const verbHeaderHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;">
+          <span class="tag tag-lemon">目标活用形：${esc(targetForm)}</span>
+          <button type="button" class="chip" style="padding:3px 9px;font-size:11px;color:#D9385A;" onclick="deleteCurrentVcVerb()" title="从变形词库删除这个词">🗑️ 移出词库</button>
+        </div>
+        <div style="text-align:center;margin-bottom:14px;">
+          <div style="font-size:26px;font-weight:700;color:var(--cocoa);margin:6px 0 4px;">
+            ${esc(verb.masu)} <span style="font-size:14.5px;color:var(--pink-deep);">（${esc(verb.kanaMasu)} · ${esc(verb.cn)}）</span>
+            <button class="chip" style="padding:3px 9px;" onclick="speakJp('${escAttr(verb.kanaMasu)}')">🔊</button>
           </div>
         </div>
       `;
 
       if (vcMode === 'input') {
         box.innerHTML = `
-          <div style="text-align:center;margin-bottom:12px;">
-            <span class="tag tag-lemon">目标活用形：${esc(targetForm)}</span>
-            <div style="font-size:27px;font-weight:700;color:var(--cocoa);margin:10px 0 4px;">
-              ${esc(verb.masu)} <span style="font-size:15px;color:var(--pink-deep);">（${esc(verb.kanaMasu)} · ${esc(verb.cn)}）</span>
-              <button class="chip" style="padding:3px 9px;" onclick="speakJp('${escAttr(verb.kanaMasu)}')">🔊</button>
-            </div>
-          </div>
+          ${verbHeaderHtml}
           ${groupPickerHtml}
           <div class="form-group">
-            <div style="font-size:12.5px;font-weight:700;color:var(--cocoa);margin-bottom:6px;text-align:center;">第二步：写出它的 <strong>${esc(targetForm)}</strong>（汉字或平假名均可）：</div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--cocoa);margin-bottom:8px;text-align:center;">第二步：写出它的 <strong>${esc(targetForm)}</strong>（汉字或平假名均可）：</div>
             <input type="text" id="vcInput" placeholder="输入变形后的日语（如：${escAttr(kanaAns[0])}...）" onkeydown="if(event.key==='Enter') checkVcInput()" autocomplete="off" />
           </div>
-          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-            <button class="btn-pink" onclick="checkVcInput()">✅ 提交核对</button>
-            <button class="btn-soft" onclick="revealVcAnswer()">👀 看答案与分类解析</button>
-            <button class="btn-outline" onclick="nextVcQuestion()">换一题 ➡️</button>
+          <div class="ios-trainer-actions">
+            <button class="btn-pink ios-primary-full" onclick="checkVcInput()">✅ 提交核对</button>
+            <div class="ios-sub-pair">
+              <button class="btn-soft" onclick="revealVcAnswer()">👀 看答案</button>
+              <button class="btn-outline" onclick="nextVcQuestion()">换一题 ➡️</button>
+            </div>
           </div>
           <div id="vcFeedback" style="display:none;margin-top:14px;background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--border-pink);font-size:13.5px;line-height:1.6;"></div>
         `;
         setTimeout(() => document.getElementById('vcInput')?.focus(), 80);
       } else {
-        const otherForms = Object.entries(verb.f)
-          .filter(([f]) => f !== targetForm)
-          .map(([, val]) => val[0])
-          .filter((v, idx, arr) => v !== kanjiAns && arr.indexOf(v) === idx)
-          .sort(() => Math.random() - 0.5)
-          .slice(0, 3);
-        const options = [kanjiAns, ...otherForms].sort(() => Math.random() - 0.5);
+        const distractors = generatePlausibleVerbDistractors(verb, targetForm, kanjiAns);
+        const options = [kanjiAns, ...distractors].sort(() => Math.random() - 0.5);
 
         box.innerHTML = `
-          <div style="text-align:center;margin-bottom:12px;">
-            <span class="tag tag-lemon">目标活用形：${esc(targetForm)}</span>
-            <div style="font-size:26px;font-weight:700;color:var(--cocoa);margin:10px 0 4px;">
-              ${esc(verb.masu)} <span style="font-size:15px;color:var(--pink-deep);">（${esc(verb.cn)}）</span>
-              <button class="chip" style="padding:3px 9px;" onclick="speakJp('${escAttr(verb.kanaMasu)}')">🔊</button>
-            </div>
-          </div>
+          ${verbHeaderHtml}
           ${groupPickerHtml}
-          <div style="font-size:12.5px;font-weight:700;color:var(--cocoa);margin-bottom:8px;text-align:center;">第二步：选出正确的 <strong>${esc(targetForm)}</strong>：</div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--cocoa);margin-bottom:10px;text-align:center;">第二步：选出正确的 <strong>${esc(targetForm)}</strong>（全部为同形态干扰项）：</div>
           <div id="vcChoicesWrap">
             ${options.map(opt => `
               <button class="quiz-option" onclick="checkVcChoice(this, '${escAttr(opt)}')">
@@ -6772,6 +7635,185 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
           <div id="vcFeedback" style="display:none;margin-top:12px;background:#fff;border-radius:14px;padding:12px 14px;border:1.5px solid var(--border-pink);font-size:13.5px;line-height:1.6;"></div>
         `;
       }
+    }
+
+    // AI Generate New Verbs for Conjugation Bank
+    async function aiGenerateVerbConjBank() {
+      const btn = document.getElementById('btnAiGenVerbs');
+      const countInput = document.getElementById('vcAiGenCount');
+      const reqCount = Math.max(1, Math.min(30, parseInt(countInput?.value, 10) || 8));
+      const levelDesc = document.getElementById('vcAiGenLevel')?.value || 'N5~N4 实用高频动词';
+      const bank = getVerbConjBank();
+      const existingMasu = bank.map(v => v.masu).join('、');
+
+      btn.disabled = true;
+      btn.textContent = `⏳ 生成 ${reqCount} 词中...`;
+      showToast(`🪄 正在调用 AI 生成 ${reqCount} 个全新动词及全部 9 种变形...`);
+
+      try {
+        const prompt = `请生成 ${reqCount} 个全新的日语动词（方向：${levelDesc}），绝对不要与以下已有动词重复：${existingMasu.slice(0, 1200)}。
+严格只返回合法 JSON，不要 markdown 代码块，结构如下：
+{
+  "verbs": [
+    {
+      "masu": "走ります",
+      "kanaMasu": "はしります",
+      "g": "1",
+      "cn": "跑；行驶",
+      "tip": "⚠️ 易混陷阱！虽然形似二类，但属于第Ⅰ类五段动词，て形促音便「走って」。",
+      "f": {
+        "ない形": ["走らない", "はしらない"],
+        "なかった形": ["走らなかった", "はしらなかった"],
+        "て形": ["走って", "はしって"],
+        "た形": ["走った", "はしった"],
+        "辞書形": ["走る", "はしる"],
+        "可能形": ["走れる", "はしれる"],
+        "意向形": ["走ろう", "はしろう"],
+        "受身形": ["走られる", "はしられる"],
+        "使役形": ["走らせる", "はしらせる"]
+      }
+    }
+  ]
+}
+注意：g 必须是字符串 "1"、"2" 或 "3"，f 必须包含全部 9 个键，每个键的值都是 [常用汉字写法, 纯平假名读音] 数组，变形务必 100% 语法准确！`;
+
+        const raw = await callChatApi([
+          { role: 'system', content: '你是精通日语动词活用规则的日语专家，只返回严格合法的 JSON 对象。' },
+          { role: 'user', content: prompt }
+        ], true);
+
+        const data = JSON.parse(raw.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim());
+        const reqForms = ['ない形', 'なかった形', 'て形', 'た形', '辞書形', '可能形', '意向形', '受身形', '使役形'];
+        const existSet = new Set(bank.map(v => v.masu));
+        let added = 0;
+
+        if (Array.isArray(data.verbs)) {
+          const validNew = [];
+          for (const v of data.verbs) {
+            if (!v || !v.masu || !v.kanaMasu || !v.f || existSet.has(v.masu)) continue;
+            const okForms = reqForms.every(k => Array.isArray(v.f[k]) && v.f[k].length >= 2 && v.f[k][0] && v.f[k][1]);
+            if (!okForms) continue;
+            existSet.add(v.masu);
+            validNew.push({
+              masu: String(v.masu).trim(),
+              kanaMasu: String(v.kanaMasu).trim(),
+              g: String(v.g || '1').trim(),
+              cn: String(v.cn || '').trim(),
+              tip: String(v.tip || 'AI 新增动词').trim(),
+              f: v.f,
+              isAi: true
+            });
+            added++;
+          }
+          if (validNew.length) {
+            state.verbConjBank = [...validNew, ...bank];
+            persistState();
+            vcCurrent = { verb: validNew[0], targetForm: (document.getElementById('vcTargetFormSelect')?.value === 'ALL' ? 'て形' : document.getElementById('vcTargetFormSelect').value) };
+            vcSelectedGroup = null;
+            switchAppSubPage('verb', 'train');
+            renderVcQuestion();
+            showToast(`✨ 成功新增 ${added} 个变形动词！已立即切换新词练习`);
+          } else {
+            showToast('⚠️ 未解析到有效新动词，请重试');
+          }
+        }
+      } catch (e) {
+        showToast('❌ ' + (e.message || '生成失败'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ AI 生成新词';
+      }
+    }
+
+    // Verb Conjugation Bank Manager Modal (Search / Delete / Batch Delete / Restore)
+    function openVcBankModal() {
+      renderVcBankModal();
+      openModal('vcBankModal');
+    }
+
+    function renderVcBankModal() {
+      const wrap = document.getElementById('vcBankListWrap');
+      if (!wrap) return;
+      const bank = getVerbConjBank();
+      const cntEl = document.getElementById('vcModalTotalCnt');
+      if (cntEl) cntEl.textContent = bank.length;
+      const totalBadge = document.getElementById('vcTotalBankCount');
+      if (totalBadge) totalBadge.textContent = bank.length;
+
+      const kw = (document.getElementById('vcBankSearch')?.value || '').trim().toLowerCase();
+      const gf = document.getElementById('vcBankGroupFilter')?.value || 'ALL';
+      const gNames = { '1': '第Ⅰ类', '2': '第Ⅱ类', '3': '第Ⅲ类' };
+
+      const filtered = bank.filter(v => {
+        const matchKw = !kw || v.masu.toLowerCase().includes(kw) || (v.kanaMasu || '').toLowerCase().includes(kw) || (v.cn || '').toLowerCase().includes(kw);
+        const matchG = gf === 'ALL' || (gf === 'AI' ? !!v.isAi : v.g === gf);
+        return matchKw && matchG;
+      });
+
+      if (!filtered.length) {
+        wrap.innerHTML = '<p style="text-align:center;color:var(--cocoa-light);padding:20px;font-size:13px;">没有找到匹配的动词～</p>';
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(v => `
+        <div class="vc-bank-item">
+          <label style="display:flex;align-items:center;gap:9px;min-width:0;flex:1;cursor:pointer;">
+            <input type="checkbox" class="vc-bank-chk" value="${escAttr(v.masu)}" style="width:18px !important;height:18px !important;accent-color:var(--pink-main);margin:0;flex-shrink:0;" />
+            <div style="min-width:0;">
+              <div style="font-size:14.5px;font-weight:700;color:var(--cocoa);display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span>${esc(v.masu)}</span>
+                <span style="font-size:11.5px;color:var(--pink-deep);font-weight:600;">${esc(v.kanaMasu)}</span>
+                <span class="tag" style="font-size:10px;padding:1px 6px;">${gNames[v.g] || '动词'}</span>
+                ${v.isAi ? '<span class="tag tag-lavender" style="font-size:10px;padding:1px 6px;">AI新增</span>' : ''}
+              </div>
+              <div style="font-size:12px;color:var(--cocoa-light);margin-top:2px;">${esc(v.cn)}</div>
+            </div>
+          </label>
+          <div style="display:flex;gap:5px;flex-shrink:0;">
+            <button type="button" class="chip" style="padding:4px 8px;" onclick="speakJp('${escAttr(v.kanaMasu)}')">🔊</button>
+            <button type="button" class="chip" style="padding:4px 9px;color:#D9385A;" onclick="deleteOneVcBankVerb('${escAttr(v.masu)}')">删除</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleSelectAllVcBank(checked) {
+      document.querySelectorAll('.vc-bank-chk').forEach(cb => { cb.checked = checked; });
+    }
+
+    function deleteOneVcBankVerb(masu) {
+      const bank = getVerbConjBank();
+      if (bank.length <= 1) return showToast('至少保留 1 个动词哦～');
+      state.verbConjBank = bank.filter(v => v.masu !== masu);
+      persistState();
+      renderVcBankModal();
+      renderVcQuestion();
+      showToast(`🗑️ 已删除「${masu}」`);
+    }
+
+    function deleteSelectedVcBankVerbs() {
+      const selected = Array.from(document.querySelectorAll('.vc-bank-chk:checked')).map(cb => cb.value);
+      if (!selected.length) return showToast('请先勾选要删除的动词哦～');
+      const bank = getVerbConjBank();
+      const selSet = new Set(selected);
+      const remaining = bank.filter(v => !selSet.has(v.masu));
+      if (!remaining.length) return showToast('至少保留 1 个动词哦，不能全部删空～');
+      state.verbConjBank = remaining;
+      persistState();
+      renderVcBankModal();
+      renderVcQuestion();
+      showToast(`🗑️ 已批量删除 ${selected.length} 个动词`);
+    }
+
+    function restoreDefaultVcBank() {
+      if (!confirm('确定要恢复默认的 98 个 N5 核心动词（保留当前 AI 新增动词）吗？')) return;
+      const currentAi = getVerbConjBank().filter(v => v.isAi);
+      const aiSet = new Set(currentAi.map(v => v.masu));
+      state.verbConjBank = [...currentAi, ...VERB_CONJ_BANK.filter(v => !aiSet.has(v.masu))];
+      persistState();
+      renderVcBankModal();
+      renderVcQuestion();
+      showToast('🔄 已恢复默认动词词库！');
     }
 
     function checkVcInput() {
@@ -7481,12 +8523,16 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     function switchTab(tab) {
       ['home', 'diary', 'vocab', 'grammar', 'verbtable', 'dictation', 'practice', 'ai', 'settings'].forEach(id => {
         const el = document.getElementById('tab-' + id);
-        if (el) el.style.display = id === tab ? 'block' : 'none';
+        if (el) el.style.display = id === tab ? (id === 'home' ? 'flex' : 'block') : 'none';
       });
       document.querySelectorAll('.nav-btn, .dock-app-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       document.body.classList.toggle('on-chat-tab', tab === 'ai');
+      const studyGlassTabs = ['diary', 'vocab', 'grammar', 'verbtable', 'dictation', 'practice'];
+      const chassisEl = document.getElementById('phoneChassis');
+      chassisEl?.classList.toggle('study-glass-mode', studyGlassTabs.includes(tab));
+      chassisEl?.classList.toggle('on-home-screen', tab === 'home');
       document.body.classList.toggle('hide-fab', true);
 
       const containerEl = document.querySelector('.phone-chassis .container');
@@ -7612,13 +8658,10 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     function setVocabStatusTab(tab) {
       vocabStatusTab = tab;
       ['vTabUnlearned', 'vTabLearned', 'vTabAll'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.className = 'btn-soft';
+        document.getElementById(id)?.classList.remove('active');
       });
       const map = { 'UNLEARNED': 'vTabUnlearned', 'LEARNED': 'vTabLearned', 'ALL': 'vTabAll' };
-      if (map[tab] && document.getElementById(map[tab])) {
-        document.getElementById(map[tab]).className = 'btn-pink';
-      }
+      if (map[tab]) document.getElementById(map[tab])?.classList.add('active');
       renderVocab();
     }
 
@@ -7759,8 +8802,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
     // ==========================================
     function setDictationMode(mode) {
       dictMode = mode;
-      document.getElementById('dictModeListenBtn').className = mode === 'listen' ? 'btn-pink' : 'btn-soft';
-      document.getElementById('dictModeSpellBtn').className = mode === 'spell' ? 'btn-pink' : 'btn-soft';
+      document.getElementById('dictModeListenBtn').classList.toggle('active', mode === 'listen');
+      document.getElementById('dictModeSpellBtn').classList.toggle('active', mode === 'spell');
       renderDictationCard(true);
     }
 
@@ -7826,10 +8869,12 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
           <input type="text" id="dictInput" placeholder="${isSentence ? '听写整句日语（标点可省略）...' : '输入平假名（如 ' + (item.kana ? item.kana[0] + '...' : 'たべます') + '）或汉字写法...'}" onkeydown="if(event.key==='Enter') checkDictationAnswer()" autocomplete="off" />
         </div>
 
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-          <button class="btn-pink" onclick="checkDictationAnswer()">✅ 提交核对</button>
-          <button class="btn-soft" onclick="revealDictationAnswer()">👀 看一眼答案</button>
-          <button class="btn-outline" onclick="nextDictationCard()">跳过 / 下一题 ➡️</button>
+        <div class="ios-trainer-actions">
+          <button class="btn-pink ios-primary-full" onclick="checkDictationAnswer()">✅ 提交核对</button>
+          <div class="ios-sub-pair">
+            <button class="btn-soft" onclick="revealDictationAnswer()">👀 看答案</button>
+            <button class="btn-outline" onclick="nextDictationCard()">下一题 ➡️</button>
+          </div>
         </div>
 
         <div id="dictFeedback" style="display:none;margin-top:14px;background:#fff;border-radius:16px;padding:14px;border:1.5px solid var(--border-pink);"></div>
@@ -8156,7 +9201,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         return;
       }
 
-      navBar.style.display = 'flex';
+      navBar.style.display = 'grid';
       if (quizIndex >= list.length) quizIndex = 0;
       if (quizIndex < 0) quizIndex = list.length - 1;
       const q = list[quizIndex];
@@ -8325,8 +9370,9 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
           }));
           state.quizBank = [...stamped, ...(state.quizBank || BUILTIN_QUIZ_BANK)];
           persistState();
+          switchAppSubPage('prac', 'quiz');
           setQuizCategory('UNPRACTICED');
-          showToast('✨ 5 道进阶新题已生成并切换到未练习列表！');
+          showToast('✨ 5 道进阶新题已生成并切换到刷题界面！');
         }
       } catch (e) {
         showToast('❌ ' + e.message);
@@ -9995,6 +11041,16 @@ ${memberProfiles}
       showToast('已从 AI 聊天词本移除');
     }
 
+    function clearAllAiVocabs() {
+      const total = (state.aiVocabs || []).length;
+      if (!total) return showToast('AI 聊天词本已经是空的啦～');
+      if (!confirm(`确定要一键删除 AI 聊天词本里的全部 ${total} 个单词吗？此操作不可撤销哦～`)) return;
+      state.aiVocabs = [];
+      persistState();
+      renderAiVocabBook();
+      showToast(`🗑️ 已一键清空全部 ${total} 个 AI 聊天生词`);
+    }
+
     function syncOneAiVocabToMain(id) {
       const item = (state.aiVocabs || []).find(v => v.id === id);
       if (!item) return;
@@ -10472,9 +11528,9 @@ ${memberProfiles}
     function applyHomeWallpaperStyle(activeTab = null) {
       const chassis = document.getElementById('phoneChassis');
       if (!chassis) return;
-      const onHome = activeTab ? (activeTab === 'home') : (document.getElementById('tab-home')?.style.display !== 'none');
+      const onChat = activeTab ? (activeTab === 'ai') : (document.getElementById('tab-ai')?.style.display !== 'none');
       const bg = (state.homeBg || '').trim();
-      if (onHome && bg) {
+      if (!onChat && bg) {
         chassis.classList.add('home-has-bg');
         if (bg.startsWith('data:image') || bg.startsWith('http')) {
           chassis.style.setProperty('background-image', `url("${bg}")`, 'important');
@@ -11044,6 +12100,7 @@ ${memberProfiles}
 
     function initRender() {
       applyAppTheme(state.theme || 'tenshi');
+      document.getElementById('phoneChassis')?.classList.add('on-home-screen');
       applyHomeWallpaperStyle('home');
       updateCounts();
       updatePracticeStatsUI();
