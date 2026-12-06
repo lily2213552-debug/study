@@ -2565,6 +2565,93 @@
       }
     }
 
+
+    /* =========================================================
+       FULL-SCREEN CHAT SETTINGS & DRAGGABLE FLOATING HOME BALL
+       ========================================================= */
+    .wx-full-subpage {
+      flex: 1;
+      height: 100%;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-cream);
+      overflow: hidden;
+    }
+    .wx-subpage-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 12px 28px;
+      -webkit-overflow-scrolling: touch;
+    }
+    [data-theme="tenshi"] .wx-full-subpage {
+      background: var(--t-ice) !important;
+    }
+
+    /* Make chat sub-panels (aivocab, worldbook, extract) also fill screen cleanly */
+    body.on-chat-tab .phone-chassis #aiPanel-aivocab,
+    body.on-chat-tab .phone-chassis #aiPanel-worldbook,
+    body.on-chat-tab .phone-chassis #aiPanel-extract {
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      flex: 1 !important;
+      height: 100% !important;
+      overflow-y: auto !important;
+      padding: 14px 12px 28px !important;
+    }
+
+    /* Draggable Assistive Floating Home Ball (悬浮球一键回桌面) */
+    .floating-home-ball {
+      position: absolute;
+      right: 14px;
+      bottom: 84px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      z-index: 65;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1.5px solid rgba(255, 184, 210, 0.85);
+      box-shadow: 0 6px 20px rgba(232, 85, 138, 0.25), inset 0 0 0 3px rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .floating-home-ball:active {
+      cursor: grabbing;
+      transform: scale(0.92);
+    }
+    .floating-home-ball .fb-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 122, 168, 0.45);
+      pointer-events: none;
+    }
+    .floating-home-ball .fb-icon {
+      font-size: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* Tenshi Kaiwai Mizuiro Floating Ball Style */
+    [data-theme="tenshi"] .floating-home-ball {
+      background: rgba(255, 255, 255, 0.76) !important;
+      border: 1.5px dotted #81D4FA !important;
+      box-shadow: 0 4px 18px rgba(79, 195, 247, 0.3), inset 0 0 0 3px rgba(255, 255, 255, 0.8) !important;
+    }
+    [data-theme="tenshi"] .floating-home-ball .fb-ring {
+      border: 1px dotted rgba(129, 212, 250, 0.85) !important;
+    }
+
     @keyframes slideUpSheet {
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
@@ -2733,13 +2820,21 @@
           <div class="checkin-strip" id="homeCheckinStrip" style="margin-top:10px;"></div>
         </div>
 
-        <!-- Clean App Icon Grid: ONLY apps NOT in the bottom Dock (zero duplication!) -->
+        <!-- Complete 4x2 Phone App Icon Grid (All Apps on Home Screen, No Bottom Dock!) -->
         <div class="app-grid">
           <button class="app-icon-tile" onclick="switchTab('diary')">
             <div class="app-squircle" style="background:linear-gradient(145deg,#E8F4FD,#B3E5FC);">
               <span>📔</span>
             </div>
             <span class="app-icon-label">手账本</span>
+          </button>
+
+          <button class="app-icon-tile" onclick="switchTab('vocab')">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#E1F5FE,#81D4FA);">
+              <span>🎧</span>
+              <span class="app-dot-badge" id="appBadgeVocab" style="display:none;">0</span>
+            </div>
+            <span class="app-icon-label">生词词库</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('grammar')">
@@ -2750,21 +2845,36 @@
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('verbtable')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#E1F5FE,#81D4FA);">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#E0F7FA,#80DEEA);">
               <span>📊</span>
             </div>
             <span class="app-icon-label">动词变形</span>
           </button>
 
           <button class="app-icon-tile" onclick="switchTab('dictation')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#FFF0F5,#FCE4EC);">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#EDF7FE,#90CAF9);">
               <span>✍️</span>
             </div>
             <span class="app-icon-label">听写特训</span>
           </button>
 
+          <button class="app-icon-tile" onclick="switchTab('practice')">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#FFF0F5,#F8BBD0);">
+              <span>📝</span>
+              <span class="app-dot-badge" id="appBadgeQuiz" style="display:none;">0</span>
+            </div>
+            <span class="app-icon-label">进阶题库</span>
+          </button>
+
+          <button class="app-icon-tile" onclick="switchTab('ai')">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#E8F8F2,#A7E9D1);">
+              <span>💬</span>
+            </div>
+            <span class="app-icon-label">微信聊天</span>
+          </button>
+
           <button class="app-icon-tile" onclick="switchTab('settings')">
-            <div class="app-squircle" style="background:linear-gradient(145deg,#EDF7FE,#CFD8DC);">
+            <div class="app-squircle" style="background:linear-gradient(145deg,#F1F5F9,#CFD8DC);">
               <span>⚙️</span>
             </div>
             <span class="app-icon-label">系统设置</span>
@@ -2772,7 +2882,7 @@
         </div>
 
         <div class="home-mini-tip">
-          <span>✚ 词库、刷题、聊天已固定在底部 Dock，桌面只放独立工具 App，干净不重复 ✧</span>
+          <span>✚ 底部导航已隐藏，进入任意软件后可点屏幕边缘「悬浮球」随时一键回桌面 ✧</span>
         </div>
       </section>
 
@@ -3349,7 +3459,7 @@
               <button class="wx-icon-btn" onclick="toggleAiSubPanel('aivocab')" title="AI聊天专属生词本">
                 📒 词本 <span style="color:var(--pink-deep);" id="aiVocabCountBadge">0</span>
               </button>
-              <button class="wx-icon-btn" onclick="openModal('aiToolsSheet')" title="聊天设置">
+              <button class="wx-icon-btn" onclick="toggleAiSubPanel('settings')" title="聊天设置">
                 •••
               </button>
             </div>
@@ -3374,6 +3484,93 @@
               <input type="text" id="coachChatInput" placeholder="发消息..." onkeydown="if(event.key==='Enter') sendCoachChat()" />
               <button class="wx-send-btn" onclick="sendCoachChat()" id="btnSendChat">发送</button>
             </div>
+          </div>
+        </div>
+
+        <!-- PANEL E: FULL-SCREEN CHAT SETTINGS PAGE (REPLACES HALF-SCREEN DRAWER) -->
+        <div id="aiPanel-settings" class="wx-full-subpage" style="display:none;">
+          <div class="wx-header">
+            <button class="app-back-btn" onclick="toggleAiSubPanel('chat')" style="padding:5px 12px;font-size:13px;">‹ 返回聊天</button>
+            <span class="app-sub-title cute-font">⚙️ 聊天设置与扩展</span>
+            <span style="width:74px;"></span>
+          </div>
+          <div class="wx-subpage-scroll">
+            <div class="settings-group">
+              <div class="settings-group-title">✨ 聊天词本自动化</div>
+              <button class="settings-row" onclick="toggleAutoCollectAiVocab()">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#E1F5FE;">📒</span>
+                  <div>
+                    <div>自动收录聊天生词</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">每轮日语对话自动整理新词进专属词本</div>
+                  </div>
+                </div>
+                <span class="switch-pill switch-on" id="autoCollectVocabToggle">已开启</span>
+              </button>
+            </div>
+
+            <div class="settings-group">
+              <div class="settings-group-title">🎀 外观与角色设定</div>
+              <button class="settings-row" onclick="openPersonaModal()">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#FFF0F5;">🎀</span>
+                  <div>
+                    <div>自定义 AI 头像与人设</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">手机相册换头像 · 切换/自定义性格</div>
+                  </div>
+                </div>
+                <span class="settings-arrow">设置 ›</span>
+              </button>
+              <button class="settings-row" onclick="openChatBgModal()">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#E8F4FD;">🖼️</span>
+                  <div>
+                    <div>聊天背景图与毛玻璃气泡</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">上传专属壁纸 · 自由调节磨砂透明度</div>
+                  </div>
+                </div>
+                <span class="settings-arrow">设置 ›</span>
+              </button>
+            </div>
+
+            <div class="settings-group">
+              <div class="settings-group-title">📖 记忆扩展与工具</div>
+              <button class="settings-row" onclick="toggleAiSubPanel('worldbook')">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#F3ECFF;">📖</span>
+                  <div>
+                    <div>世界书（Lorebook）设定</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">管理常驻记忆与关键词触发情景</div>
+                  </div>
+                </div>
+                <span class="settings-arrow">管理 ›</span>
+              </button>
+              <button class="settings-row" onclick="toggleAiSubPanel('extract')">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#E8F8F2;">🪄</span>
+                  <div>
+                    <div>粘贴文本智能拆解提取</div>
+                    <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">把日语课文一键拆成生词与语法卡片</div>
+                  </div>
+                </div>
+                <span class="settings-arrow">打开 ›</span>
+              </button>
+            </div>
+
+            <div class="settings-group">
+              <div class="settings-group-title">🧹 聊天记录管理</div>
+              <button class="settings-row" onclick="clearCoachChat(); toggleAiSubPanel('chat'); showToast('🗑️ 已清空当前聊天记录');">
+                <div class="settings-row-left">
+                  <span class="set-ico" style="background:#FFE8EC;">🗑️</span>
+                  <span style="color:#D9385A;">清空当前聊天记录</span>
+                </div>
+                <span class="settings-arrow">清空 ›</span>
+              </button>
+            </div>
+
+            <button class="btn-pink" style="width:100%;margin-top:6px;padding:12px;" onclick="toggleAiSubPanel('chat')">
+              ‹ 返回聊天界面
+            </button>
           </div>
         </div>
 
@@ -3449,29 +3646,11 @@
 
 
 
-  <!-- Authentic Phone App Bottom Dock (4 Cute App Icons, Zero Overlap with Home Grid) -->
-  <nav class="mobile-nav phone-app-dock">
-    <button class="dock-app-btn active" data-tab="home" onclick="switchTab('home')">
-      <span class="dock-ico" style="background:linear-gradient(145deg,#E1F5FE,#B3E5FC);">🏠</span>
-      <span class="dock-lbl">桌面</span>
-    </button>
-    <button class="dock-app-btn" data-tab="vocab" onclick="switchTab('vocab')">
-      <span class="dock-ico" style="background:linear-gradient(145deg,#EDF7FE,#81D4FA);position:relative;">
-        🎧<span class="app-dot-badge" id="appBadgeVocab" style="display:none;">0</span>
-      </span>
-      <span class="dock-lbl">词库</span>
-    </button>
-    <button class="dock-app-btn" data-tab="practice" onclick="switchTab('practice')">
-      <span class="dock-ico" style="background:linear-gradient(145deg,#FFF0F5,#FCE4EC);position:relative;">
-        📝<span class="app-dot-badge" id="appBadgeQuiz" style="display:none;">0</span>
-      </span>
-      <span class="dock-lbl">刷题</span>
-    </button>
-    <button class="dock-app-btn" data-tab="ai" onclick="switchTab('ai')">
-      <span class="dock-ico" style="background:linear-gradient(145deg,#E8F4FD,#B3E5FC);">💬</span>
-      <span class="dock-lbl">聊天</span>
-    </button>
-  </nav>
+  <!-- Draggable Assistive Floating Ball (Tap to Return to Home Screen!) -->
+  <button id="floatingHomeBall" class="floating-home-ball" title="轻点返回桌面（可拖动）" style="display:none;">
+    <span class="fb-ring"></span>
+    <span class="fb-icon">🏠</span>
+  </button>
   <div class="phone-home-bar"><span></span></div>
     </div> <!-- /.phone-chassis -->
   </div> <!-- /.phone-desk -->
@@ -4797,7 +4976,62 @@
       }
 
       persistState();
-      initRender();
+  
+    // Draggable Floating Home Ball (Tap -> Return Home, Drag -> Reposition)
+    (function initFloatingBall() {
+      const ball = document.getElementById('floatingHomeBall');
+      const chassis = document.getElementById('phoneChassis');
+      if (!ball || !chassis) return;
+      let dragging = false, moved = false;
+      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      const onDown = (e) => {
+        const pt = e.touches ? e.touches[0] : e;
+        dragging = true;
+        moved = false;
+        startX = pt.clientX;
+        startY = pt.clientY;
+        const bRect = ball.getBoundingClientRect();
+        const cRect = chassis.getBoundingClientRect();
+        origLeft = bRect.left - cRect.left;
+        origTop = bRect.top - cRect.top;
+      };
+
+      const onMove = (e) => {
+        if (!dragging) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - startX;
+        const dy = pt.clientY - startY;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+        if (!moved) return;
+        if (e.cancelable) e.preventDefault();
+        const maxX = chassis.clientWidth - ball.offsetWidth - 6;
+        const maxY = chassis.clientHeight - ball.offsetHeight - 16;
+        const nx = Math.max(6, Math.min(maxX, origLeft + dx));
+        const ny = Math.max(40, Math.min(maxY, origTop + dy));
+        ball.style.left = nx + 'px';
+        ball.style.top = ny + 'px';
+        ball.style.right = 'auto';
+        ball.style.bottom = 'auto';
+      };
+
+      const onUp = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) {
+          switchTab('home');
+        }
+      };
+
+      ball.addEventListener('mousedown', onDown);
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+      ball.addEventListener('touchstart', onDown, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onUp);
+    })();
+
+    initRender();
       closeModal('backupModal');
       showToast('📥 所选模块已成功恢复！');
     }
@@ -4825,7 +5059,9 @@
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
       document.body.classList.toggle('on-chat-tab', tab === 'ai');
-      document.body.classList.toggle('hide-fab', ['home', 'ai', 'settings', 'verbtable', 'dictation', 'practice'].includes(tab));
+      document.body.classList.toggle('hide-fab', true);
+      const fb = document.getElementById('floatingHomeBall');
+      if (fb) fb.style.display = (tab === 'home') ? 'none' : 'flex';
       const containerEl = document.querySelector('.phone-chassis .container');
       if (containerEl) containerEl.scrollTop = 0;
 
@@ -5752,15 +5988,16 @@
     // FEATURE 3 & 4: AI CHAT + EXTRA AI VOCAB BOOK + AVATAR/BG + WORLDBOOK
     // ==========================================
     function toggleAiSubPanel(panel) {
-      ['chat', 'aivocab', 'worldbook', 'extract'].forEach(p => {
+      ['chat', 'settings', 'aivocab', 'worldbook', 'extract'].forEach(p => {
         const el = document.getElementById('aiPanel-' + p);
         if (!el) return;
         if (p === panel) {
-          el.style.display = (p === 'chat') ? 'flex' : 'block';
+          el.style.display = (p === 'chat' || p === 'settings') ? 'flex' : 'block';
         } else {
           el.style.display = 'none';
         }
       });
+      if (panel === 'settings') updateAutoCollectToggleUI();
       if (panel === 'worldbook') renderWorldbook();
       if (panel === 'aivocab') renderAiVocabBook();
       if (panel === 'chat') {
@@ -7077,43 +7314,6 @@
     </div>
   </div>
 
-
-  <!-- MODAL: AI Chat Drawer / Settings Sheet (Keeps Chat Screen Ultra Clean!) -->
-  <div class="modal-backdrop" id="aiToolsSheet" onclick="if(event.target===this) closeModal('aiToolsSheet')">
-    <div class="modal-box">
-      <div class="section-head" style="margin-bottom:12px;">
-        <h3 class="cute-font" style="color:var(--pink-deep);margin:0;">⚙️ 聊天助手设置与扩展</h3>
-        <button class="chip" onclick="closeModal('aiToolsSheet')">关闭</button>
-      </div>
-
-      <div class="backup-check-row" style="margin-bottom:12px;">
-        <div>
-          <div>✨ 聊天生词自动收入「AI聊天词本」</div>
-          <div style="font-size:11.5px;color:var(--cocoa-light);font-weight:400;">开启后每轮对话自动整理新词，不打扰聊天界面</div>
-        </div>
-        <button class="switch-pill switch-on" id="autoCollectVocabToggle" onclick="toggleAutoCollectAiVocab()">已开启</button>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <button class="btn-soft" style="padding:13px 10px;border-radius:16px;text-align:left;" onclick="closeModal('aiToolsSheet'); openPersonaModal();">
-          <div style="font-size:15px;margin-bottom:3px;">🎀 头像与人设</div>
-          <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">相册换头像 · 改性格</div>
-        </button>
-        <button class="btn-soft" style="padding:13px 10px;border-radius:16px;text-align:left;" onclick="closeModal('aiToolsSheet'); openChatBgModal();">
-          <div style="font-size:15px;margin-bottom:3px;">🖼️ 聊天背景图</div>
-          <div style="font-size:11px;color:var(--cocoa-light);font-weight:400;">上传壁纸 · 磨砂气泡</div>
-        </button>
-        <button class="btn-lavender" style="padding:13px 10px;border-radius:16px;text-align:left;" onclick="closeModal('aiToolsSheet'); toggleAiSubPanel('worldbook');">
-          <div style="font-size:15px;margin-bottom:3px;">📖 世界书设定</div>
-          <div style="font-size:11px;color:var(--lavender-text);font-weight:400;">管理常驻/触发记忆</div>
-        </button>
-
-        <button class="btn-outline" style="padding:12px 10px;border-radius:16px;text-align:left;grid-column:span 2;" onclick="closeModal('aiToolsSheet'); toggleAiSubPanel('extract');">
-          <div style="font-size:14px;">🪄 粘贴文本智能拆解提取单词与语法</div>
-        </button>
-      </div>
-    </div>
-  </div>
 
 </body>
 </html>
