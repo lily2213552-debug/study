@@ -31,6 +31,15 @@
       --border-pink: #FAD2E1;
       --shadow-soft: 0 8px 24px rgba(255, 122, 168, 0.12);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      /* Unified z-index layering hierarchy */
+      --z-base: 1;
+      --z-ambient: 2;
+      --z-sticky: 5;
+      --z-corner: 6;
+      --z-chrome: 10;
+      --z-header: 20;
+      --z-modal: 100;
+      --z-toast: 200;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -127,7 +136,7 @@
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: var(--z-header);
       background: rgba(255, 247, 250, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1.5px dashed var(--border-pink);
@@ -506,7 +515,7 @@
       inset: 0;
       background: rgba(92, 67, 75, 0.42);
       backdrop-filter: blur(4px);
-      z-index: 80;
+      z-index: var(--z-modal);
       display: none;
       align-items: center;
       justify-content: center;
@@ -565,7 +574,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      z-index: 50;
+      z-index: var(--z-header);
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       border-top: 1.5px solid var(--border-pink);
@@ -602,7 +611,7 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      z-index: 120;
+      z-index: var(--z-toast);
       display: none;
       box-shadow: 0 8px 20px rgba(0,0,0,0.18);
     }
@@ -1481,7 +1490,6 @@
         flex: 1;
         height: 100% !important;
         min-height: 0 !important;
-        display: flex !important;
         flex-direction: column;
       }
       body.on-chat-tab .wx-feed {
@@ -1517,6 +1525,10 @@
         radial-gradient(#FFF7FA 1.8px, #FFEBF2 1.8px);
       background-size: 26px 26px;
       background-position: 0 0, 13px 13px;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    body.on-chat-tab {
       overflow: hidden !important;
     }
 
@@ -1736,7 +1748,7 @@
       border-radius: 22px !important;
       box-shadow: 0 6px 18px rgba(255, 122, 168, 0.16) !important;
       flex-shrink: 0;
-      z-index: 30;
+      z-index: var(--z-header);
     }
     .phone-chassis .m-nav-btn {
       flex: 1;
@@ -1807,7 +1819,6 @@
       flex: 1 !important;
       height: 100% !important;
       min-height: 0 !important;
-      display: flex !important;
       flex-direction: column !important;
     }
     body.on-chat-tab .phone-chassis .wx-feed {
@@ -2490,7 +2501,6 @@
       border-radius: 0 !important;
       border: none !important;
       box-shadow: none !important;
-      display: flex !important;
       flex-direction: column !important;
     }
     /* Enlarged WeChat Header & Easy-Tap Back Button */
@@ -2603,53 +2613,43 @@
       padding: 14px 12px 28px !important;
     }
 
-    /* Draggable Assistive Floating Home Ball (悬浮球一键回桌面) */
-    .floating-home-ball {
-      position: absolute;
-      right: 14px;
-      bottom: 84px;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      z-index: 65;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      border: 1.5px solid rgba(255, 184, 210, 0.85);
-      box-shadow: 0 6px 20px rgba(232, 85, 138, 0.25), inset 0 0 0 3px rgba(255, 255, 255, 0.7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      transition: box-shadow 0.2s, transform 0.15s;
-    }
-    .floating-home-ball:active {
-      cursor: grabbing;
-      transform: scale(0.92);
-    }
-    .floating-home-ball .fb-ring {
-      position: absolute;
-      inset: 4px;
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 122, 168, 0.45);
-      pointer-events: none;
-    }
-    .floating-home-ball .fb-icon {
-      font-size: 20px;
-      line-height: 1;
-      pointer-events: none;
+
+    /* =========================================================
+       V22: PANEL VISIBILITY GUARD + FALLING FEATHERS & ANIMATIONS
+       ========================================================= */
+    .ai-sub-hidden {
+      display: none !important;
     }
 
-    /* Tenshi Kaiwai Mizuiro Floating Ball Style */
-    [data-theme="tenshi"] .floating-home-ball {
-      background: rgba(255, 255, 255, 0.76) !important;
-      border: 1.5px dotted #81D4FA !important;
-      box-shadow: 0 4px 18px rgba(79, 195, 247, 0.3), inset 0 0 0 3px rgba(255, 255, 255, 0.8) !important;
+    /* Unified z-index layer enforcement */
+    .phone-status-bar, .wx-header { z-index: var(--z-header) !important; }
+    .modal-backdrop { z-index: var(--z-modal) !important; }
+    .toast { z-index: var(--z-toast) !important; }
+    .conj-table th:first-child, .conj-table td:first-child { z-index: var(--z-sticky) !important; }
+
+    /* Subtle Pearlescent Shimmer on Home Widget & Soft Float on App Icons */
+    .home-widget {
+      overflow: hidden;
     }
-    [data-theme="tenshi"] .floating-home-ball .fb-ring {
-      border: 1px dotted rgba(129, 212, 250, 0.85) !important;
+    .home-widget::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.45) 50%, transparent 80%);
+      pointer-events: none;
+      animation: widget-shimmer 7s ease-in-out infinite;
+    }
+    @keyframes widget-shimmer {
+      0%, 72% { left: -120%; }
+      100%    { left: 150%; }
+    }
+
+    .app-icon-tile:hover .app-squircle {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 10px 22px rgba(129, 212, 250, 0.34), inset 0 0 0 2px rgba(255,255,255,0.9) !important;
     }
 
     @keyframes slideUpSheet {
@@ -2701,16 +2701,9 @@
       <div class="phone-side-btn phone-vol-down"></div>
       <div class="phone-side-btn phone-power"></div>
 
-      <!-- Tenshi Kaiwai Floating Ambient Decorations (only visible in tenshi theme) -->
-      <span class="tenshi-deco td-1">✚</span>
-      <span class="tenshi-deco td-2">✧</span>
-      <span class="tenshi-deco td-3">⋆</span>
-      <span class="tenshi-deco td-4">♡</span>
-      <span class="tenshi-deco td-5">✚</span>
-
       <!-- Mini-Phone OS Status Bar + Dynamic Island -->
       <div class="phone-status-bar">
-        <span class="phone-clock" id="phoneClock">09:41</span>
+        <span class="phone-clock" id="phoneClock">--:--</span>
         <div class="phone-island">
           <span class="island-dot"></span>
           <span id="islandTitle">✚ mizuiro OS</span>
@@ -2882,7 +2875,7 @@
         </div>
 
         <div class="home-mini-tip">
-          <span>✚ 底部导航已隐藏，进入任意软件后可点屏幕边缘「悬浮球」随时一键回桌面 ✧</span>
+          <span>✚ 点击任意图标进入学习，左上角「‹ 桌面」随时返回主屏幕 ✧</span>
         </div>
       </section>
 
@@ -2994,7 +2987,7 @@
           </div>
 
           <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-            <input type="text" id="vocabSearch" style="flex:1;min-width:140px;" placeholder="🔍 搜索日语、假名或中文..." oninput="renderVocab()" />
+            <input type="text" id="vocabSearch" style="flex:1;min-width:140px;" placeholder="🔍 搜索日语、假名或中文..." oninput="debouncedRenderVocab()" />
             <select id="vocabLessonFilter" style="width:100%;" onchange="renderVocab()">
               <option value="ALL">📚 大家的日语上册（全部25课）</option>
               <option value="第1课">📘 第1课</option>
@@ -3590,7 +3583,7 @@
             和 AI 聊天时出现的新词与地道表达会自动收录在此（独立于教材词本）。
           </p>
           <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-            <input type="text" id="aiVocabSearch" style="flex:1;min-width:150px;" placeholder="🔍 搜索 AI 聊天生词..." oninput="renderAiVocabBook()" />
+            <input type="text" id="aiVocabSearch" style="flex:1;min-width:150px;" placeholder="🔍 搜索 AI 聊天生词..." oninput="debouncedRenderAiVocab()" />
             <button class="btn-soft" onclick="startAiVocabDictation()">✍️ 听写这些词</button>
           </div>
           <div class="grid-2" id="aiVocabList"></div>
@@ -3646,11 +3639,7 @@
 
 
 
-  <!-- Draggable Assistive Floating Ball (Tap to Return to Home Screen!) -->
-  <button id="floatingHomeBall" class="floating-home-ball" title="轻点返回桌面（可拖动）" style="display:none;">
-    <span class="fb-ring"></span>
-    <span class="fb-icon">🏠</span>
-  </button>
+
   <div class="phone-home-bar"><span></span></div>
     </div> <!-- /.phone-chassis -->
   </div> <!-- /.phone-desk -->
@@ -4209,12 +4198,76 @@
     let quizIndex = 0;
     let quizStreak = 0;
 
+    const MAX_CHAT_HISTORY = 60;
+
+    function safeJsonParse(raw, fallback = null) {
+      if (typeof raw !== 'string' || !raw.trim()) return fallback;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        console.warn('safeJsonParse failed:', e);
+        return fallback;
+      }
+    }
+
+    function compressImage(file, maxW = 720, quality = 0.55) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxW) {
+                h = Math.round(h * maxW / w);
+                w = maxW;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.onerror = () => reject(new Error('图片加载失败'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('文件读取失败'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function debounce(fn, wait = 250) {
+      let timer = null;
+      return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn.apply(this, args), wait);
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem('strawberry_jp_notebook_v4') || localStorage.getItem('strawberry_jp_notebook_v3');
         if (raw) {
           const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('Corrupted storage structure');
+          }
           const merged = { ...DEFAULT_STATE, ...parsed };
+          // 强制校验每一个数组字段，防止脏数据导致页面白屏崩溃
+          const arrayFields = ['diaries', 'vocabs', 'grammars', 'chatHistory', 'worldbook', 'aiVocabs', 'wrongQuizIds', 'quizBank'];
+          arrayFields.forEach(field => {
+            if (!Array.isArray(merged[field])) {
+              merged[field] = JSON.parse(JSON.stringify(DEFAULT_STATE[field] || []));
+            }
+          });
+          if (merged.chatHistory.length > MAX_CHAT_HISTORY) {
+            merged.chatHistory = merged.chatHistory.slice(-MAX_CHAT_HISTORY);
+          }
           // Auto-merge Minna no Nihongo Book 1 vocabulary without overwriting user's progress
           const existingWords = new Set((merged.vocabs || []).map(v => v.word));
           const toAdd = DEFAULT_STATE.vocabs.filter(v => !existingWords.has(v.word));
@@ -4237,16 +4290,58 @@
           }
           return merged;
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('loadState fallback to defaults:', e);
+        setTimeout(() => {
+          showToast('⚠️本地存储数据损坏，已重置为默认，请导入备份JSON恢复你的笔记！');
+        }, 0);
+      }
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
 
-    function persistState() {
-      localStorage.setItem('strawberry_jp_notebook_v4', JSON.stringify(state));
+    let _persistTimer = null;
+    let _persistDirty = false;
+
+    function persistStateNow() {
+      clearTimeout(_persistTimer);
+      _persistDirty = false;
+      // Enforce chat history limit before serializing
+      if (Array.isArray(state.chatHistory) && state.chatHistory.length > MAX_CHAT_HISTORY) {
+        state.chatHistory = state.chatHistory.slice(-MAX_CHAT_HISTORY);
+      }
+      try {
+        localStorage.setItem('strawberry_jp_notebook_v4', JSON.stringify(state));
+      } catch (err) {
+        // Handle QuotaExceededError gracefully: trim old chat & error logs and retry
+        console.warn('localStorage quota exceeded, trimming old logs:', err);
+        try {
+          if (Array.isArray(state.chatHistory) && state.chatHistory.length > 20) {
+            state.chatHistory = state.chatHistory.slice(-20);
+          }
+          if (state.errorLogs) {
+            if (Array.isArray(state.errorLogs.dictation)) state.errorLogs.dictation = state.errorLogs.dictation.slice(0, 20);
+            if (Array.isArray(state.errorLogs.quiz)) state.errorLogs.quiz = state.errorLogs.quiz.slice(0, 20);
+          }
+          localStorage.setItem('strawberry_jp_notebook_v4', JSON.stringify(state));
+          showToast('⚠️ 存储空间接近上限，已自动精简较早聊天记录');
+        } catch (err2) {
+          showToast('❌ 本地存储已满！建议先导出备份或更换较小的背景图');
+        }
+      }
       updateCounts();
       const lbl = document.getElementById('syncLabel');
       if (lbl) lbl.textContent = '已自动保存 ' + new Date().toTimeString().slice(0, 5);
     }
+
+    function persistState() {
+      _persistDirty = true;
+      updateCounts();
+      clearTimeout(_persistTimer);
+      _persistTimer = setTimeout(persistStateNow, 280);
+    }
+
+    window.addEventListener('beforeunload', () => { if (_persistDirty) persistStateNow(); });
+    window.addEventListener('pagehide', () => { if (_persistDirty) persistStateNow(); });
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -4891,7 +4986,9 @@
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `strawberry_jp_${selectedModules.join('_')}_${getTodayIso()}.json`;
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const fileName = `草莓日语手账_${dateStr}.json`;
+      a.download = fileName;
       a.click();
       closeModal('backupModal');
       showToast('📤 已成功导出：' + selectedModules.join('、'));
@@ -4977,59 +5074,7 @@
 
       persistState();
   
-    // Draggable Floating Home Ball (Tap -> Return Home, Drag -> Reposition)
-    (function initFloatingBall() {
-      const ball = document.getElementById('floatingHomeBall');
-      const chassis = document.getElementById('phoneChassis');
-      if (!ball || !chassis) return;
-      let dragging = false, moved = false;
-      let startX = 0, startY = 0, origLeft = 0, origTop = 0;
 
-      const onDown = (e) => {
-        const pt = e.touches ? e.touches[0] : e;
-        dragging = true;
-        moved = false;
-        startX = pt.clientX;
-        startY = pt.clientY;
-        const bRect = ball.getBoundingClientRect();
-        const cRect = chassis.getBoundingClientRect();
-        origLeft = bRect.left - cRect.left;
-        origTop = bRect.top - cRect.top;
-      };
-
-      const onMove = (e) => {
-        if (!dragging) return;
-        const pt = e.touches ? e.touches[0] : e;
-        const dx = pt.clientX - startX;
-        const dy = pt.clientY - startY;
-        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-        if (!moved) return;
-        if (e.cancelable) e.preventDefault();
-        const maxX = chassis.clientWidth - ball.offsetWidth - 6;
-        const maxY = chassis.clientHeight - ball.offsetHeight - 16;
-        const nx = Math.max(6, Math.min(maxX, origLeft + dx));
-        const ny = Math.max(40, Math.min(maxY, origTop + dy));
-        ball.style.left = nx + 'px';
-        ball.style.top = ny + 'px';
-        ball.style.right = 'auto';
-        ball.style.bottom = 'auto';
-      };
-
-      const onUp = () => {
-        if (!dragging) return;
-        dragging = false;
-        if (!moved) {
-          switchTab('home');
-        }
-      };
-
-      ball.addEventListener('mousedown', onDown);
-      window.addEventListener('mousemove', onMove);
-      window.addEventListener('mouseup', onUp);
-      ball.addEventListener('touchstart', onDown, { passive: true });
-      window.addEventListener('touchmove', onMove, { passive: false });
-      window.addEventListener('touchend', onUp);
-    })();
 
     initRender();
       closeModal('backupModal');
@@ -5042,8 +5087,10 @@
       const now = new Date();
       el.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
     }
-    updatePhoneClock();
-    setInterval(updatePhoneClock, 15000);
+    document.addEventListener('DOMContentLoaded', () => {
+      updatePhoneClock();
+      setInterval(updatePhoneClock, 60 * 1000);
+    });
 
     function adjustMobileChatHeight() {
       // Flexbox inside .phone-chassis automatically fits chat 100% cleanly on both desktop mini-phone & real mobile!
@@ -5060,8 +5107,7 @@
       });
       document.body.classList.toggle('on-chat-tab', tab === 'ai');
       document.body.classList.toggle('hide-fab', true);
-      const fb = document.getElementById('floatingHomeBall');
-      if (fb) fb.style.display = (tab === 'home') ? 'none' : 'flex';
+
       const containerEl = document.querySelector('.phone-chassis .container');
       if (containerEl) containerEl.scrollTop = 0;
 
@@ -5658,7 +5704,7 @@
         document.getElementById('quizItemStatusTag').textContent = '';
         box.innerHTML = `
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
-            <input type="text" id="pracSearchInput" value="${escAttr(kw)}" placeholder="🔍 搜索已出过的题目或考点..." style="flex:1;min-width:150px;padding:7px 12px;font-size:14px !important;" oninput="renderQuizQuestion()" />
+            <input type="text" id="pracSearchInput" value="${escAttr(kw)}" placeholder="🔍 搜索已出过的题目或考点..." style="flex:1;min-width:150px;padding:7px 12px;font-size:14px !important;" oninput="debouncedPracSearch(this)" />
             <button class="chip" onclick="toggleSelectAllPracticed(true)">☑️ 全选</button>
             <button class="chip" onclick="toggleSelectAllPracticed(false)">取消</button>
             <button class="btn-soft" style="padding:6px 11px;font-size:12px;" onclick="resetSelectedToUnpracticed()">🔄 放回待刷</button>
@@ -5992,8 +6038,10 @@
         const el = document.getElementById('aiPanel-' + p);
         if (!el) return;
         if (p === panel) {
+          el.classList.remove('ai-sub-hidden');
           el.style.display = (p === 'chat' || p === 'settings') ? 'flex' : 'block';
         } else {
+          el.classList.add('ai-sub-hidden');
           el.style.display = 'none';
         }
       });
@@ -6254,6 +6302,9 @@
       const triggeredTitles = triggered.map(t => t.title);
 
       state.chatHistory.push({ role: 'user', content: text });
+      if (state.chatHistory.length > MAX_CHAT_HISTORY) {
+        state.chatHistory = state.chatHistory.slice(-MAX_CHAT_HISTORY);
+      }
       renderCoachChat();
 
       const btn = document.getElementById('btnSendChat');
@@ -6327,6 +6378,8 @@
 
     function clearCoachChat() {
       state.chatHistory = [];
+      const box = document.getElementById('coachChatBox');
+      if (box) box.innerHTML = '';
       persistState();
       renderCoachChat();
     }
@@ -6529,11 +6582,11 @@
       const file = event.target.files?.[0];
       if (!file) return;
       try {
-        tempAvatarImg = await compressImageFile(file, 240, 0.85);
+        tempAvatarImg = await compressImage(file, 720, 0.55);
         updatePersonaAvatarPreview();
-        showToast('📷 头像图片已加载，点击下方「保存」生效！');
+        showToast('📷 头像图片已压缩加载，点击下方「保存」生效！');
       } catch (e) {
-        showToast('❌ 图片读取失败，请换一张试试');
+        showToast('❌ 头像压缩或读取失败，请换一张图片试试');
       } finally {
         event.target.value = '';
       }
@@ -6648,14 +6701,12 @@
 
     // API Config & Calls
     function getApiConfig() {
+      const def = { baseUrl: 'https://api.deepseek.com/v1', apiKey: '', model: 'deepseek-chat' };
       try {
-        return JSON.parse(localStorage.getItem('strawberry_jp_api_cfg')) || {
-          baseUrl: 'https://api.deepseek.com/v1',
-          apiKey: '',
-          model: 'deepseek-chat'
-        };
+        const parsed = safeJsonParse(localStorage.getItem('strawberry_jp_api_cfg'), null);
+        return (parsed && typeof parsed === 'object') ? { ...def, ...parsed } : def;
       } catch (e) {
-        return { baseUrl: 'https://api.deepseek.com/v1', apiKey: '', model: 'deepseek-chat' };
+        return def;
       }
     }
 
@@ -6678,7 +6729,7 @@
         apiKey: document.getElementById('apiKey').value.trim(),
         model: document.getElementById('apiModel').value.trim()
       };
-      localStorage.setItem('strawberry_jp_api_cfg', JSON.stringify(cfg));
+      try { localStorage.setItem('strawberry_jp_api_cfg', JSON.stringify(cfg)); } catch (e) { showToast('⚠️ 保存API配置失败：本地存储已满'); }
       closeModal('apiModal');
       showToast('🔌 API 设置已保存到本地！');
     }
@@ -6687,7 +6738,9 @@
       const cfg = getApiConfig();
       if (!cfg.apiKey) {
         openModal('apiModal');
-        throw new Error('请先在 API 设置中填写你的 API Key 哦～');
+        const msg = '请先在 API 设置中填写你的 API Key 哦～';
+        showToast('⚠️ ' + msg);
+        throw new Error(msg);
       }
       const body = {
         model: cfg.model || 'deepseek-chat',
@@ -6696,20 +6749,26 @@
       };
       if (jsonMode) body.response_format = { type: 'json_object' };
 
-      const res = await fetch(cfg.baseUrl + '/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + cfg.apiKey
-        },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error('接口请求失败 (' + res.status + '): ' + errText.slice(0, 120));
+      try {
+        const res = await fetch(cfg.baseUrl + '/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + cfg.apiKey
+          },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error('接口请求失败 (' + res.status + '): ' + errText.slice(0, 120));
+        }
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content || '';
+      } catch (err) {
+        const errMsg = err?.message || '网络请求异常，请检查网络或 API 地址';
+        showToast('❌ ' + errMsg);
+        throw err;
       }
-      const data = await res.json();
-      return data.choices?.[0]?.message?.content || '';
     }
 
 
@@ -6761,7 +6820,9 @@
         }
         msg.textContent = '✅ 成功拉取 ' + models.length + ' 个可用模型！可在下方下拉框直接点选～';
       } catch (e) {
-        msg.textContent = '❌ ' + e.message;
+        const errMsg = e?.message || '拉取模型失败，请检查网络或 API 配置';
+        msg.textContent = '❌ ' + errMsg;
+        showToast('❌ ' + errMsg);
       } finally {
         btn.disabled = false;
         btn.textContent = '🔄 拉取模型';
@@ -6777,7 +6838,7 @@
           apiKey: document.getElementById('apiKey').value.trim(),
           model: document.getElementById('apiModel').value.trim()
         };
-        localStorage.setItem('strawberry_jp_api_cfg', JSON.stringify(cfg));
+        try { localStorage.setItem('strawberry_jp_api_cfg', JSON.stringify(cfg)); } catch (e) { showToast('⚠️ 保存API配置失败：本地存储已满'); }
         const t0 = Date.now();
         const reply = await callChatApi([
           { role: 'system', content: buildFullSystemPrompt('') },
@@ -7079,7 +7140,9 @@
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'strawberry_japanese_notebook_' + new Date().toISOString().slice(0, 10) + '.json';
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const fileName = `草莓日语手账_${dateStr}.json`;
+      a.download = fileName;
       a.click();
       showToast('📤 备份文件已导出！');
     }
@@ -7144,6 +7207,19 @@
       persistState();
       showToast(next === 'tenshi' ? '✚ 已切换为水色天堂 / 天使界隈主题' : '🍓 已切换为草莓奶油主题');
     }
+
+
+    const debouncedRenderVocab = debounce(() => renderVocab(), 200);
+    const debouncedRenderAiVocab = debounce(() => renderAiVocabBook(), 200);
+    const debouncedPracSearch = debounce((inputEl) => {
+      const pos = inputEl ? inputEl.selectionStart : null;
+      renderQuizQuestion();
+      const nextEl = document.getElementById('pracSearchInput');
+      if (nextEl && pos !== null) {
+        nextEl.focus();
+        try { nextEl.setSelectionRange(pos, pos); } catch (e) {}
+      }
+    }, 220);
 
     function initRender() {
       applyAppTheme(state.theme || 'tenshi');
