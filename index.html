@@ -3892,19 +3892,33 @@
        V31: FROSTED GLASS & AIRY SPACING FOR ALL STUDY TABS
        (Excludes WeChat #tab-ai and Settings #tab-settings)
        ========================================================= */
-    .phone-chassis.study-glass-mode {
+    .phone-chassis.study-glass-mode:not(.home-has-bg) {
       background:
         radial-gradient(ellipse at 14% 10%, rgba(255, 214, 232, 0.85) 0%, transparent 52%),
         radial-gradient(ellipse at 86% 24%, rgba(224, 242, 254, 0.85) 0%, transparent 52%),
         radial-gradient(ellipse at 50% 88%, rgba(243, 232, 255, 0.82) 0%, transparent 56%),
         linear-gradient(180deg, #FFF5F9 0%, #F7F6FC 100%) !important;
     }
-    [data-theme="tenshi"] .phone-chassis.study-glass-mode {
+    [data-theme="tenshi"] .phone-chassis.study-glass-mode:not(.home-has-bg) {
       background:
         radial-gradient(ellipse at 15% 10%, rgba(186, 230, 253, 0.85) 0%, transparent 52%),
         radial-gradient(ellipse at 88% 22%, rgba(252, 231, 243, 0.65) 0%, transparent 50%),
         radial-gradient(ellipse at 45% 88%, rgba(219, 234, 254, 0.88) 0%, transparent 58%),
         linear-gradient(180deg, #EAF6FE 0%, #F5FAFF 52%, #EBF4FD 100%) !important;
+    }
+    .phone-chassis.home-has-bg.study-glass-mode {
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+    }
+    .phone-chassis.home-has-bg .app-sub-title {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      color: #1E293B !important;
     }
 
     .phone-chassis.study-glass-mode .container {
@@ -4582,7 +4596,7 @@
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <div>
               <div class="cute-font tenshi-pixel" id="homeWidgetTitle" style="font-size:18px;color:var(--pink-deep);line-height:1.25;">✚ 水色天堂 · 日语手账</div>
-              <div style="font-size:11.5px;color:var(--cocoa-light);margin-top:3px;">第 20 课进阶冲刺 · mizuiro study os ✧</div>
+              <div style="font-size:11.5px;color:var(--cocoa-light);margin-top:3px;">持续进阶学习 · 20课+ → N4 冲刺 ✧</div>
             </div>
             <button class="btn-pink" style="padding:6px 13px;font-size:12px;flex-shrink:0;" onclick="doDailyCheckin()">
               ✚ 打卡 <strong id="streakDays">1</strong>天
@@ -5348,19 +5362,19 @@
             <div class="form-group">
               <label class="form-label">难度档位</label>
               <select id="aiQuizDifficulty" style="width:100%;">
-                <option value="AUTO">🤖 智能自适应（根据历史正确率自动加难）</option>
-                <option value="L15_20">🔥 第15~20课进阶（普通形/て形/ない形/句型）</option>
+                <option value="AUTO">🤖 智能自适应（随历史正确率持续升级难度）</option>
+                <option value="L20_PLUS">🔥 20课以后持续进阶（普通形/と思う/時/条件/授受）</option>
                 <option value="N5_HARD">⚡ N5高难陷阱 & 复合长句辨析</option>
-                <option value="N4_BRIDGE">🚀 N4 衔接挑战（可能/意向/条件/授受）</option>
+                <option value="N4_BRIDGE">🚀 N4 衔接冲刺（可能/意向/条件/敬语入门）</option>
               </select>
             </div>
             <div class="form-group">
               <label class="form-label">考察专项</label>
               <select id="aiQuizFocus" style="width:100%;">
-                <option value="第14~20课综合语法与普通形转换">第14~20课综合 & 普通形</option>
-                <option value="易混助词（に/で/を/が/へ/と/から/まで）语境辨析">易混助词高阶语境辨析</option>
-                <option value="动词ます形与て形/ない形/辞書形/た形复合句">动词多形态复合句实战</option>
-                <option value="大家的日语15~25课中后段核心词汇与句型">大家的日语15~25课中后段</option>
+                <option value="大家的日语20课以后（21~25课及N4衔接）综合语法与普通形">20课以后（21~25课 & N4衔接）综合</option>
+                <option value="易混助词（に/で/を/が/へ/と/から/まで/より）语境辨析">易混助词高阶语境辨析</option>
+                <option value="动词多形态（普通形/て形/ない形/可能/意向/条件/授受）复合句">动词多形态复合句实战</option>
+                <option value="〜と思います/言います/時/と/たら/ても 进阶句型">〜と思います/時/と/たら/ても 句型</option>
               </select>
             </div>
             <div class="form-group">
@@ -6576,11 +6590,11 @@
     const DEFAULT_WORLDBOOK = [
       {
         id: 'wb1',
-        title: '学习者当前进度与能力档案（已学至第20课）',
+        title: '学习者持续进阶能力档案（已过第20课，持续向25课与N4迈进）',
         mode: 'constant',
         keys: '',
         enabled: true,
-        content: '学习者已经学完《大家的日语》上册第20课，学习越来越熟练，正在向 N5 满分及 N4 过渡冲刺！核心特征：1. 严禁出「私は学生です」「これは本です」这类1~5课过于幼稚简单的入门题！出题和对话请锁定【第14~20课及进阶混合难度】：包括て形/ない形/辞書形/た形活用、普通形（简体会话）、〜なければなりません、〜たことがあります、〜たり〜たりします、〜前に、以及易混助词（に/で/を/が/へ/と/から/まで）；2. 动词讲解仍可标注ます形作为对照锚点，且她已掌握「受身」和「使役」变形；3. 汉字认读很强，需要更有挑战性的语境辨析、长短句听读与细节纠错。'
+        content: '学习者已经学完《大家的日语》上册第20课，并且正在继续往下学习第21~25课及 N4 衔接内容！核心特征：1. 绝对不要把内容限制在20课以内，更严禁出「私は学生です」这类入门送分题！请随她的学习进度自然拓展到【第20~25课及 N4 进阶内容】：包括普通形（简体会话）、〜と思います/言います、名詞修飾（普通形+名词）、〜時/〜と/〜たら/〜ても、授受动词（あげます/もらいます/くれます）、可能形/意向形/受身形/使役形，以及易混助词辨析；2. 动词讲解仍可标注ます形作为对照锚点；3. 汉字认读很强，需要更有挑战性的语境辨析与细节纠错。'
       },
       {
         id: 'wb2',
@@ -6604,90 +6618,156 @@
       {
         id: 'q1',
         category: '助词专项',
-        level: '14~20课进阶',
+        level: '进阶实战',
         question: '図書館で 本を 借りる 時、カード（　）要ります。',
-        cn: '在图书馆借书的时候，需要借书卡。（第20课「要ります」自动词助词陷阱）',
+        cn: '在图书馆借书的时候，需要借书卡。（「要ります」自动词助词陷阱）',
         audio: '図書館で本を借りる時、カードが要ります。',
         answer: 'が',
-        options: ['が', 'を', 'に', 'で'],
+        options: ['を', 'が', 'に', 'で'],
         explain: '「要ります（需要）」和「分かります」一样，虽然中文像及物动词，但日语里对象必须用助词「が」，不能用「を」！'
       },
       {
         id: 'q2',
         category: '助词专项',
-        level: '14~20课进阶',
+        level: '进阶实战',
         question: '渋谷駅（　）電車を 降りて、地下鉄（　）乗り換えます。',
-        cn: '在涩谷站下电车，然后换乘地铁。（第16课离开点「を」vs 换乘目标「に」）',
+        cn: '在涩谷站下电车，然后换乘地铁。（离开载体「を」vs 换乘目标「に」）',
         audio: '渋谷駅で電車を降りて、地下鉄に乗り換えます。',
         answer: 'で / に',
-        options: ['で / に', 'に / を', 'を / で', 'から / を'],
+        options: ['に / を', 'を / で', 'で / に', 'から / を'],
         explain: '「電車を降ります」表示离开载体用「を」，动作发生站台用「で」；换乘到另一条线路的目标用「に乗り換えます」。'
       },
       {
         id: 'q3',
         category: '动词变形与句型',
-        level: '14~20课进阶',
+        level: '进阶实战',
         question: '日本へ 行く 前に、ビザを（　）なければなりません。',
-        cn: '去日本之前，必须申请签证。（第17课「〜なければなりません」+第18课「〜前に」）',
+        cn: '去日本之前，必须申请签证。（「〜なければなりません」+「〜前に」）',
         audio: '日本へ行く前に、ビザを取らなければなりません。',
         answer: '取ら',
-        options: ['取ら', '取り', '取る', '取って'],
+        options: ['取り', '取る', '取って', '取ら'],
         explain: '「〜なければなりません（必须…）」接在动词「ない形」去掉「ない」的词干后。「取ります」是第Ⅰ类动词，ない形为「取らない」→「取らなければなりません」。'
       },
       {
         id: 'q4',
         category: '动词变形与句型',
-        level: '14~20课进阶',
+        level: '进阶实战',
         question: '私は 富士山に（　）ことが あります。',
-        cn: '我曾经登过富士山。（第19课经历表达「た形＋ことがあります」）',
+        cn: '我曾经登过富士山。（经历表达「た形＋ことがあります」）',
         audio: '私は富士山に登ったことがあります。',
         answer: '登った',
-        options: ['登った', '登る', '登って', '登り'],
+        options: ['登る', '登った', '登って', '登り'],
         explain: '表示过去的经历「曾经做过某事」必须用「动词た形＋ことがあります」，且山峰目的地用「富士山に登ります」。'
       },
       {
         id: 'q5',
         category: '普通形与简体',
-        level: '第20课核心',
+        level: '普通形核心',
         question: '「明日、東京へ 行きますか。」を 普通形（简体）に すると？',
-        cn: '把「明日、東京へ行きますか。」变成第20课学习的普通形（简体会话）。',
+        cn: '把「明日、東京へ行きますか。」变成普通形（简体会话）。',
         audio: '明日、東京へ行く？',
         answer: '明日、東京へ 行く？',
-        options: ['明日、東京へ 行く？', '明日、東京へ 行くか。', '明日、東京へ 行った？', '明日、東京へ 行き？'],
-        explain: '第20课普通形规则：动词「ます形」变为「辞書形（行く）」，疑问句去掉「か」，句尾用升调「？」表示疑问！'
+        options: ['明日、東京へ 行くか。', '明日、東京へ 行った？', '明日、東京へ 行く？', '明日、東京へ 行き？'],
+        explain: '普通形规则：动词「ます形」变为「辞書形（行く）」，疑问句去掉「か」，句尾用升调「？」表示疑问！'
       },
       {
         id: 'q6',
         category: '普通形与简体',
-        level: '第20课核心',
+        level: '普通形核心',
         question: '「昨日は あまり 忙しくありませんでした。」の 普通形は どれですか。',
-        cn: '把い形容词过去否定礼貌体变成第20课普通形（简体）。',
+        cn: '把い形容词过去否定礼貌体变成普通形（简体）。',
         audio: '昨日はあまり忙しくなかった。',
         answer: '昨日は あまり 忙しくなかった。',
-        options: ['昨日は あまり 忙しくなかった。', '昨日は あまり 忙しくないだった。', '昨日は あまり 忙しかった。', '昨日は あまり 忙しくありません。'],
+        options: ['昨日は あまり 忙しくないだった。', '昨日は あまり 忙しかった。', '昨日は あまり 忙しくありません。', '昨日は あまり 忙しくなかった。'],
         explain: 'い形容词的过去否定普通形：把「〜くありませんでした」直接换成「〜くなかった」，后面不加「だった」！'
       },
       {
         id: 'q7',
         category: '助词专项',
-        level: '14~20课进阶',
+        level: '进阶实战',
         question: 'パスポートを（　）ないで ください。',
-        cn: '请不要忘记护照。（第17课「〜ないでください」+ 第Ⅱ类动词区分）',
+        cn: '请不要忘记护照。（「〜ないでください」+ 第Ⅱ类动词区分）',
         audio: 'パスポートを忘れないでください。',
         answer: '忘れ',
-        options: ['忘れ', '忘ら', '忘れて', '忘れる'],
+        options: ['忘ら', '忘れ', '忘れて', '忘れる'],
         explain: '「忘れます」是第Ⅱ类一段动词，ない形直接去掉「ます」加「ない」→「忘れないでください」。'
       },
       {
         id: 'q8',
         category: '动词变形与句型',
-        level: '14~20课进阶',
+        level: '进阶实战',
         question: '休みの 日は 絵を（　）、音楽を（　）します。',
-        cn: '休息日画画啦、听听音乐之类的。（第19课「〜たり、〜たりします」）',
+        cn: '休息日画画啦、听听音乐之类的。（「〜たり、〜たりします」）',
         audio: '休みの日は絵を描いたり、音楽を聞いたりします。',
         answer: '描いたり / 聞いたり',
-        options: ['描いたり / 聞いたり', '描いて / 聞いて', '描きたり / 聞きたり', '描くたり / 聞くたり'],
+        options: ['描いて / 聞いて', '描きたり / 聞きたり', '描いたり / 聞いたり', '描くたり / 聞くたり'],
         explain: '「〜たり〜たりします」由「た形」＋「り」构成：「描きます」音便为「描いた」→「描いたり」，「聞きます」音便为「聞いた」→「聞いたり」。'
+      },
+      {
+        id: 'q9',
+        category: '普通形与简体',
+        level: '21~25课进阶',
+        question: '明日は 午後から 雨が（　）と 思います。',
+        cn: '我觉得明天下午开始会下雨。（第21课「普通形＋と思います」）',
+        audio: '明日は午後から雨が降ると思います。',
+        answer: '降る',
+        options: ['降ります', '降って', '降る', '降ろう'],
+        explain: '第21课核心句型「〜と思います（我觉得…）」前面必须接普通形！表示将来的推测用动词「辞書形（降る）」。'
+      },
+      {
+        id: 'q10',
+        category: '普通形与简体',
+        level: '21~25课进阶',
+        question: 'これは 私が 先週 京都で（　）写真です。',
+        cn: '这是我上周在京都拍的照片。（第22课动词普通形修饰名词）',
+        audio: 'これは私が先週京都で撮った写真です。',
+        answer: '撮った',
+        options: ['撮ります', '撮った', '撮って', '撮り'],
+        explain: '第22课核心语法：用句子修饰名词时，修饰语必须用普通形！上周已经拍完的动作要用过去式普通形「撮った」。'
+      },
+      {
+        id: 'q11',
+        category: '动词变形与句型',
+        level: '21~25课进阶',
+        question: 'この ボタンを（　）、お釣りが 出ます。',
+        cn: '一按这个按钮，零钱就会出来。（第23课条件「辞書形＋と」必然结果）',
+        audio: 'このボタンを押すと、お釣りが出ます。',
+        answer: '押すと',
+        options: ['押せば', '押したら', '押して', '押すと'],
+        explain: '第23课「动词辞書形＋と」表示机械操作、自然规律或指路时的必然结果（一…就…），「押します」的辞書形是「押す」。'
+      },
+      {
+        id: 'q12',
+        category: '动词变形与句型',
+        level: '21~25课进阶',
+        question: '雨の 日、友達が 駅まで 車で（　）。',
+        cn: '下雨天，朋友开车送我到了车站。（第24课「〜てくれました」别人为我做某事）',
+        audio: '雨の日、友達が駅まで車で送ってくれました。',
+        answer: '送ってくれました',
+        options: ['送ってあげました', '送ってもらいました', '送ってくれました', '送りました'],
+        explain: '第24课授受表达：主语是「友達が（别人）」，动作受益者是「我」，必须用「动词て形＋くれました」！'
+      },
+      {
+        id: 'q13',
+        category: '动词变形与句型',
+        level: '21~25课进阶',
+        question: '日本へ（　）、富士山に 登りたいです。',
+        cn: '如果去了日本，我想登富士山。（第25课条件形「〜たら」假定条件）',
+        audio: '日本へ行ったら、富士山に登りたいです。',
+        answer: '行ったら',
+        options: ['行ったら', '行くと', '行くなら', '行った時'],
+        explain: '第25课「动词た形＋ら」表示假定条件（如果…的话），「行きます」的た形是「行った」→「行ったら」。'
+      },
+      {
+        id: 'q14',
+        category: '助词专项',
+        level: '21~25课进阶',
+        question: '先生（　）作文の 間違いを 直して いただきました。',
+        cn: '请老师帮我修改了作文里的错误。（第24课授受对象助词「に」）',
+        audio: '先生に作文の間違いを直していただきました。',
+        answer: 'に',
+        options: ['が', 'を', 'で', 'に'],
+        explain: '在「〜てもらいます / 〜ていただきます（请别人为我做某事）」句型中，动作的执行者（老师）要用助词「に」标示。'
       }
     ];
 
@@ -6751,6 +6831,10 @@
       checkins: [new Date().toISOString().slice(0, 10)],
       quizBank: BUILTIN_QUIZ_BANK,
       wrongQuizIds: [],
+      practicedHistory: {},
+      vcStats: {},
+      dictStats: {},
+      hideQuizTranslation: false,
       chatHistory: [],
       aiVocabs: [],
       autoCollectAiVocab: true,
@@ -7208,12 +7292,17 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
             if (toAdd.length) {
               merged.vocabs = [...(merged.vocabs || []), ...toAdd];
             }
-            // Upgrade legacy q1..q6 basic questions to Lesson 20+ intermediate bank while preserving AI/custom questions
-            if (!merged._upgradedToL20Quiz) {
-              const customOrAi = (merged.quizBank || []).filter(q => !['q1','q2','q3','q4','q5','q6'].includes(q.id));
-              merged.quizBank = [...customOrAi, ...BUILTIN_QUIZ_BANK];
-              merged._upgradedToL20Quiz = true;
+            // Ensure new built-in progressive questions (q1..q14) exist without overwriting user's practicedHistory or custom questions
+            if (!merged._upgradedToL25Quiz) {
+              const existingIds = new Set((merged.quizBank || []).map(q => q.id));
+              const missingBuiltins = BUILTIN_QUIZ_BANK.filter(q => !existingIds.has(q.id));
+              merged.quizBank = [...(merged.quizBank || []), ...missingBuiltins];
+              merged._upgradedToL25Quiz = true;
             }
+            if (!merged.vcStats || typeof merged.vcStats !== 'object') merged.vcStats = {};
+            if (!merged.dictStats || typeof merged.dictStats !== 'object') merged.dictStats = {};
+            if (!merged.practicedHistory || typeof merged.practicedHistory !== 'object') merged.practicedHistory = {};
+            if (typeof merged.hideQuizTranslation !== 'boolean') merged.hideQuizTranslation = false;
             if (!Array.isArray(merged.wxFriends) || !merged.wxFriends.length) {
               merged.wxFriends = JSON.parse(JSON.stringify(DEFAULT_WX_FRIENDS));
               // Preserve user's previous custom avatar/name if they customized it
@@ -7570,7 +7659,13 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
       const { verb, targetForm } = vcCurrent;
       const [kanjiAns, kanaAns] = verb.f[targetForm];
-      document.getElementById('vcStatsPill').textContent = `连对 ${vcStreak} 题 🔥 · 累计答对 ${vcTotalRight} 题`;
+      if (!state.vcStats) state.vcStats = {};
+      const vStat = state.vcStats[verb.masu] || { tested: 0, right: 0, wrong: 0 };
+      const allVcVals = Object.values(state.vcStats);
+      const totVcTested = allVcVals.reduce((s, r) => s + (r.tested || 0), 0);
+      const totVcRight = allVcVals.reduce((s, r) => s + (r.right || 0), 0);
+      const totVcWrong = allVcVals.reduce((s, r) => s + (r.wrong || 0), 0);
+      document.getElementById('vcStatsPill').textContent = `总已考 ${totVcTested} 次 · 对 ${totVcRight} / 错 ${totVcWrong} · 连对 ${vcStreak} 🔥`;
 
       const groupPickerHtml = `
         <div style="margin-bottom:18px;">
@@ -7584,8 +7679,11 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       `;
 
       const verbHeaderHtml = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;">
-          <span class="tag tag-lemon">目标活用形：${esc(targetForm)}</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <span class="tag tag-lemon">目标活用形：${esc(targetForm)}</span>
+            <span class="tag tag-lavender">📊 已考 ${vStat.tested} 次 · 对 ${vStat.right} / 错 ${vStat.wrong}</span>
+          </div>
           <button type="button" class="chip" style="padding:3px 9px;font-size:11px;color:#D9385A;" onclick="deleteCurrentVcVerb()" title="从变形词库删除这个词">🗑️ 移出词库</button>
         </div>
         <div style="text-align:center;margin-bottom:14px;">
@@ -7913,6 +8011,16 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const [kanjiAns, kanaAns] = verb.f[targetForm];
       const groupNames = { '1': '第Ⅰ类（五段动词）', '2': '第Ⅱ类（一段动词）', '3': '第Ⅲ类（カ/サ变动词）' };
 
+      if (!state.vcStats) state.vcStats = {};
+      if (!state.vcStats[verb.masu]) state.vcStats[verb.masu] = { tested: 0, right: 0, wrong: 0 };
+      const vRec = state.vcStats[verb.masu];
+      if (!isReveal) {
+        vRec.tested = (vRec.tested || 0) + 1;
+        if (allOk) vRec.right = (vRec.right || 0) + 1;
+        else vRec.wrong = (vRec.wrong || 0) + 1;
+        persistState();
+      }
+
       if (allOk) {
         vcStreak++;
         vcTotalRight++;
@@ -7921,7 +8029,11 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         vcStreak = 0;
       }
 
-      document.getElementById('vcStatsPill').textContent = `连对 ${vcStreak} 题 🔥 · 累计答对 ${vcTotalRight} 题`;
+      const allVcVals = Object.values(state.vcStats);
+      const totVcTested = allVcVals.reduce((s, r) => s + (r.tested || 0), 0);
+      const totVcRight = allVcVals.reduce((s, r) => s + (r.right || 0), 0);
+      const totVcWrong = allVcVals.reduce((s, r) => s + (r.wrong || 0), 0);
+      document.getElementById('vcStatsPill').textContent = `总已考 ${totVcTested} 次 · 对 ${totVcRight} / 错 ${totVcWrong} · 连对 ${vcStreak} 🔥`;
 
       const status = isReveal ? 'reveal' : (allOk ? 'ok' : 'err');
       const title = isReveal
@@ -7942,6 +8054,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         subAnswerHtml: `读音：${esc(kanaAns)} ｜ 目标：${esc(targetForm)}`,
         detailHtml: `
           <div>📌 <strong>动词归类：</strong>${esc(verb.masu)} 属于 <strong>${groupNames[verb.g]}</strong></div>
+          <div style="margin-top:4px;font-size:12px;color:var(--pink-deep);">📊 本词战绩：已考 ${vRec.tested} 次 · 做对 ${vRec.right} 次 · 做错 ${vRec.wrong} 次</div>
           <div style="margin-top:6px;color:var(--cocoa-light);">💡 <strong>变形口诀：</strong>${esc(verb.tip)}</div>
         `,
         onNext: nextVcQuestion
@@ -8704,7 +8817,13 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         return `
         <div class="item-card ${isLearned ? 'mastered' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:5px;flex-wrap:wrap;">
-            <span class="tag">${esc(v.pos || '生词')}</span>
+            <span class="tag">${esc(v.pos || '生词')}</span>${(() => {
+              const ds = (state.dictStats || {})[v.id] || { tested: 0, right: 0, wrong: 0 };
+              const studied = (v.reviewCount || 0) + (ds.tested || 0);
+              return (studied > 0 || ds.tested > 0)
+                ? `<span class="tag tag-lavender" style="font-size:11px;">已背${studied}次·已考${ds.tested}次(对${ds.right}/错${ds.wrong})</span>`
+                : '';
+            })()}
             <div style="display:flex;gap:4px;align-items:center;">
               <button class="${isLearned ? 'btn-mint' : 'btn-soft'}" style="padding:4px 9px;font-size:11.5px;" onclick="toggleMastered('${v.id}')">
                 ${isLearned ? '🌟 已背' : '✅ 标已背'}
@@ -8841,11 +8960,22 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const isSentence = poolType === 'SENTENCE' && item.example;
       const targetAudio = isSentence ? item.example : (item.kana || item.word);
 
-      document.getElementById('dictStatsPill').textContent = `进度 ${dictIndex + 1} / ${pool.length} · 已对 ${dictCorrectCount}`;
+      if (!state.dictStats) state.dictStats = {};
+      const dRec = state.dictStats[item.id] || { tested: 0, right: 0, wrong: 0 };
+      const studiedCnt = (item.reviewCount || 0) + (dRec.tested || 0);
+      const allDictVals = Object.values(state.dictStats);
+      const totDictTested = allDictVals.reduce((s, r) => s + (r.tested || 0), 0);
+      const totDictRight = allDictVals.reduce((s, r) => s + (r.right || 0), 0);
+      const totDictWrong = allDictVals.reduce((s, r) => s + (r.wrong || 0), 0);
+
+      document.getElementById('dictStatsPill').textContent = `进度 ${dictIndex + 1}/${pool.length} · 总已考 ${totDictTested} 次 · 对 ${totDictRight} / 错 ${totDictWrong}`;
 
       box.innerHTML = `
         <div style="text-align:center;margin-bottom:14px;">
-          <span class="tag" style="margin-bottom:8px;">${isSentence ? '整句听写挑战' : esc(item.pos || '单词听写')}</span>
+          <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="tag">${isSentence ? '整句听写挑战' : esc(item.pos || '单词听写')}</span>
+            <span class="tag tag-lavender">📊 已考 ${dRec.tested} 次 · 已背 ${studiedCnt} 次 · 做对 ${dRec.right} 次 · 做错 ${dRec.wrong} 次</span>
+          </div>
           ${dictMode === 'listen' ? `
             <div style="margin:10px 0;">
               <button class="btn-pink" style="font-size:16px;padding:12px 24px;" onclick="speakJp('${escAttr(targetAudio)}')">
@@ -8909,10 +9039,20 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const isCorrect = validAnswers.includes(userVal);
       const audioText = isSentence ? item.example : (item.kana || item.word);
 
+      if (!state.dictStats) state.dictStats = {};
+      if (!state.dictStats[item.id]) state.dictStats[item.id] = { tested: 0, right: 0, wrong: 0 };
+      const dStat = state.dictStats[item.id];
+      dStat.tested = (dStat.tested || 0) + 1;
       if (isCorrect) {
+        dStat.right = (dStat.right || 0) + 1;
         dictCorrectCount++;
         recordTodayPractice(1);
+      } else {
+        dStat.wrong = (dStat.wrong || 0) + 1;
+        persistState();
       }
+      const _allDV = Object.values(state.dictStats || {});
+      document.getElementById('dictStatsPill').textContent = `进度 ${dictIndex + 1}/${pool.length} · 总已考 ${_allDV.reduce((s,r)=>s+(r.tested||0),0)} 次 · 对 ${_allDV.reduce((s,r)=>s+(r.right||0),0)} / 错 ${_allDV.reduce((s,r)=>s+(r.wrong||0),0)}`;
 
       const refTarget = isSentence ? normalizeJp(item.example) : normalizeJp(item.kana || item.word);
       let diffHtml = '';
@@ -9120,6 +9260,49 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       showToast(`🔄 已将 ${ids.length} 道题放回「🆕 待刷题库」`);
     }
 
+    const _quizShuffledOptionsMap = new Map();
+    let _quizPeekedCnIds = new Set();
+
+    function getShuffledQuizOptions(q) {
+      const rec = (state.practicedHistory || {})[q.id];
+      const attemptKey = `${q.id}_${rec ? rec.count : 0}`;
+      if (_quizShuffledOptionsMap.has(attemptKey)) {
+        return _quizShuffledOptionsMap.get(attemptKey);
+      }
+      const arr = Array.isArray(q.options) ? [...q.options] : [];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      _quizShuffledOptionsMap.set(attemptKey, arr);
+      return arr;
+    }
+
+    function toggleQuizTranslationVisibility() {
+      state.hideQuizTranslation = !state.hideQuizTranslation;
+      _quizPeekedCnIds.clear();
+      persistState();
+      renderQuizQuestion();
+      showToast(state.hideQuizTranslation ? '🙈 已开启「答题前隐藏翻译」' : '👀 已恢复显示题目翻译');
+    }
+
+    function peekQuizTranslation(qId) {
+      _quizPeekedCnIds.add(qId);
+      const el = document.getElementById('quizCnBox_' + qId);
+      if (el) {
+        el.classList.remove('masked');
+        el.classList.add('revealed');
+      }
+    }
+
+    function getQuizItemCounts(rec) {
+      if (!rec) return { tested: 0, right: 0, wrong: 0 };
+      const tested = rec.count || 0;
+      const right = typeof rec.rightCount === 'number' ? rec.rightCount : (rec.lastCorrect ? tested : 0);
+      const wrong = typeof rec.wrongCount === 'number' ? rec.wrongCount : (!rec.lastCorrect ? tested : 0);
+      return { tested, right, wrong };
+    }
+
     function renderQuizQuestion() {
       updatePracticeStatsUI();
       computeAdaptiveQuizProfile();
@@ -9127,7 +9310,12 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const box = document.getElementById('quizMainBox');
       const navBar = document.getElementById('quizNavBar');
 
-      // Rich archive view for "📜 已出题库" (supports search, batch delete, single delete, edit, re-do)
+      const allHistVals = Object.values(state.practicedHistory || {});
+      const totQuizTested = allHistVals.reduce((s, r) => s + getQuizItemCounts(r).tested, 0);
+      const totQuizRight = allHistVals.reduce((s, r) => s + getQuizItemCounts(r).right, 0);
+      const totQuizWrong = allHistVals.reduce((s, r) => s + getQuizItemCounts(r).wrong, 0);
+
+      // Rich archive view for "📜 已出题库"
       if (quizCategory === 'PRACTICED' && !singleReviewQuizId) {
         navBar.style.display = 'none';
         const practicedMap = state.practicedHistory || {};
@@ -9140,7 +9328,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         const kw = (document.getElementById('pracSearchInput')?.value || '').trim().toLowerCase();
         const filtered = list.filter(q => !kw || (q.question || '').toLowerCase().includes(kw) || (q.cn || '').toLowerCase().includes(kw) || (q.explain || '').toLowerCase().includes(kw));
 
-        document.getElementById('quizProgressLabel').textContent = `📜 已出题库共 ${list.length} 题（不会在刷题中重复出现，可随时查阅或勾选删除）`;
+        document.getElementById('quizProgressLabel').textContent = `📜 已出题库共 ${list.length} 题 · 总已考 ${totQuizTested} 次（做对 ${totQuizRight} / 做错 ${totQuizWrong}）`;
         document.getElementById('quizItemStatusTag').textContent = '';
         box.innerHTML = `
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
@@ -9151,15 +9339,16 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
             <button class="btn-outline" style="padding:6px 11px;font-size:12px;color:#D9385A;" onclick="deleteSelectedPracticedQuizzes()">🗑️ 删除选中</button>
           </div>
           ${filtered.length ? filtered.map((q, idx) => {
-            const rec = practicedMap[q.id] || {};
+            const rec = practicedMap[q.id];
+            const c = getQuizItemCounts(rec);
             return `
               <div class="item-card" style="margin-bottom:10px;background:#fff;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                  <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                  <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;flex-wrap:wrap;">
                     <input type="checkbox" class="prac-del-chk" value="${q.id}" style="width:18px !important;height:18px !important;accent-color:var(--pink-main);" />
                     <span class="tag tag-lavender">${esc(q.category)}</span>
-                    <span class="tag ${rec.lastCorrect ? 'tag-mint' : ''}">
-                      ${rec.lastCorrect ? '✅ 答对' : '❌ 答错'} · ${rec.count || 1}次
+                    <span class="tag ${rec?.lastCorrect ? 'tag-mint' : ''}">
+                      已考 ${c.tested} 次 · 做对 ${c.right} 次 · 做错 ${c.wrong} 次
                     </span>
                   </label>
                   <div style="display:flex;gap:5px;flex-wrap:wrap;">
@@ -9181,7 +9370,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
       if (!list.length) {
         navBar.style.display = 'none';
-        document.getElementById('quizProgressLabel').textContent = '🎉 当前分类已全部刷完！';
+        document.getElementById('quizProgressLabel').textContent = `🎉 当前分类已全部刷完！（总已考 ${totQuizTested} 次 · 对 ${totQuizRight} / 错 ${totQuizWrong}）`;
         document.getElementById('quizItemStatusTag').textContent = '';
         box.innerHTML = quizCategory === 'WRONG'
           ? '<p style="text-align:center;color:var(--mint-text);font-weight:700;">🎉 错题本目前是空的！继续保持全对战绩吧～</p>'
@@ -9206,13 +9395,15 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       if (quizIndex < 0) quizIndex = list.length - 1;
       const q = list[quizIndex];
       const practicedRec = (state.practicedHistory || {})[q.id];
+      const qCounts = getQuizItemCounts(practicedRec);
+      const shuffledOpts = getShuffledQuizOptions(q);
+      const letters = ['A', 'B', 'C', 'D'];
+      const hideCn = !!state.hideQuizTranslation && !_quizPeekedCnIds.has(q.id);
 
       document.getElementById('quizProgressLabel').textContent = singleReviewQuizId
-        ? `🔄 单题重练模式（来自已出题库）`
-        : `待刷剩余 ${list.length} 题（第 ${quizIndex + 1} 题） · 连对 ${quizStreak} 题 🔥`;
-      document.getElementById('quizItemStatusTag').textContent = practicedRec
-        ? `📜 已练 ${practicedRec.count} 次`
-        : '🆕 全新未刷题（做完自动进已出题库）';
+        ? `🔄 单题重练模式（总已考 ${totQuizTested} 次 · 对 ${totQuizRight} / 错 ${totQuizWrong}）`
+        : `待刷剩余 ${list.length} 题（第 ${quizIndex + 1} 题） · 总已考 ${totQuizTested} 次（对 ${totQuizRight} / 错 ${totQuizWrong}）`;
+      document.getElementById('quizItemStatusTag').textContent = `📊 本题：已考 ${qCounts.tested} 次 · 做对 ${qCounts.right} 次 · 做错 ${qCounts.wrong} 次`;
 
       box.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
@@ -9222,17 +9413,27 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
             ${q.level ? `<span class="tag tag-lemon">${esc(q.level)}</span>` : ''}
           </div>
           <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <button class="${state.hideQuizTranslation ? 'btn-pink' : 'btn-soft'}" style="padding:4px 10px;font-size:12px;" onclick="toggleQuizTranslationVisibility()">
+              ${state.hideQuizTranslation ? '👀 显示翻译' : '🙈 隐藏翻译'}
+            </button>
             <button class="btn-outline" style="padding:4px 10px;font-size:12px;" onclick="openEditQuizModal('${q.id}')">✏️ 修改</button>
             <button class="btn-outline" style="padding:4px 10px;font-size:12px;color:#D9385A;" onclick="deleteQuizById('${q.id}')">🗑️ 删除</button>
             ${q.audio ? `<button class="btn-soft" style="padding:4px 11px;font-size:12px;" onclick="speakJp('${escAttr(q.audio)}')">🔊 朗读</button>` : ''}
           </div>
         </div>
         <div style="font-size:20px;font-weight:700;margin:10px 0 8px;color:var(--cocoa);line-height:2.05;">${renderSentenceRuby(q.question)}</div>
-        <div style="font-size:13px;color:var(--cocoa-light);margin-bottom:14px;">${esc(q.cn || '')}</div>
+        ${q.cn ? `
+          <div style="margin-bottom:14px;">
+            <span id="quizCnBox_${q.id}" class="${hideCn ? 'masked' : ''}" style="font-size:13px;color:var(--cocoa-light);display:inline-block;padding:3px 8px;border-radius:10px;" onclick="peekQuizTranslation('${q.id}')" title="${hideCn ? '点击临时查看中文翻译' : ''}">
+              ${esc(q.cn)}
+            </span>
+            ${hideCn ? `<span style="font-size:11.5px;color:var(--pink-deep);margin-left:6px;">🙈 翻译已隐藏（答题后自动显示，点色块可偷看）</span>` : ''}
+          </div>
+        ` : ''}
         <div id="quizOptionsWrap">
-          ${q.options.map(opt => `
+          ${shuffledOpts.map((opt, idx) => `
             <button class="quiz-option" data-opt="${escAttr(opt)}" onclick="submitQuizAnswer(this, '${escAttr(opt)}', '${q.id}')">
-              <span style="line-height:1.9;">${renderSentenceRuby(opt)}</span>
+              <span style="line-height:1.9;"><strong>${letters[idx] || ''}.</strong> ${renderSentenceRuby(opt)}</span>
             </button>
           `).join('')}
         </div>
@@ -9252,17 +9453,33 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const allBtns = document.querySelectorAll('#quizOptionsWrap .quiz-option');
       allBtns.forEach(b => b.disabled = true);
 
+      // Automatically reveal translation once answered
+      const cnEl = document.getElementById('quizCnBox_' + q.id);
+      if (cnEl) {
+        cnEl.classList.remove('masked');
+        cnEl.classList.add('revealed');
+      }
+
       const isRight = chosen === q.answer;
       if (!state.wrongQuizIds) state.wrongQuizIds = [];
       if (!state.practicedHistory) state.practicedHistory = {};
 
-      const prevRec = state.practicedHistory[q.id] || { count: 0 };
+      const prevRec = state.practicedHistory[q.id];
+      const prevCounts = getQuizItemCounts(prevRec);
+      const nextTested = prevCounts.tested + 1;
+      const nextRight = prevCounts.right + (isRight ? 1 : 0);
+      const nextWrong = prevCounts.wrong + (isRight ? 0 : 1);
+
       state.practicedHistory[q.id] = {
-        count: prevRec.count + 1,
+        count: nextTested,
+        rightCount: nextRight,
+        wrongCount: nextWrong,
         lastCorrect: isRight,
         lastDate: new Date().toISOString().slice(0, 10)
       };
       quizJustAnsweredId = q.id;
+
+      document.getElementById('quizItemStatusTag').textContent = `📊 本题：已考 ${nextTested} 次 · 做对 ${nextRight} 次 · 做错 ${nextWrong} 次`;
 
       if (isRight) {
         btn.classList.add('correct');
@@ -9290,7 +9507,8 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const exp = document.getElementById('quizExplainBox');
       exp.style.display = 'block';
       exp.innerHTML = `
-        <strong>${isRight ? '🎉 回答正确！此题已自动归入「📜 已出题库」（不会重复）' : '📕 已记入错题本 & 「📜 已出题库」 · 正确答案：' + renderSentenceRuby(q.answer)}</strong><br/>
+        <strong>${isRight ? '🎉 回答正确！此题已自动归入「📜 已出题库」' : '📕 已记入错题本 & 「📜 已出题库」 · 正确答案：' + renderSentenceRuby(q.answer)}</strong>
+        <span style="font-size:12px;color:var(--pink-deep);margin-left:6px;">（本题累计：已考 ${nextTested} 次 · 做对 ${nextRight} 次 · 做错 ${nextWrong} 次）</span><br/>
         ${renderSentenceRuby(q.explain)}
       `;
     }
@@ -9301,7 +9519,6 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         setQuizCategory('PRACTICED');
         return;
       }
-      // If user just answered in an unpracticed queue, the answered question was removed from the queue, so keep quizIndex at same slot to avoid skipping!
       if (quizJustAnsweredId && quizCategory !== 'WRONG' && quizCategory !== 'PRACTICED') {
         quizJustAnsweredId = null;
       } else {
@@ -9323,15 +9540,15 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       const recentErrors = ((state.errorLogs && state.errorLogs.quiz) || []).slice(0, 5).map(e => e.question).join('；');
       const selDiff = document.getElementById('aiQuizDifficulty')?.value || 'AUTO';
 
-      let diffLabel = '进阶实战（第15~20课）';
-      let diffInstruction = '学习者已经学完《大家的日语》上册第20课，正确率高达 ' + acc + '%（已练 ' + total + ' 题）。请绝对不要出1~10课的简单入门题！请出【第15~20课进阶难度】题目：句型要包含上下文语境、双空辨析、普通形（简体）转换、て形/ない形/辞書形/た形活用、〜なければなりません、〜たことがあります、〜たり〜たりします、以及易混助词陷阱，干扰项必须具有很强的迷惑性。';
+      let diffLabel = '持续进阶实战（20课+ → N4）';
+      let diffInstruction = '学习者已经学完《大家的日语》上册第20课并正在继续往下学习第21~25课及 N4 衔接内容，历史正确率 ' + acc + '%（已练 ' + total + ' 题）。请绝对不要把题目限制在20课以内，也绝对不要出1~10课的简单入门题！请出【20课以后（21~25课及N4衔接）进阶实战题】：涵盖普通形、〜と思います/言います、名詞修飾、〜時/〜と/〜たら/〜ても、授受动词（あげます/もらいます/くれます）、可能/意向/条件形，以及易混助词陷阱，干扰项必须具有很强的迷惑性。';
 
-      if (selDiff === 'N5_HARD' || (selDiff === 'AUTO' && total >= 8 && acc >= 80)) {
+      if (selDiff === 'N5_HARD') {
         diffLabel = '⚡ N5高难陷阱 & 复合句（正确率 ' + acc + '%）';
         diffInstruction = '学习者目前做题正确率高达 ' + acc + '%，基础非常扎实！请显著提高难度，出【JLPT N5 真题压轴级 & 复合长句陷阱题】：每道题至少融合2个语法点或易混助词（如自動詞が vs 他動詞を、に vs で、普通形接续、否定疑问等），选项设计要考察细微语感，绝不出送分题！';
-      } else if (selDiff === 'N4_BRIDGE' || (selDiff === 'AUTO' && total >= 20 && acc >= 88)) {
-        diffLabel = '🚀 N4 衔接挑战级（正确率 ' + acc + '%）';
-        diffInstruction = '学习者已熟练掌握前20课（正确率 ' + acc + '%），请出【第20~25课及 N4 衔接挑战题】：涵盖普通形接と思います/言います、修饰名词的简体小句、授受动词（あげます/もらいます/くれます）、可能形与意向形实战。';
+      } else if (selDiff === 'N4_BRIDGE' || (selDiff === 'AUTO' && total >= 12 && acc >= 82)) {
+        diffLabel = '🚀 N4 进阶冲刺级（正确率 ' + acc + '%）';
+        diffInstruction = '学习者正持续向 N4 进阶冲刺（正确率 ' + acc + '%），请出【第21~25课及 N4 进阶挑战题】：涵盖普通形接と思います/言います、修饰名词的简体小句、授受动词（あげます/もらいます/くれます）、条件形（〜と/〜たら/〜ば）、可能形、意向形及基础敬语实战。';
       }
 
       const badge = document.getElementById('adaptiveDifficultyBadge');
@@ -9341,33 +9558,42 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
 
     async function aiGeneratePracticeSet() {
       const btn = document.getElementById('btnAiGenQuiz');
-      const focus = document.getElementById('aiQuizFocus')?.value || '第14~20课综合语法';
+      const focus = document.getElementById('aiQuizFocus')?.value || '大家的日语20课以后（21~25课及N4衔接）综合语法';
       const custom = document.getElementById('aiQuizCustomTopic')?.value.trim() || '';
       const topicDesc = custom ? `${focus}（重点结合：${custom}）` : focus;
       const profile = computeAdaptiveQuizProfile();
 
       btn.disabled = true;
       btn.textContent = '⏳ 进阶出题中...';
-      showToast('🐶 正在根据你的第20课水平生成 5 道高阶练习题...');
+      showToast('🐶 正在根据你的最新学习进度生成 5 道进阶题...');
       try {
         const existingStems = (state.quizBank || []).slice(0, 25).map(q => q.question).join(' | ');
         const errHint = profile.recentErrors ? `\n她最近做错过的题目参考（可出全新变式巩固）：${profile.recentErrors}` : '';
         const raw = await callChatApi([
           { role: 'system', content: buildFullSystemPrompt('出进阶练习题 ' + topicDesc) },
           { role: 'user', content: `请围绕「${topicDesc}」为我生成5道全新的、有挑战性的日语选择题。
-【难度要求】：${profile.diffInstruction}${errHint}
+【难度与进度要求】：${profile.diffInstruction}${errHint}
 【严禁重复】：绝对不要与以下已出过的题目重复或雷同：${existingStems}
+【选项位置随机化要求】：5道题的正确答案（answer）请均匀随机分布在 options 数组的第1、2、3、4个位置（A/B/C/D），绝对不要每次都把正确答案放在第一个位置！
 【假名注音要求】：为了方便阅读，题干(question)和选项(options)中出现的所有日语汉字，请尽量用 漢字(ひらがな) 格式紧跟标注平假名读音（例如：図書館(としょかん)で 本(ほん)を 借(か)りる 時(とき)），空位用（　）表示。
 严格返回合法JSON，不要 markdown 代码块：
-{"questions":[{"category":"助词专项 或 动词变形与句型 或 普通形与简体","level":"20课进阶","question":"带汉字假名注音的挖空题干","cn":"中文翻译与考点提示","audio":"填入正确答案后的纯日语完整原句（不含括号注音，供朗读）","answer":"正确选项（必须与options中某一项完全一致）","options":["选项A","选项B","选项C","选项D"],"explain":"精准点破易错陷阱的解析"}]}` }
+{"questions":[{"category":"助词专项 或 动词变形与句型 或 普通形与简体","level":"进阶实战","question":"带汉字假名注音的挖空题干","cn":"中文翻译与考点提示","audio":"填入正确答案后的纯日语完整原句（不含括号注音，供朗读）","answer":"正确选项（必须与options中某一项完全一致）","options":["选项A","选项B","选项C","选项D"],"explain":"精准点破易错陷阱的解析"}]}` }
         ], true);
         const data = JSON.parse(raw.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim());
         if (data.questions?.length) {
-          const stamped = data.questions.map((q, i) => ({
-            id: 'aiq_' + Date.now() + '_' + i,
-            level: q.level || '20课进阶',
-            ...q
-          }));
+          const stamped = data.questions.map((q, i) => {
+            const opts = Array.isArray(q.options) ? [...q.options] : [];
+            for (let k = opts.length - 1; k > 0; k--) {
+              const r = Math.floor(Math.random() * (k + 1));
+              [opts[k], opts[r]] = [opts[r], opts[k]];
+            }
+            return {
+              id: 'aiq_' + Date.now() + '_' + i,
+              level: q.level || '进阶实战',
+              ...q,
+              options: opts
+            };
+          });
           state.quizBank = [...stamped, ...(state.quizBank || BUILTIN_QUIZ_BANK)];
           persistState();
           switchAppSubPage('prac', 'quiz');
