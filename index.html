@@ -11285,27 +11285,59 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
         .replace(/<STATUS_JSON>[\s\S]*?<\/STATUS_JSON>/gi, '')
         .replace(/<GROUP_JSON>[\s\S]*?<\/GROUP_JSON>/gi, '')
         .replace(/[*_`#~>]/g, '')
-        .replace(/\s+/g, ' ')
+        .replace(/[ \t\r]+/g, ' ')
+        .replace(/\n+/g, '\n')
         .trim()
-        .slice(0, 600);
+        .slice(0, 800);
     }
 
-    // 仅提取包含日语假名的句子，过滤纯中文和中文括号解释
+    // 严格仅提取日语内容，彻底过滤中文句子、中文解释与括号翻译
     function extractJapaneseOnlyForTts(raw) {
       const cleaned = cleanTextForTts(raw);
       if (!cleaned) return '';
-      const parts = cleaned
-        .split(/(?<=[。！？!?\n])/)
-        .map(s => s.trim())
-        .filter(Boolean);
+      const hasKana = s => /[ぁ-んァ-ン]/.test(s);
+      const zhOnlyRe = /[这吗呢吧啊哦呀嘛啦哒们谁怎很还让给对跟并虽刚东车说话语读听见习记译义词个为么什做过开关发经时间气样种题错难简单]/;
+
+      const lines = cleaned.split('\n').map(l => l.trim()).filter(Boolean);
       const jpParts = [];
-      for (let p of parts) {
-        p = p.replace(/[（(]([^）)]*)[）)]/g, (m, inner) => /[ぁ-んァ-ン]/.test(inner) ? m : '').trim();
-        if (/[ぁ-んァ-ン]/.test(p)) {
-          jpParts.push(p);
+
+      for (let line of lines) {
+        // 先移除不含假名或明显是中文翻译的括号内容
+        line = line
+          .replace(/[（(]([^）)]*)[）)]/g, (m, inner) => (hasKana(inner) && !zhOnlyRe.test(inner)) ? m : '')
+          .replace(/[【\[]([^】\]]*)[】\]]/g, (m, inner) => (hasKana(inner) && !zhOnlyRe.test(inner)) ? m : '')
+          .trim();
+        if (!line || !hasKana(line)) continue;
+
+        // 按句末符号、中英文分隔符拆分
+        const clauses = line
+          .split(/(?<=[。！？!?])|[：:；;｜|/]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        for (const clause of clauses) {
+          if (!hasKana(clause)) continue;
+
+          // 先按空格拆开（处理 "今天也很棒 今日も頑張ろう！" 这类同一行混排）
+          const spaceParts = clause.split(/\s+/).filter(Boolean);
+          for (const sp of spaceParts) {
+            if (!hasKana(sp)) continue;
+            if (zhOnlyRe.test(sp)) {
+              // 仅提取「...」或『...』内长度>=2且含假名的日语例句，绝不读中文讲解
+              const quotes = sp.match(/[「『]([^」』]+)[」』]/g) || [];
+              for (const q of quotes) {
+                const inner = q.slice(1, -1).trim();
+                if (hasKana(inner) && !zhOnlyRe.test(inner) && inner.length >= 2) {
+                  jpParts.push(inner);
+                }
+              }
+            } else {
+              jpParts.push(sp);
+            }
+          }
         }
       }
-      return jpParts.join(' ').trim();
+      return jpParts.join(' ').replace(/\s+/g, ' ').trim();
     }
 
     function stopCurrentTtsPlayback() {
