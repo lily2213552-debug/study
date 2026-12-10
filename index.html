@@ -6591,6 +6591,10 @@
           <label class="form-label">密码</label>
           <input type="password" id="loginPassword" placeholder="输入密码..." autocomplete="current-password" onkeydown="if(event.key==='Enter') handleCloudLogin()" />
         </div>
+        <label class="backup-check-row" style="margin-bottom:12px;cursor:pointer;">
+          <span style="font-size:12.5px;">🔐 记住登录状态（下次打开自动保持登录）</span>
+          <input type="checkbox" id="loginRememberMe" checked />
+        </label>
         <button type="button" class="btn-pink" id="btnCloudLogin" style="width:100%;padding:11px;" onclick="handleCloudLogin()">🔓 登录并拉取云端存档</button>
       </div>
 
@@ -7171,16 +7175,102 @@
 
     const AUTH_BACKEND_URL_KEY = 'strawberry_jp_backend_url_v1';
     const AUTH_SESSION_KEY = 'strawberry_jp_cloud_session_v1';
+    const AUTH_REMEMBER_KEY = 'strawberry_jp_remember_auth_v1';
     const GUEST_STORAGE_KEY = 'strawberry_jp_notebook_v4';
+    const IDB_NAME = 'strawberry_jp_persist_db';
+    const IDB_STORE = 'kv';
 
     let _cloudSyncTimer = null;
     let _cloudSyncInFlight = false;
     let _lastCloudSyncTime = '';
+    let _reauthPromise = null;
+
+    function setPersistCookie(name, value, days = 365) {
+      try {
+        const expires = new Date(Date.now() + days * 86400000).toUTCString();
+        document.cookie = name + '=' + encodeURIComponent(value || '') + '; expires=' + expires + '; path=/; SameSite=Lax';
+      } catch (e) {}
+    }
+
+    function getPersistCookie(name) {
+      try {
+        const prefix = name + '=';
+        const parts = (document.cookie || '').split(';');
+        for (const p of parts) {
+          const item = p.trim();
+          if (item.startsWith(prefix)) return decodeURIComponent(item.slice(prefix.length));
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function deletePersistCookie(name) {
+      try {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax';
+      } catch (e) {}
+    }
+
+    function openPersistIdb() {
+      return new Promise((resolve) => {
+        try {
+          if (!window.indexedDB) return resolve(null);
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function idbSet(key, val) {
+      try {
+        const db = await openPersistIdb();
+        if (!db) return;
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(val, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
+    }
+
+    async function idbGet(key) {
+      try {
+        const db = await openPersistIdb();
+        if (!db) return null;
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) { return null; }
+    }
+
+    async function idbDel(key) {
+      try {
+        const db = await openPersistIdb();
+        if (!db) return;
+        await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
+    }
 
     function getBackendUrl() {
       try {
-        const saved = (localStorage.getItem(AUTH_BACKEND_URL_KEY) || '').trim();
+        const saved = (localStorage.getItem(AUTH_BACKEND_URL_KEY) || getPersistCookie(AUTH_BACKEND_URL_KEY) || '').trim();
         const url = saved || DEFAULT_BACKEND_URL;
+        if (saved && !localStorage.getItem(AUTH_BACKEND_URL_KEY)) {
+          try { localStorage.setItem(AUTH_BACKEND_URL_KEY, saved); } catch (e) {}
+        }
         return url.replace(/\/+$/, '');
       } catch (e) {
         return DEFAULT_BACKEND_URL.replace(/\/+$/, '');
@@ -7190,8 +7280,15 @@
     function setBackendUrl(url) {
       const clean = String(url || '').trim().replace(/\/+$/, '');
       try {
-        if (clean) localStorage.setItem(AUTH_BACKEND_URL_KEY, clean);
-        else localStorage.removeItem(AUTH_BACKEND_URL_KEY);
+        if (clean) {
+          localStorage.setItem(AUTH_BACKEND_URL_KEY, clean);
+          setPersistCookie(AUTH_BACKEND_URL_KEY, clean, 365);
+          idbSet(AUTH_BACKEND_URL_KEY, clean);
+        } else {
+          localStorage.removeItem(AUTH_BACKEND_URL_KEY);
+          deletePersistCookie(AUTH_BACKEND_URL_KEY);
+          idbDel(AUTH_BACKEND_URL_KEY);
+        }
       } catch (e) {}
       return clean;
     }
@@ -7204,8 +7301,14 @@
 
     function getCloudSession() {
       try {
-        const obj = safeJsonParse(localStorage.getItem(AUTH_SESSION_KEY), null);
-        if (obj && typeof obj === 'object' && obj.token && obj.username) return obj;
+        const raw = localStorage.getItem(AUTH_SESSION_KEY) || getPersistCookie(AUTH_SESSION_KEY);
+        const obj = safeJsonParse(raw, null);
+        if (obj && typeof obj === 'object' && obj.token && obj.username) {
+          if (!localStorage.getItem(AUTH_SESSION_KEY)) {
+            try { localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(obj)); } catch (e) {}
+          }
+          return obj;
+        }
       } catch (e) {}
       return null;
     }
@@ -7213,11 +7316,68 @@
     function saveCloudSession(session) {
       try {
         if (session && session.token && session.username) {
-          localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+          const json = JSON.stringify(session);
+          localStorage.setItem(AUTH_SESSION_KEY, json);
+          setPersistCookie(AUTH_SESSION_KEY, json, 365);
+          idbSet(AUTH_SESSION_KEY, json);
         } else {
           localStorage.removeItem(AUTH_SESSION_KEY);
+          deletePersistCookie(AUTH_SESSION_KEY);
+          idbDel(AUTH_SESSION_KEY);
         }
       } catch (e) {}
+    }
+
+    function saveRememberedCreds(username, password) {
+      try {
+        if (username && password) {
+          const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ username, password }))));
+          localStorage.setItem(AUTH_REMEMBER_KEY, payload);
+          setPersistCookie(AUTH_REMEMBER_KEY, payload, 365);
+          idbSet(AUTH_REMEMBER_KEY, payload);
+        } else {
+          localStorage.removeItem(AUTH_REMEMBER_KEY);
+          deletePersistCookie(AUTH_REMEMBER_KEY);
+          idbDel(AUTH_REMEMBER_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function getRememberedCreds() {
+      try {
+        const raw = localStorage.getItem(AUTH_REMEMBER_KEY) || getPersistCookie(AUTH_REMEMBER_KEY);
+        if (!raw) return null;
+        const parsed = safeJsonParse(decodeURIComponent(escape(atob(raw))), null);
+        if (parsed && parsed.username && parsed.password) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    async function trySilentReauth() {
+      if (_reauthPromise) return _reauthPromise;
+      const base = getBackendUrl();
+      const creds = getRememberedCreds();
+      if (!base || !creds) return false;
+      _reauthPromise = (async () => {
+        try {
+          const resp = await fetch(`${base}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: creds.username, password: creds.password })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.ok && data.token) {
+            saveCloudSession({ username: data.username || creds.username, token: data.token });
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      })();
+      try {
+        return await _reauthPromise;
+      } finally {
+        _reauthPromise = null;
+      }
     }
 
     function getCurrentUsername() {
@@ -7385,6 +7545,7 @@
         stopCurrentTtsPlayback();
         _ttsAudioCache.clear();
         saveCloudSession({ username: data.username, token: data.token });
+        saveRememberedCreds(username, password);
         localStorage.setItem(getActiveStorageKey(data.username), JSON.stringify(initialState));
         _lastCloudSyncTime = new Date().toTimeString().slice(0, 5);
         state = loadState();
@@ -7432,6 +7593,11 @@
         stopCurrentTtsPlayback();
         _ttsAudioCache.clear();
         saveCloudSession({ username: data.username, token: data.token });
+        if (document.getElementById('loginRememberMe')?.checked !== false) {
+          saveRememberedCreds(username, password);
+        } else {
+          saveRememberedCreds(null, null);
+        }
         if (data.state && typeof data.state === 'object') {
           localStorage.setItem(getActiveStorageKey(data.username), JSON.stringify(data.state));
         }
@@ -7461,6 +7627,7 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
       stopCurrentTtsPlayback();
       _ttsAudioCache.clear();
       saveCloudSession(null);
+      saveRememberedCreds(null, null);
       _lastCloudSyncTime = '';
       state = loadState();
       initRender();
@@ -7496,9 +7663,14 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
           body: JSON.stringify({ state })
         });
         if (resp.status === 401) {
+          const refreshed = await trySilentReauth();
+          if (refreshed) {
+            _cloudSyncInFlight = false;
+            return await pushStateToCloud(manual);
+          }
           saveCloudSession(null);
           renderAuthStatusUI();
-          showAuthPopup(false, '登录已过期', '你的云端登录状态已过期，请重新登录以继续同步。');
+          if (manual) showAuthPopup(false, '登录已过期', '你的云端登录状态已过期，请重新登录以继续同步。');
           return;
         }
         const data = await resp.json().catch(() => ({}));
@@ -7533,6 +7705,10 @@ ${data.state ? '已从云端完整恢复你的单词、手账与 TTS 配置。' 
           headers: { 'Authorization': 'Bearer ' + session.token }
         });
         if (resp.status === 401) {
+          const refreshed = await trySilentReauth();
+          if (refreshed) {
+            return await pullStateFromCloud(manual);
+          }
           saveCloudSession(null);
           renderAuthStatusUI();
           if (manual) showAuthPopup(false, '登录已过期', '请重新登录云端账号。');
@@ -13464,7 +13640,42 @@ ${memberProfiles}
     }
 
     initRender();
-    if (getCloudSession() && getBackendUrl()) { pullStateFromCloud(false); }
+    (async function restoreMobileCloudSession() {
+      let session = getCloudSession();
+      let base = getBackendUrl();
+      if (!base) {
+        const idbUrl = await idbGet(AUTH_BACKEND_URL_KEY);
+        if (idbUrl) { setBackendUrl(idbUrl); base = getBackendUrl(); }
+      }
+      if (!session) {
+        const idbSess = await idbGet(AUTH_SESSION_KEY);
+        if (idbSess) {
+          const parsed = safeJsonParse(idbSess, null);
+          if (parsed && parsed.token && parsed.username) {
+            saveCloudSession(parsed);
+            session = parsed;
+          }
+        }
+      }
+      if (!getRememberedCreds()) {
+        const idbCreds = await idbGet(AUTH_REMEMBER_KEY);
+        if (idbCreds) {
+          try {
+            localStorage.setItem(AUTH_REMEMBER_KEY, idbCreds);
+            setPersistCookie(AUTH_REMEMBER_KEY, idbCreds, 365);
+          } catch (e) {}
+        }
+      }
+      if (!session && base && getRememberedCreds()) {
+        const ok = await trySilentReauth();
+        if (ok) session = getCloudSession();
+      }
+      if (session && base) {
+        state = loadState();
+        initRender();
+        pullStateFromCloud(false);
+      }
+    })();
   </script>
 
 
