@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="草莓日语手账" />
@@ -4512,6 +4512,119 @@
       margin: 8px 0 10px;
       font-size: 14px;
       line-height: 1.65;
+    }
+
+    /* === Mobile Optimization (手机端专属优化) === */
+    .diary-l1-row, .diary-l2-row, .diary-l3-row,
+    .diary-icon-btn, .diary-fs-text-btn, .diary-fs-header button {
+      touch-action: manipulation;
+    }
+    @media (max-width: 880px) {
+      .diary-toolbar {
+        padding: 10px;
+        gap: 8px;
+      }
+      .diary-toolbar input {
+        flex: 1 1 100%;
+        font-size: 16px !important;
+        padding: 9px 14px;
+      }
+      .diary-toolbar select {
+        flex: 1 1 auto;
+        font-size: 16px !important;
+        padding: 8px 12px !important;
+      }
+      .diary-l1-row {
+        padding: 13px 12px;
+        min-height: 48px;
+      }
+      .diary-l1-title {
+        font-size: 15px;
+      }
+      .diary-icon-btn {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 6px 10px;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .diary-l2-row, .diary-l3-row {
+        min-height: 44px;
+      }
+      .diary-fs-header {
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+      }
+      .diary-fs-header button {
+        min-height: 38px;
+        padding: 7px 12px !important;
+      }
+      .diary-fs-heading {
+        font-size: 15.5px;
+      }
+      .diary-fs-body {
+        padding: 12px 10px calc(30px + env(safe-area-inset-bottom, 0px));
+        -webkit-overflow-scrolling: touch;
+      }
+      .diary-fs-card {
+        padding: 14px 12px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+      }
+      .diary-view-title {
+        font-size: 19px;
+      }
+      .diary-fs-body .diary-remark-box {
+        font-size: 15px;
+        line-height: 1.72;
+        padding: 11px 12px;
+      }
+      #diaryModal input, #diaryModal select, #diaryModal textarea,
+      #grammarModal input, #grammarModal select, #grammarModal textarea,
+      #fullTextareaInput {
+        font-size: 16px !important;
+      }
+      .diary-textarea-lg {
+        min-height: 30vh;
+      }
+      .diary-textarea-sub {
+        min-height: 96px;
+      }
+      .diary-l2-editor {
+        padding: 11px 10px;
+      }
+      .diary-l2-editor-top {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .diary-l2-editor-top input {
+        min-width: 0;
+        flex: 1 1 160px;
+      }
+      .diary-fs-text-btn {
+        padding: 5px 11px;
+        font-size: 12.5px;
+        min-height: 32px;
+      }
+      .full-ta-body {
+        padding: 10px 10px calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      #fullTextareaInput {
+        padding: 14px;
+        line-height: 1.75;
+        border-radius: 14px;
+      }
+      #deleteConfirmModal {
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 16px !important;
+      }
+      #deleteConfirmModal .modal-box {
+        border-radius: 22px !important;
+        max-width: 340px !important;
+        padding: 20px 16px !important;
+      }
     }
   </style>
 </head>
