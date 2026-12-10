@@ -4734,7 +4734,10 @@
           <!-- Local Account Status Strip -->
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,0.62);border:1px dashed var(--border-pink);">
             <span id="homeAuthStatusText" style="font-size:11.5px;font-weight:700;color:var(--cocoa-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">👤 访客模式（未登录）</span>
-            <button type="button" id="homeAuthBtn" class="chip" style="padding:3px 10px;font-size:11px;flex-shrink:0;" onclick="openAuthModal()">登录 / 注册</button>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
+              <button type="button" id="homeAuthBtn" class="chip" style="padding:4px 10px;font-size:11.5px;" onclick="openAuthModal()">登录 / 注册</button>
+              <button type="button" id="homeLogoutBtn" class="chip" style="display:none;padding:4px 10px;font-size:11.5px;color:#D9385A;border-color:rgba(217,56,90,0.35);" onclick="logoutCloudAccount()">退出登录</button>
+            </div>
           </div>
 
           <!-- Read-only status summary (not duplicate nav buttons) -->
@@ -6591,10 +6594,6 @@
           <label class="form-label">密码</label>
           <input type="password" id="loginPassword" placeholder="输入密码..." autocomplete="current-password" onkeydown="if(event.key==='Enter') handleCloudLogin()" />
         </div>
-        <label class="backup-check-row" style="margin-bottom:12px;cursor:pointer;">
-          <span style="font-size:12.5px;">🔐 记住登录状态（下次打开自动保持登录）</span>
-          <input type="checkbox" id="loginRememberMe" checked />
-        </label>
         <button type="button" class="btn-pink" id="btnCloudLogin" style="width:100%;padding:11px;" onclick="handleCloudLogin()">🔓 登录并拉取云端存档</button>
       </div>
 
@@ -7424,7 +7423,9 @@
           homeText.textContent = `☁️ ${user} · ${syncNote}`;
           homeText.style.color = 'var(--pink-deep)';
         }
-        if (homeBtn) homeBtn.textContent = '账号 / 同步';
+        if (homeBtn) homeBtn.textContent = '同步';
+        const homeLogout = document.getElementById('homeLogoutBtn');
+        if (homeLogout) homeLogout.style.display = 'inline-flex';
         if (setTitle) setTitle.textContent = `云端账号：${user}`;
         if (setSub) setSub.textContent = '跨设备自动云端同步（单词、手账、TTS 配置）';
         if (setPill) { setPill.className = 'switch-pill switch-on'; setPill.textContent = '已登录 ›'; }
@@ -7437,6 +7438,8 @@
           homeText.style.color = 'var(--cocoa-light)';
         }
         if (homeBtn) homeBtn.textContent = '云端登录';
+        const homeLogout = document.getElementById('homeLogoutBtn');
+        if (homeLogout) homeLogout.style.display = 'none';
         if (setTitle) setTitle.textContent = '访客模式（未登录）';
         if (setSub) setSub.textContent = '登录云端账号，电脑和手机自动同步单词、手账与 TTS 设置';
         if (setPill) { setPill.className = 'switch-pill switch-off'; setPill.textContent = '登录/注册 ›'; }
@@ -7593,11 +7596,7 @@
         stopCurrentTtsPlayback();
         _ttsAudioCache.clear();
         saveCloudSession({ username: data.username, token: data.token });
-        if (document.getElementById('loginRememberMe')?.checked !== false) {
-          saveRememberedCreds(username, password);
-        } else {
-          saveRememberedCreds(null, null);
-        }
+        saveRememberedCreds(username, password);
         if (data.state && typeof data.state === 'object') {
           localStorage.setItem(getActiveStorageKey(data.username), JSON.stringify(data.state));
         }
@@ -13615,6 +13614,7 @@ ${memberProfiles}
 
     function initRender() {
       applyAppTheme();
+      renderAuthStatusUI();
       document.getElementById('phoneChassis')?.classList.add('on-home-screen');
       applyHomeWallpaperStyle('home');
       updateCounts();
@@ -13641,6 +13641,7 @@ ${memberProfiles}
 
     initRender();
     (async function restoreMobileCloudSession() {
+      try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
       let session = getCloudSession();
       let base = getBackendUrl();
       if (!base) {
@@ -13670,10 +13671,12 @@ ${memberProfiles}
         const ok = await trySilentReauth();
         if (ok) session = getCloudSession();
       }
-      if (session && base) {
+      if (session) {
         state = loadState();
         initRender();
-        pullStateFromCloud(false);
+        if (base) pullStateFromCloud(false);
+      } else {
+        renderAuthStatusUI();
       }
     })();
   </script>
