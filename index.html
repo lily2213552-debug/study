@@ -4323,6 +4323,83 @@
       margin: 0 auto;
       width: 100%;
     }
+    .diary-fs-inner.diary-editor-wide {
+      max-width: 100%;
+    }
+    .diary-textarea-lg {
+      min-height: 34vh;
+      font-size: 15px !important;
+      line-height: 1.75 !important;
+      resize: vertical;
+    }
+    .diary-textarea-sub {
+      min-height: 105px;
+      font-size: 14.5px !important;
+      line-height: 1.7 !important;
+      resize: vertical;
+    }
+    .diary-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .diary-label-row .form-label {
+      margin-bottom: 0;
+    }
+    .diary-fs-text-btn {
+      border: 1px solid var(--border-pink);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--pink-deep);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .diary-fs-text-btn:hover {
+      background: var(--pink-soft);
+    }
+    #fullTextareaModal {
+      z-index: calc(var(--z-modal) + 10) !important;
+    }
+    .full-ta-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+      min-height: 0;
+    }
+    #fullTextareaInput {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      resize: none;
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 16px;
+      line-height: 1.82;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    #deleteConfirmModal {
+      z-index: calc(var(--z-modal) + 20) !important;
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #FF5C8D, #E11D48);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+    }
     .diary-fs-card {
       background: rgba(255, 255, 255, 0.64);
       backdrop-filter: blur(22px) saturate(180%);
@@ -5646,7 +5723,7 @@
         <button class="btn-pink" style="padding:7px 16px;font-size:13px;" onclick="saveDiary()">保存手账</button>
       </div>
       <div class="diary-fs-body">
-        <div class="diary-fs-inner">
+        <div class="diary-fs-inner diary-editor-wide">
           <input type="hidden" id="diaryEditId" value="" />
           <div class="diary-fs-card">
             <div class="form-group">
@@ -5669,8 +5746,11 @@
               </div>
             </div>
             <div class="form-group" style="margin-top:12px;margin-bottom:0;">
-              <label class="form-label">一级详细备注（点开一级目录后展开）</label>
-              <textarea id="diaryContent" rows="4" placeholder="记录总体心得、重点总结或详细备注（可选）…"></textarea>
+              <div class="diary-label-row">
+                <label class="form-label">一级详细备注（点开一级目录后展开）</label>
+                <button type="button" class="diary-fs-text-btn" onclick="openFullTextarea('diaryContent', '一级详细备注')">⛶ 全屏文本框</button>
+              </div>
+              <textarea id="diaryContent" class="diary-textarea-lg" rows="8" placeholder="记录总体心得、重点总结或详细备注（可选）…"></textarea>
             </div>
           </div>
 
@@ -5746,7 +5826,7 @@
         <button class="btn-pink" style="padding:7px 16px;font-size:13px;" onclick="saveGrammar()">加入语法本</button>
       </div>
       <div class="diary-fs-body">
-        <div class="diary-fs-inner">
+        <div class="diary-fs-inner diary-editor-wide">
           <input type="hidden" id="gEditId" value="" />
           <div class="diary-fs-card">
             <div class="form-group">
@@ -5763,8 +5843,11 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">核心用法与详细备注（点开一级目录后展开）</label>
-              <textarea id="gRule" rows="4" placeholder="例：动作发生的场所用「で」；存在的地点或移动目的地用「に」。"></textarea>
+              <div class="diary-label-row">
+                <label class="form-label">核心用法与详细备注（点开一级目录后展开）</label>
+                <button type="button" class="diary-fs-text-btn" onclick="openFullTextarea('gRule', '核心用法与详细备注')">⛶ 全屏文本框</button>
+              </div>
+              <textarea id="gRule" class="diary-textarea-lg" rows="8" placeholder="例：动作发生的场所用「で」；存在的地点或移动目的地用「に」。"></textarea>
             </div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
               <div class="form-group" style="margin-bottom:0;">
@@ -5806,6 +5889,35 @@
       </div>
       <div class="diary-fs-body">
         <div class="diary-fs-inner" id="grammarViewerBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Full-Screen Distraction-Free Textarea -->
+  <div class="modal-backdrop diary-fullscreen-modal" id="fullTextareaModal">
+    <div class="diary-fs-box">
+      <div class="diary-fs-header">
+        <button class="btn-outline" style="padding:7px 14px;font-size:13px;" onclick="closeFullTextarea()">‹ 完成返回</button>
+        <h3 class="cute-font diary-fs-heading" id="fullTextareaHeading">✍️ 全屏文本框</h3>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="fullTextareaCount" style="font-size:12px;color:var(--cocoa-light);">0 字</span>
+          <button class="btn-pink" style="padding:7px 15px;font-size:13px;" onclick="closeFullTextarea()">完成</button>
+        </div>
+      </div>
+      <div class="full-ta-body">
+        <textarea id="fullTextareaInput" placeholder="在这里全屏输入或修改内容…" oninput="syncFullTextarea()"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Delete Confirmation -->
+  <div class="modal-backdrop" id="deleteConfirmModal">
+    <div class="modal-box" style="max-width:380px;text-align:center;">
+      <h3 class="cute-font" style="color:var(--pink-deep);margin:0 0 10px;">🗑️ 确认删除</h3>
+      <p id="deleteConfirmMsg" style="margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--cocoa);">确定要删除这条内容吗？删除后无法恢复。</p>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button class="btn-outline" style="min-width:96px;" onclick="closeModal('deleteConfirmModal')">取消</button>
+        <button class="btn-danger" id="deleteConfirmActionBtn" style="min-width:110px;">确认删除</button>
       </div>
     </div>
   </div>
@@ -12455,7 +12567,11 @@ ${memberProfiles}
             <input type="text" value="${esc(sub.title)}" placeholder="输入二级目录标题…" oninput="updateDiaryL2Field(${i}, 'title', this.value)" />
             <button type="button" class="chip" style="padding:5px 9px;flex-shrink:0;" onclick="removeDiaryL2(${i})">删除</button>
           </div>
-          <textarea rows="2" placeholder="二级目录详细备注（可选）…" oninput="updateDiaryL2Field(${i}, 'note', this.value)">${esc(sub.note)}</textarea>
+          <div class="diary-label-row" style="margin-bottom:4px;">
+            <span style="font-size:12px;color:var(--cocoa-light);">二级详细备注</span>
+            <button type="button" class="diary-fs-text-btn" onclick="openFullTextareaEl(this.parentElement.nextElementSibling, '二级目录详细备注')">⛶ 全屏文本框</button>
+          </div>
+          <textarea class="diary-textarea-sub" rows="4" placeholder="二级目录详细备注（可选）…" oninput="updateDiaryL2Field(${i}, 'note', this.value)">${esc(sub.note)}</textarea>
           <div class="diary-l3-editor-wrap">
             ${(sub.children || []).map((ch, j) => `
               <div class="diary-l3-editor">
@@ -12464,7 +12580,11 @@ ${memberProfiles}
                   <input type="text" value="${esc(ch.title)}" placeholder="输入三级目录标题…" oninput="updateDiaryL3Field(${i}, ${j}, 'title', this.value)" />
                   <button type="button" class="chip" style="padding:4px 8px;flex-shrink:0;" onclick="removeDiaryL3(${i}, ${j})">删</button>
                 </div>
-                <textarea rows="2" placeholder="三级目录详细备注（可选）…" oninput="updateDiaryL3Field(${i}, ${j}, 'note', this.value)">${esc(ch.note)}</textarea>
+                <div class="diary-label-row" style="margin-bottom:4px;">
+                  <span style="font-size:12px;color:var(--cocoa-light);">三级详细备注</span>
+                  <button type="button" class="diary-fs-text-btn" onclick="openFullTextareaEl(this.parentElement.nextElementSibling, '三级目录详细备注')">⛶ 全屏文本框</button>
+                </div>
+                <textarea class="diary-textarea-sub" rows="4" placeholder="三级目录详细备注（可选）…" oninput="updateDiaryL3Field(${i}, ${j}, 'note', this.value)">${esc(ch.note)}</textarea>
               </div>
             `).join('')}
             <div>
@@ -12486,8 +12606,17 @@ ${memberProfiles}
     }
 
     function removeDiaryL2(idx) {
-      editingDiarySubDirs.splice(idx, 1);
-      renderDiarySubDirsEditor();
+      const sub = editingDiarySubDirs[idx];
+      if (!sub) return;
+      if (sub.title || sub.note || (sub.children && sub.children.length)) {
+        openDeleteConfirm('确定要删除二级目录「' + (sub.title || '未命名') + '」及其下所有内容吗？', () => {
+          editingDiarySubDirs.splice(idx, 1);
+          renderDiarySubDirsEditor();
+        });
+      } else {
+        editingDiarySubDirs.splice(idx, 1);
+        renderDiarySubDirsEditor();
+      }
     }
 
     function updateDiaryL2Field(idx, field, val) {
@@ -12506,7 +12635,14 @@ ${memberProfiles}
     }
 
     function removeDiaryL3(l2Idx, l3Idx) {
-      if (editingDiarySubDirs[l2Idx] && Array.isArray(editingDiarySubDirs[l2Idx].children)) {
+      const ch = editingDiarySubDirs[l2Idx]?.children?.[l3Idx];
+      if (!ch) return;
+      if (ch.title || ch.note) {
+        openDeleteConfirm('确定要删除三级目录「' + (ch.title || '未命名') + '」吗？', () => {
+          editingDiarySubDirs[l2Idx].children.splice(l3Idx, 1);
+          renderDiarySubDirsEditor();
+        });
+      } else {
         editingDiarySubDirs[l2Idx].children.splice(l3Idx, 1);
         renderDiarySubDirsEditor();
       }
@@ -12641,8 +12777,7 @@ ${memberProfiles}
       const delBtn = document.getElementById('diaryViewerDeleteBtn');
       if (editBtn) editBtn.onclick = () => openEditDiaryModal(item.id);
       if (delBtn) delBtn.onclick = () => {
-        closeModal('diaryViewerModal');
-        deleteItem('diaries', item.id);
+        deleteItem('diaries', item.id, () => closeModal('diaryViewerModal'));
       };
 
       const subDirs = normalizeDiarySubDirs(item.subDirs);
@@ -12753,7 +12888,11 @@ ${memberProfiles}
             <input type="text" value="${esc(sub.title)}" placeholder="输入二级目录标题…" oninput="updateGrammarL2Field(${i}, 'title', this.value)" />
             <button type="button" class="chip" style="padding:5px 9px;flex-shrink:0;" onclick="removeGrammarL2(${i})">删除</button>
           </div>
-          <textarea rows="2" placeholder="二级目录详细备注（可选）…" oninput="updateGrammarL2Field(${i}, 'note', this.value)">${esc(sub.note)}</textarea>
+          <div class="diary-label-row" style="margin-bottom:4px;">
+            <span style="font-size:12px;color:var(--cocoa-light);">二级详细备注</span>
+            <button type="button" class="diary-fs-text-btn" onclick="openFullTextareaEl(this.parentElement.nextElementSibling, '二级语法详细备注')">⛶ 全屏文本框</button>
+          </div>
+          <textarea class="diary-textarea-sub" rows="4" placeholder="二级目录详细备注（可选）…" oninput="updateGrammarL2Field(${i}, 'note', this.value)">${esc(sub.note)}</textarea>
           <div class="diary-l3-editor-wrap">
             ${(sub.children || []).map((ch, j) => `
               <div class="diary-l3-editor">
@@ -12762,7 +12901,11 @@ ${memberProfiles}
                   <input type="text" value="${esc(ch.title)}" placeholder="输入三级目录标题…" oninput="updateGrammarL3Field(${i}, ${j}, 'title', this.value)" />
                   <button type="button" class="chip" style="padding:4px 8px;flex-shrink:0;" onclick="removeGrammarL3(${i}, ${j})">删</button>
                 </div>
-                <textarea rows="2" placeholder="三级目录详细备注（可选）…" oninput="updateGrammarL3Field(${i}, ${j}, 'note', this.value)">${esc(ch.note)}</textarea>
+                <div class="diary-label-row" style="margin-bottom:4px;">
+                  <span style="font-size:12px;color:var(--cocoa-light);">三级详细备注</span>
+                  <button type="button" class="diary-fs-text-btn" onclick="openFullTextareaEl(this.parentElement.nextElementSibling, '三级语法详细备注')">⛶ 全屏文本框</button>
+                </div>
+                <textarea class="diary-textarea-sub" rows="4" placeholder="三级目录详细备注（可选）…" oninput="updateGrammarL3Field(${i}, ${j}, 'note', this.value)">${esc(ch.note)}</textarea>
               </div>
             `).join('')}
             <div>
@@ -12784,8 +12927,17 @@ ${memberProfiles}
     }
 
     function removeGrammarL2(idx) {
-      editingGrammarSubDirs.splice(idx, 1);
-      renderGrammarSubDirsEditor();
+      const sub = editingGrammarSubDirs[idx];
+      if (!sub) return;
+      if (sub.title || sub.note || (sub.children && sub.children.length)) {
+        openDeleteConfirm('确定要删除二级目录「' + (sub.title || '未命名') + '」及其下所有内容吗？', () => {
+          editingGrammarSubDirs.splice(idx, 1);
+          renderGrammarSubDirsEditor();
+        });
+      } else {
+        editingGrammarSubDirs.splice(idx, 1);
+        renderGrammarSubDirsEditor();
+      }
     }
 
     function updateGrammarL2Field(idx, field, val) {
@@ -12804,7 +12956,14 @@ ${memberProfiles}
     }
 
     function removeGrammarL3(l2Idx, l3Idx) {
-      if (editingGrammarSubDirs[l2Idx] && Array.isArray(editingGrammarSubDirs[l2Idx].children)) {
+      const ch = editingGrammarSubDirs[l2Idx]?.children?.[l3Idx];
+      if (!ch) return;
+      if (ch.title || ch.note) {
+        openDeleteConfirm('确定要删除三级目录「' + (ch.title || '未命名') + '」吗？', () => {
+          editingGrammarSubDirs[l2Idx].children.splice(l3Idx, 1);
+          renderGrammarSubDirsEditor();
+        });
+      } else {
         editingGrammarSubDirs[l2Idx].children.splice(l3Idx, 1);
         renderGrammarSubDirsEditor();
       }
@@ -12938,8 +13097,7 @@ ${memberProfiles}
       const delBtn = document.getElementById('grammarViewerDeleteBtn');
       if (editBtn) editBtn.onclick = () => openEditGrammarModal(item.id);
       if (delBtn) delBtn.onclick = () => {
-        closeModal('grammarViewerModal');
-        deleteItem('grammars', item.id);
+        deleteItem('grammars', item.id, () => closeModal('grammarViewerModal'));
       };
 
       const subDirs = normalizeDiarySubDirs(item.subDirs);
@@ -13023,16 +13181,82 @@ ${memberProfiles}
       `;
     }
 
-    function deleteItem(collection, id) {
-      state[collection] = state[collection].filter(item => item.id !== id);
-      persistState();
-      if (state.showFurigana === false) document.body.classList.add('hide-furigana');
-      renderAnkiSrsBox();
-      renderErrorArchives();
-      renderDiaries();
-      renderVocab();
-      renderGrammar();
-      showToast('已删除该条记录');
+    let fullTextareaTargetEl = null;
+    let pendingDeleteCallback = null;
+
+    function openFullTextarea(elId, label) {
+      const el = document.getElementById(elId);
+      openFullTextareaEl(el, label);
+    }
+
+    function openFullTextareaEl(el, label) {
+      if (!el) return;
+      fullTextareaTargetEl = el;
+      const heading = document.getElementById('fullTextareaHeading');
+      const input = document.getElementById('fullTextareaInput');
+      if (heading) heading.textContent = '✍️ ' + (label || '全屏文本框');
+      if (input) {
+        input.value = el.value || '';
+        updateFullTextareaCount();
+      }
+      openModal('fullTextareaModal');
+      setTimeout(() => { input && input.focus(); }, 60);
+    }
+
+    function updateFullTextareaCount() {
+      const input = document.getElementById('fullTextareaInput');
+      const countEl = document.getElementById('fullTextareaCount');
+      if (input && countEl) countEl.textContent = input.value.length + ' 字';
+    }
+
+    function syncFullTextarea() {
+      const input = document.getElementById('fullTextareaInput');
+      if (fullTextareaTargetEl && input) {
+        fullTextareaTargetEl.value = input.value;
+        fullTextareaTargetEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      updateFullTextareaCount();
+    }
+
+    function closeFullTextarea() {
+      syncFullTextarea();
+      fullTextareaTargetEl = null;
+      closeModal('fullTextareaModal');
+    }
+
+    function openDeleteConfirm(message, onConfirm) {
+      const msgEl = document.getElementById('deleteConfirmMsg');
+      const btn = document.getElementById('deleteConfirmActionBtn');
+      if (msgEl) msgEl.textContent = message || '确定要删除这条内容吗？删除后无法恢复。';
+      pendingDeleteCallback = onConfirm;
+      if (btn) {
+        btn.onclick = () => {
+          const cb = pendingDeleteCallback;
+          pendingDeleteCallback = null;
+          closeModal('deleteConfirmModal');
+          if (typeof cb === 'function') cb();
+        };
+      }
+      openModal('deleteConfirmModal');
+    }
+
+    function deleteItem(collection, id, onAfterDelete) {
+      const list = state[collection] || [];
+      const target = list.find(item => item.id === id);
+      const label = target ? (target.title || target.word || target.name || '该条记录') : '该条记录';
+      openDeleteConfirm('确定要删除「' + label + '」吗？删除后无法恢复。', () => {
+        state[collection] = (state[collection] || []).filter(item => item.id !== id);
+        persistState();
+        if (state.showFurigana === false) document.body.classList.add('hide-furigana');
+        renderAnkiSrsBox();
+        renderErrorArchives();
+        renderDiaries();
+        renderVocab();
+        renderGrammar();
+        updateCounts();
+        if (typeof onAfterDelete === 'function') onAfterDelete();
+        showToast('已删除该条记录');
+      });
     }
 
     // Backup Export & Import
